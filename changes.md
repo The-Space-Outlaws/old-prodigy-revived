@@ -57,7 +57,7 @@ window.FIREBASE_CONFIG = { apiKey, authDomain, projectId, ... };
 
 ### 6. `server/index.js` — relay (socket.io 1.7.4, Firebase token auth, worlds, presence, mail, matchmaking, PvP leaderboard, `/leaderboard-api/class/:sort`).
 
-## Porting to 1-39-0 (done)
+## Porting to 1-39-0 (WIP)
 
 The 1-39-0 bundle is a different build, so the patches were hand-ported to its
 own structures rather than copied from 1-30-0:
