@@ -196,12 +196,22 @@ app.post("/matchmaking-api/end", function (req, res) {
 var leaderboardCache = [];
 var leaderboardCacheAt = 0;
 var leaderboardRefreshInFlight = false;
+var leaderboardRefreshCallbacks = [];
 
 function refreshLeaderboard(done) {
-	if (!adminDb) return done && done();
-	if (leaderboardRefreshInFlight) return done && done();
+	if (done) leaderboardRefreshCallbacks.push(done);
+	if (!adminDb) {
+		var immediateCallbacks = leaderboardRefreshCallbacks.splice(0);
+		immediateCallbacks.forEach(function (callback) { callback(); });
+		return;
+	}
+	if (leaderboardRefreshInFlight) return;
 	leaderboardRefreshInFlight = true;
-	var finish = function () { leaderboardRefreshInFlight = false; done && done(); };
+	var finish = function () {
+		leaderboardRefreshInFlight = false;
+		var callbacks = leaderboardRefreshCallbacks.splice(0);
+		callbacks.forEach(function (callback) { callback(); });
+	};
 	adminDb.collection("publicPlayers")
 		.orderBy("arenaScore", "desc")
 		.limit(LEADERBOARD_SIZE)
@@ -235,8 +245,8 @@ app.get("/leaderboard-api/pvp/:min/:max", function (req, res) {
 	var max = Number(req.params.max);
 	if (!isFinite(min)) min = 0;
 	if (!isFinite(max)) max = Number.MAX_SAFE_INTEGER;
-	var page = Math.max(0, Number(req.query.page) || 0);
-	var limit = Math.max(1, Math.min(30, Number(req.query.limit) || 30));
+	var page = Math.max(0, Math.floor(Number(req.query.page) || 0));
+	var limit = Math.max(1, Math.min(30, Math.floor(Number(req.query.limit) || 30)));
 
 	var serve = function () {
 		var rows = leaderboardCache.filter(function (e) { return e.arenaScore >= min && e.arenaScore <= max; });
@@ -271,7 +281,7 @@ app.get("/leaderboard-api/pvp/:min/:max", function (req, res) {
 // it costs no extra Firestore reads.
 app.get("/leaderboard-api/class/:classIDs", function (req, res) {
 	var sort = String(req.query.sort || "data.level");
-	var limit = Math.max(1, Math.min(30, Number(req.query.limit) || 30));
+	var limit = Math.max(1, Math.min(30, Math.floor(Number(req.query.limit) || 30)));
 
 	var serve = function () {
 		var rows = leaderboardCache.slice();
@@ -374,7 +384,7 @@ function zoneRoom(worldId, zone) {
 }
 
 function bytesOf(value) {
-	try { return JSON.stringify(value).length; } catch (e) { return MAX_MSG_BYTES + 1; }
+	try { return Buffer.byteLength(JSON.stringify(value), "utf8"); } catch (e) { return MAX_MSG_BYTES + 1; }
 }
 
 io.on("connection", function (socket) {
@@ -382,6 +392,7 @@ io.on("connection", function (socket) {
 	var userId = String(q.userId || "");
 	var worldId = Number(q.worldId) || 1;
 	var userToken = String(q.userToken || "");
+	var zone = String(q.zone || "");
 	if (!isFinite(worldId) || worldId < 1 || worldId > WORLD_COUNT) worldId = 1;
 
 	verifyToken(userToken, function (err, decoded) {
@@ -391,11 +402,11 @@ io.on("connection", function (socket) {
 			socket.disconnect(true);
 			return;
 		}
-		bindSocket(socket, userId, worldId);
+		bindSocket(socket, userId, worldId, zone);
 	});
 });
 
-function bindSocket(socket, uid, worldId) {
+function bindSocket(socket, uid, worldId, initialZone) {
 	// one live session per account: a fresh login supersedes the old socket
 	var existing = uidSockets.get(uid);
 	if (existing) {
@@ -412,7 +423,7 @@ function bindSocket(socket, uid, worldId) {
 
 	var msgWindow = { count: 0, resetAt: Date.now() + 1000 };
 
-	socket.on("switchZone", function (zoneName) {
+	function joinZone(zoneName) {
 		if (typeof zoneName !== "string") return;
 		zoneName = zoneName.slice(0, 100).replace(/[\x00-\x1f\x7f]/g, "");
 		if (!zoneName) return;
@@ -435,7 +446,13 @@ function bindSocket(socket, uid, worldId) {
 		}
 		socket.emit("playerList", peers);
 		socket.to(newRoom).emit("playerJoined", uid);
+	}
+
+	socket.on("switchZone", function (zoneName) {
+		joinZone(zoneName);
 	});
+
+	joinZone(initialZone);
 
 	socket.on("message", function (msg) {
 		// rate limit + size guard
