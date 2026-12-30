@@ -14,7 +14,7 @@ Anything already covered by the primary table (game.min.js) is skipped, so the
 two folders never overlap. CDN paths keep the client's layout
 (v1/atlases/..., images/..., etc.); external URLs go under
 external/<host>/<original path> (use --no-external to skip them). Files are
-written to oldprodigy/<version>/other_assets by default.
+written to oldprodigy/<version>/other by default.
 
 Examples:
     ./download_leftover_assets.py
@@ -39,7 +39,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 import download_daboss_assets as base  # noqa: E402  (same directory)
 
-DEFAULT_OUT = "other_assets"
+DEFAULT_OUT = "other"
 
 ATTR_RE = re.compile(r'(?:src|href)\s*=\s*["\']([^"\']+)["\']', re.I)
 CSS_URL_RE = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', re.I)
