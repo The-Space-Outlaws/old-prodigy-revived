@@ -27,9 +27,12 @@ images/... path, so the result is a drop-in replacement for the CDN root.
 
 Examples:
     ./download_daboss_assets.py
-    ./download_daboss_assets.py --version 1-39-0 --out "daboss assets"
+    ./download_daboss_assets.py --version 1-39-0
     ./download_daboss_assets.py --dry-run --list-files
     ./download_daboss_assets.py --types atlas,json --jobs 16
+
+By default, assets are written into oldprodigy/<version>, alongside that
+version's js/ and index.html. Use --out only to choose a different destination.
 """
 
 from __future__ import annotations
@@ -55,7 +58,6 @@ except ImportError:  # pragma: no cover
 
 REPO_ROOT = Path(__file__).resolve().parent
 DEFAULT_VERSION = "1-39-0"
-DEFAULT_OUT = "daboss assets"
 
 ASSET_TYPES = {"atlas", "json", "sprite", "spritesheet", "sfx", "bgm", "spine"}
 
@@ -441,7 +443,7 @@ def main() -> int:
     )
     ap.add_argument("--version", default=DEFAULT_VERSION, help=f"game version folder (default: {DEFAULT_VERSION})")
     ap.add_argument("--js", help="explicit path to game.min.js (overrides --version)")
-    ap.add_argument("--out", default=DEFAULT_OUT, help=f'output directory (default: "{DEFAULT_OUT}")')
+    ap.add_argument("--out", help="output directory (default: oldprodigy/<version>)")
     ap.add_argument("--jobs", type=int, default=8, help="parallel downloads (default: 8)")
     ap.add_argument("--types", help="comma-separated subset, e.g. atlas,json,sfx")
     ap.add_argument("--base", help="override ASSETS_LOCATION for relative paths")
@@ -451,6 +453,14 @@ def main() -> int:
     ap.add_argument("--no-verify", action="store_true", help="skip magic-byte/JSON validation")
     ap.add_argument("--quiet", action="store_true", help="only print failures and the summary")
     args = ap.parse_args()
+
+    if (
+        not args.version
+        or args.version in {".", ".."}
+        or "/" in args.version
+        or "\\" in args.version
+    ):
+        raise SystemExit("error: --version must be a single version-folder name")
 
     js_path = find_game_js(args.version, args.js)
     assets_location = args.base
@@ -468,7 +478,13 @@ def main() -> int:
             raise SystemExit(f"error: unknown --types: {', '.join(sorted(unknown))}")
 
     jobs, problems = build_jobs(assets_location, entries, want_types)
-    out_dir = Path(args.out).expanduser()
+    version_root = (REPO_ROOT / "oldprodigy").resolve()
+    js_version_dir = js_path.parent.parent.resolve()
+    if js_path.parent.name == "js" and js_version_dir.parent == version_root:
+        default_out = js_version_dir
+    else:
+        default_out = version_root / args.version
+    out_dir = Path(args.out).expanduser() if args.out else default_out
 
     print(f"source : {js_path}")
     print(f"base   : {assets_location}")
