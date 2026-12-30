@@ -32,7 +32,8 @@ Examples:
     ./download_daboss_assets.py --types atlas,json --jobs 16
 
 By default, assets are written into oldprodigy/<version>, alongside that
-version's js/ and index.html. Use --out only to choose a different destination.
+version's js/ and index.html. Use --out only to choose a subdirectory within
+that version folder.
 """
 
 from __future__ import annotations
@@ -443,7 +444,7 @@ def main() -> int:
     )
     ap.add_argument("--version", default=DEFAULT_VERSION, help=f"game version folder (default: {DEFAULT_VERSION})")
     ap.add_argument("--js", help="explicit path to game.min.js (overrides --version)")
-    ap.add_argument("--out", help="output directory (default: oldprodigy/<version>)")
+    ap.add_argument("--out", help="output subdirectory within oldprodigy/<version>")
     ap.add_argument("--jobs", type=int, default=8, help="parallel downloads (default: 8)")
     ap.add_argument("--types", help="comma-separated subset, e.g. atlas,json,sfx")
     ap.add_argument("--base", help="override ASSETS_LOCATION for relative paths")
@@ -481,14 +482,27 @@ def main() -> int:
     version_root = (REPO_ROOT / "oldprodigy").resolve()
     js_version_dir = js_path.parent.parent.resolve()
     if js_path.parent.name == "js" and js_version_dir.parent == version_root:
-        default_out = js_version_dir
+        output_version = js_version_dir.name
     else:
-        default_out = version_root / args.version
-    out_dir = Path(args.out).expanduser() if args.out else default_out
+        output_version = args.version
+    default_out = version_root / output_version
+    if args.out:
+        requested_out = Path(args.out).expanduser()
+        if not requested_out.is_absolute():
+            requested_out = default_out / requested_out
+        out_dir = requested_out.resolve()
+        try:
+            out_dir.relative_to(default_out)
+        except ValueError:
+            raise SystemExit(
+                f"error: --out must be within the version directory {default_out}"
+            )
+    else:
+        out_dir = default_out
 
     print(f"source : {js_path}")
     print(f"base   : {assets_location}")
-    print(f"assets : {len(entries)} entries -> {len(jobs)} files in {out_dir.resolve()}")
+    print(f"assets : {len(entries)} entries -> {len(jobs)} files in {out_dir}")
     if problems:
         print(f"warnings: {len(problems)}")
         for p in problems:
@@ -502,7 +516,7 @@ def main() -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "version": args.version,
+        "version": output_version,
         "source": str(js_path),
         "assets_location": assets_location,
         "files": jobs,
