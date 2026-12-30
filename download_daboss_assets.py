@@ -52,7 +52,6 @@ from urllib.parse import urlparse
 try:
     import requests
     from requests.adapters import HTTPAdapter
-    from urllib3.util.retry import Retry
 except ImportError:  # pragma: no cover
     sys.exit("error: this script needs 'requests' (pip install requests)")
 
@@ -303,16 +302,7 @@ def _session() -> requests.Session:
     s = getattr(_thread_local, "session", None)
     if s is None:
         s = requests.Session()
-        retry = Retry(
-            total=4,
-            connect=4,
-            read=4,
-            backoff_factor=0.6,
-            status_forcelist=(429, 500, 502, 503, 504),
-            allowed_methods=("GET",),
-            raise_on_status=False,
-        )
-        adapter = HTTPAdapter(max_retries=retry, pool_connections=4, pool_maxsize=4)
+        adapter = HTTPAdapter(pool_connections=4, pool_maxsize=4)
         s.mount("http://", adapter)
         s.mount("https://", adapter)
         s.headers.update(
@@ -372,38 +362,46 @@ def download_one(job: dict, out_dir: Path, force: bool, verify: bool) -> dict:
     target.parent.mkdir(parents=True, exist_ok=True)
     part = target.with_name(target.name + ".part")
 
-    try:
-        with _session().get(job["url"], stream=True, timeout=(15, 90)) as resp:
-            if resp.status_code != 200:
-                raise RuntimeError(f"HTTP {resp.status_code}")
-            expected = resp.headers.get("Content-Length")
-            encoded = resp.headers.get("Content-Encoding")
-            written = 0
-            with part.open("wb") as fh:
-                for chunk in resp.iter_content(chunk_size=1 << 16):
-                    if chunk:
-                        fh.write(chunk)
-                        written += len(chunk)
-            # Content-Length describes the wire body; requests transparently
-            # decompresses gzip/br, so only compare when nothing was encoded.
-            if expected is not None and expected.isdigit() and not encoded and written != int(expected):
-                raise RuntimeError(f"short read: {written}/{expected} bytes")
-        os.replace(part, target)
-    except Exception as exc:  # noqa: BLE001 - report and continue with the rest
-        part.unlink(missing_ok=True)
-        result["error"] = str(exc)
-        return result
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            with _session().get(job["url"], stream=True, timeout=(15, 90)) as resp:
+                if resp.status_code != 200:
+                    raise RuntimeError(f"HTTP {resp.status_code}")
+                expected = resp.headers.get("Content-Length")
+                encoded = resp.headers.get("Content-Encoding")
+                written = 0
+                with part.open("wb") as fh:
+                    for chunk in resp.iter_content(chunk_size=1 << 16):
+                        if chunk:
+                            fh.write(chunk)
+                            written += len(chunk)
+                # Content-Length describes the wire body; requests transparently
+                # decompresses gzip/br, so only compare when nothing was encoded.
+                if expected is not None and expected.isdigit() and not encoded and written != int(expected):
+                    raise RuntimeError(f"short read: {written}/{expected} bytes")
+            os.replace(part, target)
 
-    if verify:
-        ok, why = _verify_file(target)
-        if not ok:
-            target.unlink(missing_ok=True)
-            result["error"] = f"verification failed: {why}"
+            if verify:
+                ok, why = _verify_file(target)
+                if not ok:
+                    target.unlink(missing_ok=True)
+                    raise RuntimeError(f"verification failed: {why}")
+
+            result["status"] = "downloaded"
+            result["bytes"] = target.stat().st_size
+            result["attempts"] = attempt
             return result
-
-    result["status"] = "downloaded"
-    result["bytes"] = target.stat().st_size
-    return result
+        except Exception as exc:  # noqa: BLE001 - keep retrying transient failures
+            part.unlink(missing_ok=True)
+            result["error"] = str(exc)
+            delay = min(60.0, 2 ** min(attempt - 1, 6))
+            print(
+                f"[RETRY] {job['path']} attempt {attempt} failed ({exc}); "
+                f"retrying in {delay:.0f}s"
+            )
+            time.sleep(delay)
 
 
 # --------------------------------------------------------------------------- #
