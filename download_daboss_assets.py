@@ -27,12 +27,9 @@ images/... path, so the result is a drop-in replacement for the CDN root.
 
 Examples:
     ./download_daboss_assets.py
-    ./download_daboss_assets.py --version 1-39-0
+    ./download_daboss_assets.py --version 1-39-0 --out "daboss assets"
     ./download_daboss_assets.py --dry-run --list-files
     ./download_daboss_assets.py --types atlas,json --jobs 16
-
-By default, assets are written into oldprodigy/<version>/assets. Use --out
-only to choose a subdirectory within that assets folder.
 """
 
 from __future__ import annotations
@@ -52,11 +49,13 @@ from urllib.parse import urlparse
 try:
     import requests
     from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
 except ImportError:  # pragma: no cover
     sys.exit("error: this script needs 'requests' (pip install requests)")
 
 REPO_ROOT = Path(__file__).resolve().parent
 DEFAULT_VERSION = "1-39-0"
+DEFAULT_OUT = "daboss assets"
 
 ASSET_TYPES = {"atlas", "json", "sprite", "spritesheet", "sfx", "bgm", "spine"}
 
@@ -302,7 +301,16 @@ def _session() -> requests.Session:
     s = getattr(_thread_local, "session", None)
     if s is None:
         s = requests.Session()
-        adapter = HTTPAdapter(pool_connections=4, pool_maxsize=4)
+        retry = Retry(
+            total=4,
+            connect=4,
+            read=4,
+            backoff_factor=0.6,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET",),
+            raise_on_status=False,
+        )
+        adapter = HTTPAdapter(max_retries=retry, pool_connections=4, pool_maxsize=4)
         s.mount("http://", adapter)
         s.mount("https://", adapter)
         s.headers.update(
@@ -362,46 +370,38 @@ def download_one(job: dict, out_dir: Path, force: bool, verify: bool) -> dict:
     target.parent.mkdir(parents=True, exist_ok=True)
     part = target.with_name(target.name + ".part")
 
-    attempt = 0
-    while True:
-        attempt += 1
-        try:
-            with _session().get(job["url"], stream=True, timeout=(15, 90)) as resp:
-                if resp.status_code != 200:
-                    raise RuntimeError(f"HTTP {resp.status_code}")
-                expected = resp.headers.get("Content-Length")
-                encoded = resp.headers.get("Content-Encoding")
-                written = 0
-                with part.open("wb") as fh:
-                    for chunk in resp.iter_content(chunk_size=1 << 16):
-                        if chunk:
-                            fh.write(chunk)
-                            written += len(chunk)
-                # Content-Length describes the wire body; requests transparently
-                # decompresses gzip/br, so only compare when nothing was encoded.
-                if expected is not None and expected.isdigit() and not encoded and written != int(expected):
-                    raise RuntimeError(f"short read: {written}/{expected} bytes")
-            os.replace(part, target)
+    try:
+        with _session().get(job["url"], stream=True, timeout=(15, 90)) as resp:
+            if resp.status_code != 200:
+                raise RuntimeError(f"HTTP {resp.status_code}")
+            expected = resp.headers.get("Content-Length")
+            encoded = resp.headers.get("Content-Encoding")
+            written = 0
+            with part.open("wb") as fh:
+                for chunk in resp.iter_content(chunk_size=1 << 16):
+                    if chunk:
+                        fh.write(chunk)
+                        written += len(chunk)
+            # Content-Length describes the wire body; requests transparently
+            # decompresses gzip/br, so only compare when nothing was encoded.
+            if expected is not None and expected.isdigit() and not encoded and written != int(expected):
+                raise RuntimeError(f"short read: {written}/{expected} bytes")
+        os.replace(part, target)
+    except Exception as exc:  # noqa: BLE001 - report and continue with the rest
+        part.unlink(missing_ok=True)
+        result["error"] = str(exc)
+        return result
 
-            if verify:
-                ok, why = _verify_file(target)
-                if not ok:
-                    target.unlink(missing_ok=True)
-                    raise RuntimeError(f"verification failed: {why}")
-
-            result["status"] = "downloaded"
-            result["bytes"] = target.stat().st_size
-            result["attempts"] = attempt
+    if verify:
+        ok, why = _verify_file(target)
+        if not ok:
+            target.unlink(missing_ok=True)
+            result["error"] = f"verification failed: {why}"
             return result
-        except Exception as exc:  # noqa: BLE001 - keep retrying transient failures
-            part.unlink(missing_ok=True)
-            result["error"] = str(exc)
-            delay = min(60.0, 2 ** min(attempt - 1, 6))
-            print(
-                f"[RETRY] {job['path']} attempt {attempt} failed ({exc}); "
-                f"retrying in {delay:.0f}s"
-            )
-            time.sleep(delay)
+
+    result["status"] = "downloaded"
+    result["bytes"] = target.stat().st_size
+    return result
 
 
 # --------------------------------------------------------------------------- #
@@ -441,7 +441,7 @@ def main() -> int:
     )
     ap.add_argument("--version", default=DEFAULT_VERSION, help=f"game version folder (default: {DEFAULT_VERSION})")
     ap.add_argument("--js", help="explicit path to game.min.js (overrides --version)")
-    ap.add_argument("--out", help="output subdirectory within oldprodigy/<version>/assets")
+    ap.add_argument("--out", default=DEFAULT_OUT, help=f'output directory (default: "{DEFAULT_OUT}")')
     ap.add_argument("--jobs", type=int, default=8, help="parallel downloads (default: 8)")
     ap.add_argument("--types", help="comma-separated subset, e.g. atlas,json,sfx")
     ap.add_argument("--base", help="override ASSETS_LOCATION for relative paths")
@@ -451,14 +451,6 @@ def main() -> int:
     ap.add_argument("--no-verify", action="store_true", help="skip magic-byte/JSON validation")
     ap.add_argument("--quiet", action="store_true", help="only print failures and the summary")
     args = ap.parse_args()
-
-    if (
-        not args.version
-        or args.version in {".", ".."}
-        or "/" in args.version
-        or "\\" in args.version
-    ):
-        raise SystemExit("error: --version must be a single version-folder name")
 
     js_path = find_game_js(args.version, args.js)
     assets_location = args.base
@@ -476,30 +468,11 @@ def main() -> int:
             raise SystemExit(f"error: unknown --types: {', '.join(sorted(unknown))}")
 
     jobs, problems = build_jobs(assets_location, entries, want_types)
-    version_root = (REPO_ROOT / "oldprodigy").resolve()
-    js_version_dir = js_path.parent.parent.resolve()
-    if js_path.parent.name == "js" and js_version_dir.parent == version_root:
-        output_version = js_version_dir.name
-    else:
-        output_version = args.version
-    default_out = version_root / output_version / "assets"
-    if args.out:
-        requested_out = Path(args.out).expanduser()
-        if not requested_out.is_absolute():
-            requested_out = default_out / requested_out
-        out_dir = requested_out.resolve()
-        try:
-            out_dir.relative_to(default_out)
-        except ValueError:
-            raise SystemExit(
-                f"error: --out must be within the assets directory {default_out}"
-            )
-    else:
-        out_dir = default_out
+    out_dir = Path(args.out).expanduser()
 
     print(f"source : {js_path}")
     print(f"base   : {assets_location}")
-    print(f"assets : {len(entries)} entries -> {len(jobs)} files in {out_dir}")
+    print(f"assets : {len(entries)} entries -> {len(jobs)} files in {out_dir.resolve()}")
     if problems:
         print(f"warnings: {len(problems)}")
         for p in problems:
@@ -513,7 +486,7 @@ def main() -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "version": output_version,
+        "version": args.version,
         "source": str(js_path),
         "assets_location": assets_location,
         "files": jobs,
