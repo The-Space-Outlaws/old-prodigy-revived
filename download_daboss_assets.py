@@ -27,7 +27,7 @@ images/... path, so the result is a drop-in replacement for the CDN root.
 
 Examples:
     ./download_daboss_assets.py
-    ./download_daboss_assets.py --version 1-39-0 --out "daboss assets"
+    ./download_daboss_assets.py --version 1-39-0
     ./download_daboss_assets.py --dry-run --list-files
     ./download_daboss_assets.py --types atlas,json --jobs 16
 """
@@ -55,7 +55,6 @@ except ImportError:  # pragma: no cover
 
 REPO_ROOT = Path(__file__).resolve().parent
 DEFAULT_VERSION = "1-39-0"
-DEFAULT_OUT = "daboss assets"
 
 ASSET_TYPES = {"atlas", "json", "sprite", "spritesheet", "sfx", "bgm", "spine"}
 
@@ -434,14 +433,33 @@ def find_game_js(version: str, explicit: str | None) -> Path:
     raise SystemExit(f"error: could not find game.min.js for {version}.\nAvailable:\n  {hint}")
 
 
+def output_dir_for(version: str, js_path: Path) -> Path:
+    versions_root = (REPO_ROOT / "oldprodigy").resolve()
+    try:
+        relative_js = js_path.resolve().relative_to(versions_root)
+    except ValueError:
+        relative_js = None
+
+    if relative_js and len(relative_js.parts) >= 3 and relative_js.parts[1] == "js":
+        version = relative_js.parts[0]
+
+    version_dir = (versions_root / version).resolve()
+    try:
+        relative_version = version_dir.relative_to(versions_root)
+    except ValueError:
+        raise SystemExit(f"error: invalid version folder: {version!r}") from None
+    if len(relative_version.parts) != 1:
+        raise SystemExit(f"error: invalid version folder: {version!r}")
+    return version_dir / "assets"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Mirror every Prodigy.Assets file using the client's own relative paths.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("--version", default=DEFAULT_VERSION, help=f"game version folder (default: {DEFAULT_VERSION})")
-    ap.add_argument("--js", help="explicit path to game.min.js (overrides --version)")
-    ap.add_argument("--out", default=DEFAULT_OUT, help=f'output directory (default: "{DEFAULT_OUT}")')
+    ap.add_argument("--js", help="explicit path to game.min.js (version is inferred when inside oldprodigy/)")
     ap.add_argument("--jobs", type=int, default=8, help="parallel downloads (default: 8)")
     ap.add_argument("--types", help="comma-separated subset, e.g. atlas,json,sfx")
     ap.add_argument("--base", help="override ASSETS_LOCATION for relative paths")
@@ -459,6 +477,7 @@ def main() -> int:
         assets_location = parsed_location
     if not assets_location.endswith("/"):
         assets_location += "/"
+    out_dir = output_dir_for(args.version, js_path)
 
     want_types = ASSET_TYPES
     if args.types:
@@ -468,7 +487,6 @@ def main() -> int:
             raise SystemExit(f"error: unknown --types: {', '.join(sorted(unknown))}")
 
     jobs, problems = build_jobs(assets_location, entries, want_types)
-    out_dir = Path(args.out).expanduser()
 
     print(f"source : {js_path}")
     print(f"base   : {assets_location}")
