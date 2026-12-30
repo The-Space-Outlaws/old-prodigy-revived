@@ -31,9 +31,8 @@ Examples:
     ./download_daboss_assets.py --dry-run --list-files
     ./download_daboss_assets.py --types atlas,json --jobs 16
 
-By default, assets are written into oldprodigy/<version>, alongside that
-version's js/ and index.html. Use --out only to choose a subdirectory within
-that version folder.
+By default, assets are written into oldprodigy/<version>/assets. Use --out
+only to choose a subdirectory within that assets folder.
 """
 
 from __future__ import annotations
@@ -444,7 +443,7 @@ def main() -> int:
     )
     ap.add_argument("--version", default=DEFAULT_VERSION, help=f"game version folder (default: {DEFAULT_VERSION})")
     ap.add_argument("--js", help="explicit path to game.min.js (overrides --version)")
-    ap.add_argument("--out", help="output subdirectory within oldprodigy/<version>")
+    ap.add_argument("--out", help="output subdirectory within oldprodigy/<version>/assets")
     ap.add_argument("--jobs", type=int, default=8, help="parallel downloads (default: 8)")
     ap.add_argument("--types", help="comma-separated subset, e.g. atlas,json,sfx")
     ap.add_argument("--base", help="override ASSETS_LOCATION for relative paths")
@@ -485,7 +484,7 @@ def main() -> int:
         output_version = js_version_dir.name
     else:
         output_version = args.version
-    default_out = version_root / output_version
+    default_out = version_root / output_version / "assets"
     if args.out:
         requested_out = Path(args.out).expanduser()
         if not requested_out.is_absolute():
@@ -495,7 +494,7 @@ def main() -> int:
             out_dir.relative_to(default_out)
         except ValueError:
             raise SystemExit(
-                f"error: --out must be within the version directory {default_out}"
+                f"error: --out must be within the assets directory {default_out}"
             )
     else:
         out_dir = default_out
