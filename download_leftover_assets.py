@@ -13,11 +13,12 @@ This one finds everything else the client can pull:
 Anything already covered by the primary table (game.min.js) is skipped, so the
 two folders never overlap. CDN paths keep the client's layout
 (v1/atlases/..., images/..., etc.); external URLs go under
-external/<host>/<original path> (use --no-external to skip them).
+external/<host>/<original path> (use --no-external to skip them). Files are
+written to oldprodigy/<version>/other_assets by default.
 
 Examples:
     ./download_leftover_assets.py
-    ./download_leftover_assets.py --no-external --out "other assets"
+    ./download_leftover_assets.py --no-external
     ./download_leftover_assets.py --dry-run --list-files
 """
 
@@ -38,7 +39,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 import download_daboss_assets as base  # noqa: E402  (same directory)
 
-DEFAULT_OUT = "other assets"
+DEFAULT_OUT = "other_assets"
 
 ATTR_RE = re.compile(r'(?:src|href)\s*=\s*["\']([^"\']+)["\']', re.I)
 CSS_URL_RE = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', re.I)
@@ -247,8 +248,8 @@ def main() -> int:
     ap.add_argument("--version", default=base.DEFAULT_VERSION,
                     help=f"game version folder (default: {base.DEFAULT_VERSION})")
     ap.add_argument("--js", help="explicit path to the primary game.min.js")
-    ap.add_argument("--out", default=DEFAULT_OUT,
-                    help=f'output directory (default: "{DEFAULT_OUT}")')
+    ap.add_argument("--out",
+                    help=f'output directory (default: <version folder>/{DEFAULT_OUT})')
     ap.add_argument("--jobs", type=int, default=8, help="parallel downloads (default: 8)")
     ap.add_argument("--no-external", action="store_true",
                     help="skip third-party index.html scripts/CSS/fonts")
@@ -268,7 +269,8 @@ def main() -> int:
 
     jobs, notes = collect(version_dir, primary_js, assets_location, covered,
                           not args.no_external)
-    out_dir = Path(args.out).expanduser()
+    out_dir = (Path(args.out).expanduser() if args.out
+               else version_dir / DEFAULT_OUT)
 
     print(f"version : {version_dir}")
     print(f"table   : {len(covered)} files already covered by Prodigy.Assets")
