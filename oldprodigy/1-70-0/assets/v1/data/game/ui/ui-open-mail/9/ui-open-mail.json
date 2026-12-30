@@ -1,0 +1,216 @@
+{
+  "elements": [
+    {
+      "type": "SlicedGraphic",
+      "name": "woodBackground",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "relativeX": 0.5,
+      "relativeY": 0.5,
+      "relativeWidth": 0.55,
+      "relativeHeight": 0.72,
+      "atlasName": "ui-shared",
+      "baseFrameName": "bases/backgroundwood",
+      "sliceType": "nineScale",
+      "children": [
+        {
+          "type": "Button",
+          "name": "closeButton",
+          "anchorX": 0.55,
+          "anchorY": 0.45,
+          "relativeX": 1,
+          "relativeY": 0,
+          "relativeHeight": 0.1,
+          "relativeWidth": 0.05,
+          "visible": true,
+          "children": [
+            {
+              "type": "Graphic",
+              "name": "closeGraphic",
+              "anchorX": 0.5,
+              "anchorY": 0.5,
+              "relativeX": 0.5,
+              "relativeY": 0.5,
+              "atlasName": "ui-shared",
+              "frameName": "buttons/close"
+            }
+          ]
+        },
+        {
+          "type": "UIElement",
+          "name": "content",
+          "relativeWidth": 1,
+          "relativeHeight": 1,
+          "layoutConfig": {
+            "type": "vertical",
+            "alignment": "top",
+            "offset": 30,
+            "spacing": 20,
+            "ignoreInvisible": true
+          },
+          "children":[
+            {
+              "type": "Text",
+              "name": "titleText",
+              "relativeWidth": 0.92,
+              "height": 40,
+              "anchorX": 0.5,
+              "anchorY": 0,
+              "relativeX": 0.5,
+              "relativeY": 0,
+              "text": "WELCOME",
+              "font": "ui",
+              "fontSize": 0,
+              "horizontalAlignment": "center",
+              "verticalAlignment" : "top",
+              "visible": true
+            },
+            {
+              "type": "UIElement",
+              "name": "imageContainer",
+              "relativeWidth": 1,
+              "height": 100,
+              "anchorX": 0,
+              "anchorY": 0.5,
+              "relativeY": 0.5,
+              "children": [
+                {
+                  "type": "Graphic",
+                  "name": "imageLoader",
+                  "anchorX": 0.5,
+                  "anchorY": 0.5,
+                  "relativeX": 0.5,
+                  "relativeY": 0.5,
+                  "atlasName": "core",
+                  "frameName": "icon-loading"
+                }
+              ]
+            },
+            {
+              "type": "Text",
+              "name": "bodyText",
+              "relativeWidth": 0.9,
+              "height": 40,
+              "anchorX": 0.5,
+              "anchorY": 0,
+              "relativeX": 0.5,
+              "relativeY": 0,
+              "text": "Sample Text",
+              "font": "black",
+              "fontSize": 20,
+              "horizontalAlignment": "center",
+              "verticalAlignment" : "top",
+              "visible": true
+            },
+            {
+              "type": "UIElement",
+              "name": "actionButtonContainer",
+              "width": 400,
+              "height": 40,
+              "relativeX": 0.5,
+              "anchorX": 0.5,
+              "visible": true,
+              "children": [
+                {
+                  "type": "Button",
+                  "name": "actionButton",
+                  "width": 400,
+                  "height": 40,
+                  "relativeX": 0.5,
+                  "anchorX": 0.5,
+                  "visible": true,
+                  "children": [
+                    {
+                      "type": "SlicedGraphic",
+                      "name": "actionButtonGraphic",
+                      "atlasName": "ui-shared",
+                      "baseFrameName": "buttons/green",
+                      "sliceType": "threeScale",
+                      "height": 40,
+                      "relativeWidth": 1
+                    },
+                    {
+                      "type": "Text",
+                      "name": "actionButtonText",
+                      "relativeWidth": 1,
+                      "height": 30,
+                      "text": "CHECK IT OUT!",
+                      "font": "ui",
+                      "fontSize": 0,
+                      "horizontalAlignment": "center",
+                      "verticalAlignment" : "bottom",
+                      "visible": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "UIElement",
+              "name": "attachmentContainer",
+              "relativeWidth": 1,
+              "height": 120,
+              "anchorX": 0,
+              "anchorY": 1,
+              "relativeY": 0.95,
+              "layoutConfig": {
+                "type": "horizontal",
+                "alignment": "center",
+                "spacing": 10
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "type": "SlicedGraphic",
+      "name": "attachmentItem",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "relativeX": 0.5,
+      "relativeY": 0.5,
+      "width": 100,
+      "height" : 100,
+      "atlasName": "ui-shared",
+      "baseFrameName": "bases/beige",
+      "sliceType": "nineScale",
+      "children": [
+        {
+          "type": "UIElement",
+          "name": "attachmentImage",
+          "relativeWidth": 1,
+          "relativeHeight": 1
+        },
+        {
+          "type": "Text",
+          "name": "amount",
+          "anchorX": 1,
+          "anchorY": 1,
+          "relativeX": 0.9,
+          "relativeY": 0.9,
+          "relativeWidth": 1,
+          "height": 30,
+          "text": "",
+          "font": "general",
+          "fontSize": 20,
+          "horizontalAlignment": "right",
+          "verticalAlignment": "bottom",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "type": "Graphic",
+      "name": "mailImage",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "relativeX": 0.5,
+      "relativeY": 0.5,
+      "atlasName": "icons-menu",
+      "frameName": "indicator"
+    }
+  ]
+}

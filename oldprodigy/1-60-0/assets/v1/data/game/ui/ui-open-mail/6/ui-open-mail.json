@@ -1,0 +1,148 @@
+{
+  "elements": [
+    {
+      "type": "SlicedGraphic",
+      "name": "woodBackground",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "relativeX": 0.5,
+      "relativeY": 0.5,
+      "relativeWidth": 0.55,
+      "relativeHeight": 0.72,
+      "atlasName": "ui-shared",
+      "baseFrameName": "bases/backgroundwood",
+      "sliceType": "nineScale",
+      "children": [
+        {
+          "type": "Button",
+          "name": "closeButton",
+          "anchorX": 0.55,
+          "anchorY": 0.45,
+          "relativeX": 1,
+          "relativeY": 0,
+          "relativeHeight": 0.1,
+          "relativeWidth": 0.05,
+          "visible": true,
+          "children": [
+            {
+              "type": "Graphic",
+              "name": "closeGraphic",
+              "anchorX": 0.5,
+              "anchorY": 0.5,
+              "relativeX": 0.5,
+              "relativeY": 0.5,
+              "atlasName": "ui-shared",
+              "frameName": "buttons/close"
+            }
+          ]
+        },
+        {
+          "type": "UIElement",
+          "name": "content",
+          "relativeWidth": 1,
+          "relativeHeight": 1,
+          "layoutConfig": {
+            "type": "vertical",
+            "alignment": "top",
+            "offset": 30,
+            "spacing": 20
+          },
+          "children":[
+            {
+              "type": "Text",
+              "name": "titleText",
+              "relativeWidth": 0.92,
+              "height": 40,
+              "anchorX": 0.5,
+              "anchorY": 0,
+              "relativeX": 0.5,
+              "relativeY": 0,
+              "text": "WELCOME",
+              "font": "ui",
+              "fontSize": 0,
+              "horizontalAlignment": "center",
+              "verticalAlignment" : "top",
+              "visible": true
+            },
+            {
+              "type": "UIElement",
+              "name": "imageContainer",
+              "relativeWidth": 1,
+              "height": 100,
+              "anchorX": 0,
+              "anchorY": 0.5,
+              "relativeY": 0.5,
+              "children": [
+                {
+                  "type": "Graphic",
+                  "name": "imageLoader",
+                  "anchorX": 0.5,
+                  "anchorY": 0.5,
+                  "relativeX": 0.5,
+                  "relativeY": 0.5,
+                  "atlasName": "core",
+                  "frameName": "icon-loading"
+                }
+              ]
+            },
+            {
+              "type": "Text",
+              "name": "bodyText",
+              "relativeWidth": 0.9,
+              "height": 40,
+              "anchorX": 0.5,
+              "anchorY": 0,
+              "relativeX": 0.5,
+              "relativeY": 0,
+              "text": "Sample Text",
+              "font": "black",
+              "fontSize": 20,
+              "horizontalAlignment": "center",
+              "verticalAlignment" : "top",
+              "visible": true
+            },
+            {
+              "type": "UIElement",
+              "name": "attachmentContainer",
+              "relativeWidth": 1,
+              "height": 120,
+              "anchorX": 0,
+              "anchorY": 1,
+              "relativeY": 0.95,
+              "layoutConfig": {
+                "type": "horizontal",
+                "alignment": "center",
+                "spacing": 10
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "type": "SlicedGraphic",
+      "name": "attachmentItem",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "relativeX": 0.5,
+      "relativeY": 0.5,
+      "width": 100,
+      "height" : 100,
+      "atlasName": "ui-shared",
+      "baseFrameName": "bases/beige",
+      "sliceType": "nineScale"
+    },
+    {
+      "type": "Graphic",
+      "name": "mailImage",
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "relativeX": 0.5,
+      "relativeY": 0.5,
+      "atlasName": "icons-menu",
+      "frameName": "indicator"
+    }
+  ]
+}

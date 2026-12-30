@@ -1,0 +1,131 @@
+{
+    "elements": [
+        {
+            "type": "SlicedGraphic",
+            "name": "background",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.5,
+            "relativeWidth": 0.5,
+            "relativeHeight": 0.5,
+            "atlasName": "core",
+            "sliceBaseName": "shine",
+            "sliceType": "nine",
+            "children": [
+                {
+                    "type": "Button",
+                    "name": "closeBtn",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 1,
+                    "relativeY": 0,
+                    "width": 100,
+                    "height": 100,
+                    "atlasName": "icon",
+                    "frameName": "close"
+                },
+                {
+                    "type": "SlicedGraphic",
+                    "name": "contentBackground",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.5,
+                    "relativeWidth": 0.95,
+                    "relativeHeight": 0.95,
+                    "atlasName": "ui-shared",
+                    "sliceBaseName": "panel/beige",
+                    "sliceType": "nine",
+                    "children": [
+                        {
+                            "type": "Text",
+                            "name": "titleText",
+                            "relativeWidth": 1,
+                            "text": "TITLE HERE",
+                            "font": "font name here",
+                            "fontSize": 27,
+                            "horizontalAlignment": "center"
+                        },
+                        {
+                            "type": "SlicedGraphic",
+                            "name": "brownishBackground",
+                            "anchorY": 0.5,
+                            "relativeY": 0.5,
+                            "relativeHeight": 0.84,
+                            "relativeWidth": 0.33,
+                            "atlasName": "ui-shared",
+                            "sliceBaseName": "panel/brownish",
+                            "children": [
+                                {
+                                    "type": "Graphic",
+                                    "name": "itemImage",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0,
+                                    "relativeX": 0.5,
+                                    "width": 50,
+                                    "height": 50,
+                                    "atlasName": "core",
+                                    "frameName": "empty"
+                                },
+                                {
+                                    "type": "SlicedButton",
+                                    "name": "actionBtn",
+                                    "anchorX": 0.5,
+                                    "anchorY": 1,
+                                    "relativeWidth": 0.95,
+                                    "height": 40,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.95,
+                                    "atlasName": "core",
+                                    "sliceBaseName": "button",
+                                    "children": [
+                                        {
+                                            "type": "Text",
+                                            "name": "actionBtnText",
+                                            "anchorY": 0.5,
+                                            "relativeY": 0.5,
+                                            "relativeWidth": 1,
+                                            "relativeHeight": 1,
+                                            "text": "BUTTON TEXT HERE",
+                                            "font": "some font",
+                                            "fontSize": 12,
+                                            "horizontalAlignment": "center"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Text",
+                            "name": "descriptionText",
+                            "anchorY": 0.5,
+                            "relativeX": 0.41,
+                            "relativeY": 0.5,
+                            "relativeHeight": 0.84,
+                            "relativeWidth": 0.59,
+                            "text": "DESCRIPTION TEXT HERE",
+                            "font": "some font",
+                            "fontSize": 12,
+                            "horizontalAlignment": "left"
+                        },
+                        {
+                            "type": "Text",
+                            "name": "otherText",
+                            "anchorY": 1,
+                            "relativeX": 0.41,
+                            "relativeY": 0.92,
+                            "relativeWidth": 0.59,
+                            "relativeHeight": 0.16,
+                            "text": "HEART BONUS TEXT HERE",
+                            "font": "some other font",
+                            "fontSize": 12,
+                            "horizontalAlignment": "left"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "templates": []
+}

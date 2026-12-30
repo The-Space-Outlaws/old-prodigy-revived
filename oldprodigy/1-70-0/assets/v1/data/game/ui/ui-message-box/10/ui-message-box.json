@@ -1,0 +1,225 @@
+{
+    "elements": [
+        {
+            "type": "WoodSlicedPanel",
+            "name": "woodBackground",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.5,
+            "width": 680,
+            "relativeHeight": 0.5,
+            "atlasName": "ui-shared",
+            "baseFrameName": "bases/backgroundwood",
+            "sliceType": "nineScale",
+            "children": [
+                {
+                    "type": "UIElement",
+                    "name": "panelContainer",
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.96,
+                    "children":[
+                        {
+                            "type": "Button",
+                            "name": "closeButton",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 1,
+                            "relativeY": 0,
+                            "relativeHeight": 0.15,
+                            "relativeWidth": 0.08,
+                            "visible": false,
+                            "children": [
+                                {
+                                    "type": "Graphic",
+                                    "name": "closeGraphic",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "atlasName": "ui-shared",
+                                    "frameName": "buttons/close"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "SlicedGraphic",
+                            "name": "contentBackground",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "relativeWidth": 0.86,
+                            "relativeHeight": 0.61,
+                            "atlasName": "ui-shared",
+                            "baseFrameName": "bases/matte",
+                            "sliceType": "nineScale",
+                            "children": [
+                                {
+                                    "type": "UIElement",
+                                    "name": "textContainer",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "relativeWidth": 0.9,
+                                    "relativeHeight": 0.9,
+                                    "children": [
+                                        {
+                                            "type": "Text",
+                                            "name": "contentText",
+                                            "relativeHeight": 1,
+                                            "relativeWidth": 1,
+                                            "text": "",
+                                            "font": "general",
+                                            "fontSize": 20,
+                                            "horizontalAlignment": "left"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Button",
+                            "name": "noButton",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.36,
+                            "relativeY": 0.9,
+                            "relativeHeight": 0.13,
+                            "width": 160,
+                            "visible": false,
+                            "children": [
+                                {
+                                    "type": "SlicedGraphic",
+                                    "name": "noGraphic",
+                                    "atlasName": "ui-shared",
+                                    "baseFrameName": "buttons/red",
+                                    "sliceType": "three",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 40,
+                                    "relativeWidth": 1
+                                },
+                                {
+                                    "type": "Text",
+                                    "name": "noText",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 30,
+                                    "relativeWidth": 1,
+                                    "text": "NO",
+                                    "font": "ui",
+                                    "fontSize": 0,
+                                    "horizontalAlignment": "center",
+                                    "forceUpperCase": true
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Button",
+                            "name": "okayButton",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.9,
+                            "relativeHeight": 0.13,
+                            "width": 160,
+                            "visible": false,
+                            "children": [
+                                {
+                                    "type": "SlicedGraphic",
+                                    "name": "okayGraphic",
+                                    "atlasName": "ui-shared",
+                                    "baseFrameName": "buttons/orange",
+                                    "sliceType": "three",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 40,
+                                    "relativeWidth": 1
+                                },
+                                {
+                                    "type": "Text",
+                                    "name": "okayText",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 30,
+                                    "relativeWidth": 1,
+                                    "text": "OKAY",
+                                    "font": "ui",
+                                    "fontSize": 0,
+                                    "horizontalAlignment": "center",
+                                    "forceUpperCase": true
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Button",
+                            "name": "yesButton",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.64,
+                            "relativeY": 0.9,
+                            "relativeHeight": 0.13,
+                            "width": 160,
+                            "visible": false,
+                            "children": [
+                                {
+                                    "type": "SlicedGraphic",
+                                    "name": "yesGraphic",
+                                    "atlasName": "ui-shared",
+                                    "baseFrameName": "buttons/green",
+                                    "sliceType": "three",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 40,
+                                    "relativeWidth": 1
+                                },
+                                {
+                                    "type": "Text",
+                                    "name": "yesText",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 30,
+                                    "relativeWidth": 1,
+                                    "text": "YES",
+                                    "font": "ui",
+                                    "fontSize": 0,
+                                    "horizontalAlignment": "center",
+                                    "forceUpperCase": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "SlicedBanner",
+                    "name": "titleBanner",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": -0.05,
+                    "relativeWidth": 0.8,
+                    "relativeHeight": 0.28,
+                    "atlasName": "ui-shared",
+                    "baseFrameName": "banners/red",
+                    "text": "BANNER",
+                    "visible": false
+                }
+            ]
+        }
+    ],
+    "templates": []
+}
