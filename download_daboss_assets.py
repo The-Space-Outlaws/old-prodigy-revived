@@ -26,7 +26,8 @@ A few entries use an absolute `base` (the login atlas points at jsDelivr); those
 are fetched from their absolute URL but still written under the matching
 images/... path, so the result is a drop-in replacement for the CDN root.
 Relative asset paths are downloaded from the Prodigy CDN by default; use
-`--base` to override it.
+`--base` to override it. The asset folder is discovered from the version's
+loader routes or, when unavailable, from structured paths in its asset table.
 
 Examples:
     ./download_daboss_assets.py
@@ -109,6 +110,17 @@ ASSET_FILE_EXTENSIONS = {
     ".xml",
 }
 ASSET_PATH_PREFIXES = ("audio/", "fonts/", "images/", "v1/")
+ASSET_ROOT_ROUTES = (
+    "atlases/",
+    "audio/",
+    "bitmap-fonts/",
+    "data/game/streamed-map/",
+    "single-images/",
+    "spine/",
+    "spritesheets/",
+    "tiled-data/",
+    "tilesets/",
+)
 
 
 # --------------------------------------------------------------------------- #
@@ -259,10 +271,34 @@ def _asset_folder(src: str, entries: dict[str, dict]) -> str:
     if match:
         return match.group(1).strip("/")
 
+    route_pattern = "|".join(
+        re.escape(route.rstrip("/")) for route in ASSET_ROOT_ROUTES
+    )
+    roots = re.findall(
+        rf"""["']([A-Za-z0-9_-]+)/(?:{route_pattern})/["']""", src
+    )
+    if roots:
+        return max(roots, key=roots.count)
+
+    roots = []
+    for fields in entries.values():
+        base = fields.get("base", "").strip("/")
+        for route in ASSET_ROOT_ROUTES:
+            route = route.rstrip("/")
+            if base.endswith("/" + route):
+                root = base[: -(len(route) + 1)].strip("/")
+                if root:
+                    roots.append(root)
+                break
+    if roots:
+        return max(roots, key=roots.count)
+
     roots = [
         fields["base"].strip("/").split("/", 1)[0]
         for fields in entries.values()
         if fields.get("base", "").strip("/")
+        and fields["base"].strip("/").split("/", 1)[0]
+        not in {"assets", "audio", "fonts", "images"}
     ]
     return max(roots, key=roots.count) if roots else "v1"
 
@@ -378,8 +414,15 @@ def parse_assets_source(js_path: Path) -> tuple[str, dict[str, dict]]:
         obj = _strip_comments(table_text[obj_open + 1 : obj_close])
 
         fields: dict[str, str] = {}
+        value_token = (
+            r'(?:[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*(?:\(\))?|'
+            r'"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)'
+        )
         for fm in re.finditer(
-            r'([A-Za-z_$][\w$]*)\s*:\s*("(?:[^"\\]|\\.)*"|[^,\n}]+)', obj
+            r'([A-Za-z_$][\w$]*)\s*:\s*('
+            + value_token
+            + rf'(?:\s*\+\s*{value_token})*|[^,\n}}]+)',
+            obj,
         ):
             name, raw = fm.group(1), fm.group(2).strip()
             value = _resolve_value(raw, variables)
@@ -896,6 +939,7 @@ def main() -> int:
 
     print(f"source : {js_path}")
     print(f"base   : {assets_location}")
+    print(f"folder : {asset_folder}")
     print(
         f"assets : {len(entries)} table entries + {len(literal_jobs)} direct "
         f"references -> {len(jobs)} files in {out_dir.resolve()}"
@@ -916,6 +960,7 @@ def main() -> int:
         "version": args.version,
         "source": str(js_path),
         "assets_location": assets_location,
+        "asset_folder": asset_folder,
         "files": jobs,
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
