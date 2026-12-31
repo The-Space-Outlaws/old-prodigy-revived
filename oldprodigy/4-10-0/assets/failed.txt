@@ -1,0 +1,2 @@
+https://cdn.prodigygame.com/game/assets/v1/audio/sfx-18/1/sfx-18.mp3	HTTP 403
+https://cdn.prodigygame.com/game/assets/v1/audio/sfx-18/1/sfx-18.ogg	HTTP 403
