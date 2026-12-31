@@ -64,6 +64,7 @@ DEFAULT_ASSETS_LOCATION = "https://cdn.prodigygame.com/game/assets/"
 ASSET_TYPES = {
     "atlas",
     "bitmapFont",
+    "image",
     "json",
     "images",
     "local",
@@ -75,6 +76,8 @@ ASSET_TYPES = {
     "sfx",
     "bgm",
     "spine",
+    "tileset-data",
+    "tilesetdata",
 }
 
 
@@ -407,11 +410,12 @@ def build_jobs(
     for asset_id, fields in entries.items():
         kind = fields.get("type", "")
         normalized_kind = kind.lower()
+        if not kind:
+            problems.append(f"{asset_id}: missing asset type")
+            continue
         if normalized_kind not in normalized_want_types:
-            if kind and normalized_kind not in normalized_asset_types:
+            if normalized_kind not in normalized_asset_types:
                 problems.append(f"{asset_id}: unknown asset type {kind!r}")
-            elif not kind:
-                problems.append(f"{asset_id}: missing asset type")
             continue
         base = fields.get("base", "")
         v = fields.get("v", "")
@@ -420,7 +424,7 @@ def build_jobs(
         if "fullURL" in fields and not full_url:
             problems.append(f"{asset_id} ({kind}): empty fullURL")
             continue
-        if normalized_kind in {"json", "script", "sprite", "spritesheet"} and full_url:
+        if full_url:
             add(asset_id, kind, full_url)
             continue
 
@@ -430,6 +434,13 @@ def build_jobs(
                 if "url" not in fields:
                     problems.append(f"{asset_id} ({kind}): missing url")
                 # Empty URLs are placeholders populated dynamically by the game.
+                continue
+            add(asset_id, kind, _combine(base, url))
+
+        elif normalized_kind in {"image", "images", "tileset-data", "tilesetdata"}:
+            url = fields.get("url")
+            if not url:
+                problems.append(f"{asset_id} ({kind}): missing url")
                 continue
             add(asset_id, kind, _combine(base, url))
 
@@ -491,6 +502,12 @@ def build_jobs(
                 problems.append(f"{asset_id} (spine): missing v")
                 continue
             add(asset_id, kind, f"v1/spine/{asset_id}/{v}/{asset_id}.json")
+        else:
+            url = fields.get("url")
+            if url:
+                add(asset_id, kind, _combine(base, url))
+            else:
+                problems.append(f"{asset_id} ({kind}): unsupported asset type or missing url")
 
     return sorted(jobs.values(), key=lambda j: j["path"]), problems
 
@@ -705,10 +722,11 @@ def main() -> int:
         assets_location += "/"
     out_dir = output_dir_for(args.version, js_path)
 
-    want_types = ASSET_TYPES
+    version_types = {fields["type"] for fields in entries.values() if fields.get("type")}
+    want_types = version_types
     if args.types:
         want_types = {t.strip() for t in args.types.split(",") if t.strip()}
-        known_types = {kind.lower() for kind in ASSET_TYPES}
+        known_types = {kind.lower() for kind in ASSET_TYPES | version_types}
         unknown = {t for t in want_types if t.lower() not in known_types}
         if unknown:
             raise SystemExit(f"error: unknown --types: {', '.join(sorted(unknown))}")
