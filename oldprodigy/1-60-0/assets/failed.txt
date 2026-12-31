@@ -1,0 +1,4 @@
+https://s3.amazonaws.com/stripe-uploads/acct_1uHJuagHrUveG4F55AQkmerchant-icon-1423856248513-Prodigy-Ed-Small.jpg	HTTP 403
+https://cdn.prodigygame.com/game/assets/v1/single-images/login-google-signin/1/login-google-signin.png	HTTP 403
+https://cdn.prodigygame.com/game/assets/v1/tiled-data/map-lamplight-c1-starlight_festival.json	HTTP 403
+https://cdn.prodigygame.com/game/assets/v1/tiled-data/map-lamplight-c1-pumpkinfest.json	HTTP 403

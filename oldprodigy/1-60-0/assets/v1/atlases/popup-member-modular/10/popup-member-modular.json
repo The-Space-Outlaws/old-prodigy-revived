@@ -1,0 +1,246 @@
+{"frames": {
+
+"banner-overlay1":
+{
+	"frame": {"x":2,"y":964,"w":456,"h":30},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":456,"h":30},
+	"sourceSize": {"w":456,"h":30},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"banner-overlay2":
+{
+	"frame": {"x":460,"y":964,"w":456,"h":30},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":456,"h":30},
+	"sourceSize": {"w":456,"h":30},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"body-text-overlay1":
+{
+	"frame": {"x":2,"y":726,"w":520,"h":76},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":520,"h":76},
+	"sourceSize": {"w":520,"h":76},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"body-text-overlay2":
+{
+	"frame": {"x":2,"y":804,"w":462,"h":76},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":462,"h":76},
+	"sourceSize": {"w":462,"h":76},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"exit-button":
+{
+	"frame": {"x":466,"y":804,"w":50,"h":56},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":50,"h":56},
+	"sourceSize": {"w":50,"h":56},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"gear-box":
+{
+	"frame": {"x":2,"y":572,"w":628,"h":152},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":628,"h":152},
+	"sourceSize": {"w":628,"h":152},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/2000-gold":
+{
+	"frame": {"x":712,"y":572,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/catch-more-pets":
+{
+	"frame": {"x":712,"y":738,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/climb-the-dark-tower":
+{
+	"frame": {"x":774,"y":2,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/cool-new-styles":
+{
+	"frame": {"x":774,"y":168,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/cute-and-cool-buddies":
+{
+	"frame": {"x":774,"y":334,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/friends-visit-house":
+{
+	"frame": {"x":880,"y":500,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/iconbox-TEST":
+{
+	"frame": {"x":880,"y":666,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/level-faster":
+{
+	"frame": {"x":918,"y":832,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/member-chests":
+{
+	"frame": {"x":942,"y":2,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/minigame-boosts":
+{
+	"frame": {"x":942,"y":168,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/more-gold":
+{
+	"frame": {"x":1110,"y":2,"w":165,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":165,"h":164},
+	"sourceSize": {"w":165,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/more-spins":
+{
+	"frame": {"x":942,"y":334,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/new-house":
+{
+	"frame": {"x":1110,"y":168,"w":165,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":165,"h":164},
+	"sourceSize": {"w":165,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/potions":
+{
+	"frame": {"x":1048,"y":500,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/second-catch":
+{
+	"frame": {"x":1048,"y":666,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"icons/special-house-furniture":
+{
+	"frame": {"x":1086,"y":832,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"member-button":
+{
+	"frame": {"x":2,"y":882,"w":248,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":248,"h":80},
+	"sourceSize": {"w":248,"h":80},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"parent-link-hud-badge-large":
+{
+	"frame": {"x":524,"y":726,"w":186,"h":186},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":186,"h":186},
+	"sourceSize": {"w":186,"h":186},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"popup-box":
+{
+	"frame": {"x":2,"y":2,"w":770,"h":568},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":770,"h":568},
+	"sourceSize": {"w":770,"h":568},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"sign-up-button":
+{
+	"frame": {"x":252,"y":882,"w":248,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":248,"h":80},
+	"sourceSize": {"w":248,"h":80},
+	"pivot": {"x":0.5,"y":0.5}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "popup-member-modular.png",
+	"format": "RGBA5555",
+	"size": {"w":1277,"h":998},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:cee761ada16c981b3878bb598763bc50:8ae93e6d3515339979142e7658da0c71:7bdf3f39b28b2ad67d84155b8db6e03d$"
+}
+}
