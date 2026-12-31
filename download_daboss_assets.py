@@ -76,7 +76,11 @@ ASSET_TYPES = {
     "spritesheet",
     "sfx",
     "bgm",
+    "audio",
     "spine",
+    "tileset",
+    "tiledMap",
+    "streamedMap",
     "tileset-data",
     "tilesetdata",
 }
@@ -250,6 +254,19 @@ def _game_data_config(js_path: Path, src: str) -> tuple[str | None, str | None]:
     return data_path, str(data_version) if data_version is not None else None
 
 
+def _asset_folder(src: str, entries: dict[str, dict]) -> str:
+    match = re.search(r"\bASSET_FOLDER\s*(?:=|:)\s*[\"']([^\"']+)[\"']", src)
+    if match:
+        return match.group(1).strip("/")
+
+    roots = [
+        fields["base"].strip("/").split("/", 1)[0]
+        for fields in entries.values()
+        if fields.get("base", "").strip("/")
+    ]
+    return max(roots, key=roots.count) if roots else "v1"
+
+
 def _resolve_dynamic_data_url(
     raw: str, src: str, data_path: str | None, data_version: str | None
 ) -> str | None:
@@ -395,12 +412,16 @@ def _is_absolute(url: str) -> bool:
 
 
 def build_jobs(
-    assets_location: str, entries: dict[str, dict], want_types: set[str]
+    assets_location: str,
+    entries: dict[str, dict],
+    want_types: set[str],
+    asset_folder: str | None = None,
 ) -> tuple[list[dict], list[str]]:
     jobs: dict[str, dict] = {}
     problems: list[str] = []
     normalized_want_types = {asset_type.lower() for asset_type in want_types}
     normalized_asset_types = {asset_type.lower() for asset_type in ASSET_TYPES}
+    root = (asset_folder or _asset_folder("", entries)).strip("/")
 
     def add(asset_id: str, kind: str, url: str) -> None:
         if _is_absolute(url):
@@ -458,6 +479,14 @@ def build_jobs(
         if normalized_kind in {"json", "script", "sprite", "spritesheet"}:
             url = fields.get("url")
             if not url:
+                if normalized_kind == "spritesheet" and v:
+                    filename = fields.get("filename") or asset_id
+                    add(
+                        asset_id,
+                        kind,
+                        f"{root}/spritesheets/{filename}/{v}/{filename}.png",
+                    )
+                    continue
                 if "url" not in fields:
                     problems.append(f"{asset_id} ({kind}): missing url")
                 # Empty URLs are placeholders populated dynamically by the game.
@@ -477,11 +506,11 @@ def build_jobs(
                 add(asset_id, kind, _combine(base, image_url))
                 add(asset_id, kind, _combine(base, json_url))
                 continue
-            key = fields.get("key", asset_id)
+            key = fields.get("filename") or fields.get("key") or asset_id
             if not v:
                 problems.append(f"{asset_id} (atlas): missing v")
                 continue
-            prefix = _combine(base or "v1/atlases/", f"{key}/{v}/{key}")
+            prefix = _combine(base or f"{root}/atlases/", f"{key}/{v}/{key}")
             add(asset_id, kind, prefix + ".png")
             add(asset_id, kind, prefix + ".json")
 
@@ -498,13 +527,19 @@ def build_jobs(
             if not v:
                 problems.append(f"{asset_id} (singleImage): missing v")
                 continue
-            add(asset_id, kind, f"v1/single-images/{asset_id}/{v}/{asset_id}.png")
+            filename = fields.get("filename") or asset_id
+            add(
+                asset_id,
+                kind,
+                f"{root}/single-images/{filename}/{v}/{filename}.png",
+            )
 
         elif normalized_kind == "bitmapfont":
             if not v:
                 problems.append(f"{asset_id} (bitmapFont): missing v")
                 continue
-            stem = f"v1/bitmap-fonts/{asset_id}/{v}/{asset_id}"
+            filename = fields.get("filename") or asset_id
+            stem = f"{root}/bitmap-fonts/{filename}/{v}/{filename}"
             add(asset_id, kind, stem + ".png")
             add(asset_id, kind, stem + ".xml")
 
@@ -516,9 +551,38 @@ def build_jobs(
             if not v:
                 problems.append(f"{asset_id} ({kind}): missing v")
                 continue
-            stem = f"v1/audio/{asset_id}/{v}/{asset_id}"
+            filename = fields.get("filename") or asset_id
+            stem = f"{root}/audio/{filename}/{v}/{filename}"
             add(asset_id, kind, stem + ".ogg")
             add(asset_id, kind, stem + ".mp3")
+
+        elif normalized_kind == "audio":
+            url = fields.get("url")
+            if url:
+                add(asset_id, kind, _combine(base, url))
+            else:
+                problems.append(f"{asset_id} ({kind}): missing url")
+
+        elif normalized_kind in {"tileset", "tiledmap", "streamedmap"}:
+            url = fields.get("url")
+            if url:
+                add(asset_id, kind, _combine(base, url))
+                continue
+            if not v:
+                problems.append(f"{asset_id} ({kind}): missing v")
+                continue
+            filename = fields.get("filename") or asset_id
+            folder = {
+                "tileset": "tilesets",
+                "tiledmap": "tiled-data",
+                "streamedmap": "data/game/streamed-map",
+            }[normalized_kind]
+            extension = ".png" if normalized_kind == "tileset" else ".json"
+            add(
+                asset_id,
+                kind,
+                f"{root}/{folder}/{filename}/{v}/{filename}{extension}",
+            )
 
         elif normalized_kind == "spine":
             json_url = fields.get("json") or fields.get("url")
@@ -528,7 +592,10 @@ def build_jobs(
             if not v:
                 problems.append(f"{asset_id} (spine): missing v")
                 continue
-            add(asset_id, kind, f"v1/spine/{asset_id}/{v}/{asset_id}.json")
+            filename = fields.get("filename") or asset_id
+            stem = f"{root}/spine/{filename}/{v}/{filename}"
+            add(asset_id, kind, stem + ".json")
+            add(asset_id, kind, stem + ".png")
         else:
             url = fields.get("url")
             if url:
@@ -797,7 +864,9 @@ def main() -> int:
     args = ap.parse_args()
 
     js_path = find_game_js(args.version, args.js)
+    js_source = js_path.read_text(encoding="utf-8", errors="replace")
     parsed_location, entries = parse_assets_source(js_path)
+    asset_folder = _asset_folder(js_source, entries)
     assets_location = args.base or parsed_location
     if not assets_location.endswith("/"):
         assets_location += "/"
@@ -812,10 +881,10 @@ def main() -> int:
         if unknown:
             raise SystemExit(f"error: unknown --types: {', '.join(sorted(unknown))}")
 
-    jobs, problems = build_jobs(assets_location, entries, want_types)
-    literal_entries = _literal_asset_entries(
-        js_path.read_text(encoding="utf-8", errors="replace")
+    jobs, problems = build_jobs(
+        assets_location, entries, want_types, asset_folder=asset_folder
     )
+    literal_entries = _literal_asset_entries(js_source)
     literal_jobs, literal_problems = build_jobs(
         assets_location, literal_entries, {"image"}
     )
