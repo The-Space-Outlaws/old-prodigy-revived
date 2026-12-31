@@ -32,6 +32,7 @@ Examples:
     ./download_daboss_assets.py --version 1-39-0
     ./download_daboss_assets.py --dry-run --list-files
     ./download_daboss_assets.py --types atlas,json --jobs 16
+    ./download_daboss_assets.py --skip-existing
 """
 
 from __future__ import annotations
@@ -63,6 +64,9 @@ ASSET_TYPES = {
     "atlas",
     "bitmapFont",
     "json",
+    "local",
+    "localAtlas",
+    "script",
     "singleImage",
     "sprite",
     "spritesheet",
@@ -144,43 +148,150 @@ def _resolve_value(raw: str, variables: dict[str, str], depth: int = 0) -> str |
         return literal
     if re.fullmatch(r"-?\d+(?:\.\d+)?", raw):
         return raw
-    if depth < 8 and re.fullmatch(r"[A-Za-z_$][\w$]*", raw):
-        return variables.get(raw)
+    if depth < 8 and raw == "window.location.href":
+        return ""
+    if depth < 8:
+        token = r'(?:[A-Za-z_$][\w$]*\.)*[A-Za-z_$][\w$]*|"(?:[^"\\]|\\.)*"'
+        if re.fullmatch(rf"(?:{token})(?:\s*\+\s*(?:{token}))*", raw):
+            values = []
+            for part in re.split(r"\s*\+\s*", raw):
+                literal = _js_string_literal(part)
+                if literal is not None:
+                    values.append(literal)
+                    continue
+                name = part.rsplit(".", 1)[-1]
+                value = variables.get(part, variables.get(name))
+                if value is None:
+                    return None
+                values.append(value)
+            return "".join(values)
     return None
+
+
+def _asset_table(text: str) -> tuple[int, int] | None:
+    candidates: list[tuple[int, int, int]] = []
+    direct = list(re.finditer(r"this\.(?:_assets|assets)\s*=\s*\{", text))
+    assignments = direct or list(
+        re.finditer(
+            r'\b[A-Za-z_$][\w$]*\s*=\s*(?P<open>\{)\s*'
+            r'(?:"(?:[^"\\]|\\.)*"|[A-Za-z_$][\w$]*)\s*:\s*\{',
+            text,
+        )
+    )
+    for match in assignments:
+        open_idx = match.end() - 1 if direct else match.start("open")
+        try:
+            close_idx = _find_matching_brace(text, open_idx)
+        except ValueError:
+            continue
+        table = text[open_idx : close_idx + 1]
+        score = len(re.findall(r'\btype\s*:\s*["\']', table))
+        if score >= (1 if direct else 2):
+            candidates.append((score, open_idx, close_idx))
+    if not candidates:
+        return None
+    _, open_idx, close_idx = max(candidates)
+    return open_idx, close_idx
+
+
+def _game_data_config(js_path: Path, src: str) -> tuple[str | None, str | None]:
+    path_match = re.search(r'\bgameDataPath\s*(?:=|:)\s*"([^"]+)"', src)
+    version_match = re.search(
+        r'\bgameDataVersion\s*(?:=|:)\s*(?:"([^"]+)"|(\d+))', src
+    )
+    data_path = path_match.group(1) if path_match else None
+    data_version = (
+        version_match.group(1) or version_match.group(2)
+        if version_match
+        else None
+    )
+
+    config_path = js_path.parent.parent / "assets" / "data" / "prodigy-game.json"
+    if config_path.is_file() and (not data_path or not data_version):
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        values = {
+            item.get("name"): item.get("value")
+            for item in config
+            if isinstance(item, dict)
+        }
+        data_path = data_path or values.get("gameDataPath")
+        data_version = data_version or values.get("gameDataVersion")
+    return data_path, str(data_version) if data_version is not None else None
+
+
+def _resolve_dynamic_data_url(
+    raw: str, src: str, data_path: str | None, data_version: str | None
+) -> str | None:
+    match = re.fullmatch(
+        r"[A-Za-z_$][\w$]*\.get(Data|Stores)URI\(\)", raw.strip()
+    )
+    if not match or not data_path:
+        return None
+
+    name = "data" if match.group(1) == "Data" else "stores"
+    method = re.search(
+        rf"(?:get{name.title()}URI\s*:\s*function|"
+        rf"prototype\.get{name.title()}URI\s*=\s*function)",
+        src,
+    )
+    method_text = src[method.start() : method.start() + 700] if method else ""
+    versioned_path = bool(
+        data_version
+        and "gameDataVersion" in method_text
+        and f"/{name}.json" in method_text
+    )
+    version_part = f"{data_version}/" if versioned_path else ""
+    return f"{data_path}{version_part}{name}.json"
 
 
 def parse_assets_source(js_path: Path) -> tuple[str, dict[str, dict]]:
     src = js_path.read_text(encoding="utf-8", errors="replace")
 
-    m = re.search(r'ASSETS_LOCATION"?\]?\s*(?:=|:)\s*"([^"]+)"', src)
+    m = re.search(
+        r'"GameConstants\.Build\.ASSETS_LOCATION"\s*:\s*"([^"]+)"', src
+    ) or re.search(r'ASSETS_LOCATION"?\]?\s*(?:=|:)\s*"([^"]+)"', src)
     assets_location = m.group(1) if m else DEFAULT_ASSETS_LOCATION
+    data_path, data_version = _game_data_config(js_path, src)
 
-    fn = re.search(r"Prodigy\.Assets\s*=\s*function\s*\([^)]*\)\s*\{", src)
-    if not fn:
-        table = re.search(r"this\._assets\s*=\s*\{", src)
-        if table:
-            constructors = list(
-                re.finditer(r"\bfunction\s*\([^)]*\)\s*\{", src[: table.start()])
-            )
-            fn = constructors[-1] if constructors else None
-        if not fn:
-            raise SystemExit(f"error: could not find the Prodigy.Assets table in {js_path}")
-    body_open = fn.end() - 1
-    body_close = _find_matching_brace(src, body_open)
-    body = src[body_open + 1 : body_close]
-
-    table_at = body.find("this._assets")
-    if table_at < 0:
-        raise SystemExit("error: Prodigy.Assets has no this._assets table")
-    brace_at = body.find("{", table_at)
+    table = _asset_table(src)
+    if not table:
+        raise SystemExit(
+            f"error: could not find a Prodigy asset table in {js_path}"
+        )
+    table_open, table_close = table
+    table_scope_start = 0
+    table_scope_end = len(src)
+    functions = re.finditer(
+        r"\bfunction\s*\([^)]*\)\s*\{", src[:table_open]
+    )
+    for candidate in reversed(list(functions)):
+        function_open = candidate.end() - 1
+        try:
+            function_close = _find_matching_brace(src, function_open)
+        except ValueError:
+            continue
+        if function_close >= table_close:
+            table_scope_start = function_open + 1
+            table_scope_end = function_close
+            break
+    table_scope = src[table_scope_start:table_scope_end]
+    brace_at = table_open - table_scope_start
+    table_close -= table_scope_start
 
     # Base-directory variables, e.g. x = "v1/atlases/".
     variables: dict[str, str] = {}
-    prelude = _strip_comments(body[:table_at])
+    folder = re.search(r'\bASSET_FOLDER\s*(?:=|:)\s*"([^"]+)"', src)
+    if folder:
+        variables["ASSET_FOLDER"] = folder.group(1)
+    prelude = _strip_comments(table_scope[:brace_at])
+    value_expr = (
+        r'(?:[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*|'
+        r'"(?:[^"\\]|\\.)*")'
+    )
     assignments = list(
         re.finditer(
-            r'(?:^|[,;{\s])(?:var\s+)?([A-Za-z_$][\w$]*)\s*=\s*'
-            r'("(?:[^"\\]|\\.)*"(?:\s*\+\s*"(?:[^"\\]|\\.)*")*)',
+            r"(?:^|[,;{\s])(?:var\s+)?([A-Za-z_$][\w$]*)\s*=\s*"
+            + f"({value_expr}(?:\\s*\\+\\s*{value_expr})*)",
             prelude,
         )
     )
@@ -197,7 +308,7 @@ def parse_assets_source(js_path: Path) -> tuple[str, dict[str, dict]]:
         if not changed:
             break
 
-    table_text = body[brace_at : _find_matching_brace(body, brace_at) + 1]
+    table_text = table_scope[brace_at : table_close + 1]
 
     entries: dict[str, dict] = {}
     first_entry = re.search(
@@ -224,6 +335,10 @@ def parse_assets_source(js_path: Path) -> tuple[str, dict[str, dict]]:
         ):
             name, raw = fm.group(1), fm.group(2).strip()
             value = _resolve_value(raw, variables)
+            if value is None:
+                value = _resolve_dynamic_data_url(
+                    raw, src, data_path, data_version
+                )
             if value is not None:
                 fields[name] = value
         if fields:
@@ -261,9 +376,21 @@ def build_jobs(
             full = assets_location + url
         rel = full[len(assets_location) :] if full.startswith(assets_location) else None
         if rel is None:
-            # Absolute override (jsDelivr etc.) -- keep the meaningful images/ or v1/ path.
+            # Keep recognizable asset paths from absolute overrides.
             m = re.search(r"/((?:images|v1)/.*)$", full)
-            rel = m.group(1) if m else None
+            if m:
+                rel = m.group(1)
+            else:
+                parts = urlparse(full)
+                route = re.search(r"/oldprodigy/[^/]+/(.*)$", parts.path)
+                if route:
+                    rel = route.group(1)
+                elif "/assets/" in parts.path:
+                    rel = "assets/" + parts.path.split("/assets/", 1)[1]
+                elif "/game/" in parts.path:
+                    rel = parts.path.split("/game/", 1)[1]
+                elif parts.netloc:
+                    rel = f"external/{parts.netloc}{parts.path}"
         if not rel:
             problems.append(f"{asset_id} ({kind}): cannot derive local path from {full}")
             return
@@ -283,23 +410,40 @@ def build_jobs(
         v = fields.get("v", "")
 
         full_url = fields.get("fullURL")
-        if kind in {"json", "sprite", "spritesheet"} and full_url:
+        if "fullURL" in fields and not full_url:
+            continue
+        if kind in {"json", "script", "sprite", "spritesheet"} and full_url:
             add(asset_id, kind, full_url)
             continue
 
-        if kind in {"json", "sprite", "spritesheet"}:
+        if kind in {"json", "script", "sprite", "spritesheet"}:
             url = fields.get("url")
             if not url:
-                problems.append(f"{asset_id} ({kind}): missing url")
+                if "url" not in fields:
+                    problems.append(f"{asset_id} ({kind}): missing url")
                 continue
             add(asset_id, kind, _combine(base, url))
 
         elif kind == "atlas":
+            image_url, json_url = fields.get("url"), fields.get("json")
+            if image_url and json_url:
+                add(asset_id, kind, _combine(base, image_url))
+                add(asset_id, kind, _combine(base, json_url))
+                continue
             key = fields.get("key", asset_id)
             if not v:
                 problems.append(f"{asset_id} (atlas): missing v")
                 continue
             prefix = _combine(base or "v1/atlases/", f"{key}/{v}/{key}")
+            add(asset_id, kind, prefix + ".png")
+            add(asset_id, kind, prefix + ".json")
+
+        elif kind in {"local", "localAtlas"}:
+            key = fields.get("key", asset_id)
+            if not v:
+                problems.append(f"{asset_id} ({kind}): missing v")
+                continue
+            prefix = _combine(base or "assets/images/", f"{key}/{v}/{key}")
             add(asset_id, kind, prefix + ".png")
             add(asset_id, kind, prefix + ".json")
 
@@ -318,6 +462,10 @@ def build_jobs(
             add(asset_id, kind, stem + ".xml")
 
         elif kind in {"sfx", "bgm"}:
+            url = fields.get("url")
+            if url:
+                add(asset_id, kind, _combine(base, url))
+                continue
             if not v:
                 problems.append(f"{asset_id} ({kind}): missing v")
                 continue
@@ -399,14 +547,24 @@ def _verify_file(path: Path) -> tuple[bool, str]:
     return True, ""
 
 
-def download_one(job: dict, out_dir: Path, force: bool, verify: bool) -> dict:
+def download_one(
+    job: dict,
+    out_dir: Path,
+    force: bool,
+    verify: bool,
+    skip_existing: bool = False,
+) -> dict:
     target = out_dir / job["path"]
     result = dict(job)
     result["status"] = "failed"
     result["error"] = ""
 
-    if target.exists() and not force:
-        if target.stat().st_size > 0:
+    if target.exists() and not force and skip_existing:
+        if verify:
+            valid, _ = _verify_file(target)
+        else:
+            valid = target.stat().st_size > 0
+        if valid:
             result["status"] = "skipped"
             return result
         target.unlink(missing_ok=True)
@@ -509,10 +667,18 @@ def main() -> int:
     ap.add_argument("--types", help="comma-separated subset, e.g. atlas,json,sfx")
     ap.add_argument(
         "--base",
-        default=DEFAULT_ASSETS_LOCATION,
-        help=f"asset base URL for relative paths (default: {DEFAULT_ASSETS_LOCATION})",
+        help="asset base URL for relative paths (defaults to the value in game.min.js)",
     )
-    ap.add_argument("--force", action="store_true", help="re-download files that already exist")
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="re-download existing files (default; retained for compatibility)",
+    )
+    ap.add_argument(
+        "--skip-existing",
+        action="store_true",
+        help="skip valid files that already exist",
+    )
     ap.add_argument("--dry-run", action="store_true", help="build the list but download nothing")
     ap.add_argument("--list-files", action="store_true", help="print every source/destination pair")
     ap.add_argument("--no-verify", action="store_true", help="skip magic-byte/JSON validation")
@@ -520,8 +686,8 @@ def main() -> int:
     args = ap.parse_args()
 
     js_path = find_game_js(args.version, args.js)
-    _, entries = parse_assets_source(js_path)
-    assets_location = args.base
+    parsed_location, entries = parse_assets_source(js_path)
+    assets_location = args.base or parsed_location
     if not assets_location.endswith("/"):
         assets_location += "/"
     out_dir = output_dir_for(args.version, js_path)
@@ -566,7 +732,13 @@ def main() -> int:
     started = time.time()
 
     def run(job: dict) -> dict:
-        return download_one(job, out_dir, args.force, not args.no_verify)
+        return download_one(
+            job,
+            out_dir,
+            args.force,
+            not args.no_verify,
+            skip_existing=args.skip_existing,
+        )
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         futures = [pool.submit(run, job) for job in jobs]
