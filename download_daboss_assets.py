@@ -30,6 +30,7 @@ Relative asset paths are downloaded from the Prodigy CDN by default; use
 Examples:
     ./download_daboss_assets.py
     ./download_daboss_assets.py --version 1-39-0
+    ./download_daboss_assets.py --version 4-10-0
     ./download_daboss_assets.py --dry-run --list-files
     ./download_daboss_assets.py --types atlas,json --jobs 16
     ./download_daboss_assets.py --skip-existing
@@ -368,6 +369,8 @@ def build_jobs(
 ) -> tuple[list[dict], list[str]]:
     jobs: dict[str, dict] = {}
     problems: list[str] = []
+    normalized_want_types = {asset_type.lower() for asset_type in want_types}
+    normalized_asset_types = {asset_type.lower() for asset_type in ASSET_TYPES}
 
     def add(asset_id: str, kind: str, url: str) -> None:
         if _is_absolute(url):
@@ -402,29 +405,34 @@ def build_jobs(
 
     for asset_id, fields in entries.items():
         kind = fields.get("type", "")
-        if kind not in want_types:
-            if kind and kind not in ASSET_TYPES:
+        normalized_kind = kind.lower()
+        if normalized_kind not in normalized_want_types:
+            if kind and normalized_kind not in normalized_asset_types:
                 problems.append(f"{asset_id}: unknown asset type {kind!r}")
+            elif not kind:
+                problems.append(f"{asset_id}: missing asset type")
             continue
         base = fields.get("base", "")
         v = fields.get("v", "")
 
         full_url = fields.get("fullURL")
         if "fullURL" in fields and not full_url:
+            problems.append(f"{asset_id} ({kind}): empty fullURL")
             continue
-        if kind in {"json", "script", "sprite", "spritesheet"} and full_url:
+        if normalized_kind in {"json", "script", "sprite", "spritesheet"} and full_url:
             add(asset_id, kind, full_url)
             continue
 
-        if kind in {"json", "script", "sprite", "spritesheet"}:
+        if normalized_kind in {"json", "script", "sprite", "spritesheet"}:
             url = fields.get("url")
             if not url:
                 if "url" not in fields:
                     problems.append(f"{asset_id} ({kind}): missing url")
+                # Empty URLs are placeholders populated dynamically by the game.
                 continue
             add(asset_id, kind, _combine(base, url))
 
-        elif kind == "atlas":
+        elif normalized_kind == "atlas":
             image_url, json_url = fields.get("url"), fields.get("json")
             if image_url and json_url:
                 add(asset_id, kind, _combine(base, image_url))
@@ -438,7 +446,7 @@ def build_jobs(
             add(asset_id, kind, prefix + ".png")
             add(asset_id, kind, prefix + ".json")
 
-        elif kind in {"local", "localAtlas"}:
+        elif normalized_kind in {"local", "localatlas"}:
             key = fields.get("key", asset_id)
             if not v:
                 problems.append(f"{asset_id} ({kind}): missing v")
@@ -447,13 +455,13 @@ def build_jobs(
             add(asset_id, kind, prefix + ".png")
             add(asset_id, kind, prefix + ".json")
 
-        elif kind == "singleImage":
+        elif normalized_kind == "singleimage":
             if not v:
                 problems.append(f"{asset_id} (singleImage): missing v")
                 continue
             add(asset_id, kind, f"v1/single-images/{asset_id}/{v}/{asset_id}.png")
 
-        elif kind == "bitmapFont":
+        elif normalized_kind == "bitmapfont":
             if not v:
                 problems.append(f"{asset_id} (bitmapFont): missing v")
                 continue
@@ -461,7 +469,7 @@ def build_jobs(
             add(asset_id, kind, stem + ".png")
             add(asset_id, kind, stem + ".xml")
 
-        elif kind in {"sfx", "bgm"}:
+        elif normalized_kind in {"sfx", "bgm"}:
             url = fields.get("url")
             if url:
                 add(asset_id, kind, _combine(base, url))
@@ -473,7 +481,11 @@ def build_jobs(
             add(asset_id, kind, stem + ".ogg")
             add(asset_id, kind, stem + ".mp3")
 
-        elif kind == "spine":
+        elif normalized_kind == "spine":
+            json_url = fields.get("json") or fields.get("url")
+            if json_url:
+                add(asset_id, kind, _combine(base, json_url))
+                continue
             if not v:
                 problems.append(f"{asset_id} (spine): missing v")
                 continue
@@ -695,7 +707,8 @@ def main() -> int:
     want_types = ASSET_TYPES
     if args.types:
         want_types = {t.strip() for t in args.types.split(",") if t.strip()}
-        unknown = want_types - ASSET_TYPES
+        known_types = {kind.lower() for kind in ASSET_TYPES}
+        unknown = {t for t in want_types if t.lower() not in known_types}
         if unknown:
             raise SystemExit(f"error: unknown --types: {', '.join(sorted(unknown))}")
 
@@ -713,7 +726,7 @@ def main() -> int:
         for job in jobs:
             print(f"  {job['path']}\n    <- {job['url']}")
     if args.dry_run:
-        return 0
+        return 1 if problems else 0
 
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
@@ -769,8 +782,11 @@ def main() -> int:
         f"{counts['failed']} failed ({total} total)"
     )
     print(f"output: {out_dir.resolve()}")
-    if failures:
-        print(f"failures: {out_dir / 'failed.txt'}")
+    if failures or problems:
+        if problems:
+            print("incomplete: one or more asset-table entries could not be mapped to files")
+        if failures:
+            print(f"failures: {out_dir / 'failed.txt'}")
         return 1
     return 0
 
