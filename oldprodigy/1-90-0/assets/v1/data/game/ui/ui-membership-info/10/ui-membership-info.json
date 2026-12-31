@@ -1,0 +1,330 @@
+{
+    "elements": [
+        {
+            "type": "Graphic",
+            "name": "background",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.5,
+            "width": 770,
+            "height": 568,
+            "atlasName": "popup-member-modular",
+            "frameName": "popup-box",
+            "children": [
+                {
+                    "type": "Graphic",
+                    "name": "bannerOverlay",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.1,
+                    "atlasName": "popup-member-modular",
+                    "frameName": "banner-overlay-blank"
+                },
+                {
+                    "type": "Button",
+                    "name": "rightArrowButton",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 1.02,
+                    "relativeY": 0.53,
+                    "height": 56,
+                    "width": 64,
+                    "children": [
+                        {
+                            "type": "Graphic",
+                            "name": "rightArrowSprite",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "atlasName": "popup-member-modular",
+                            "frameName": "buttons/arrow-right"
+                        }
+                    ]
+                },
+                {
+                    "type": "Button",
+                    "name": "leftArrowButton",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": -0.02,
+                    "relativeY": 0.53,
+                    "height": 56,
+                    "width": 64,
+                    "children": [
+                        {
+                            "type": "Graphic",
+                            "name": "leftArrowSprite",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "height": 56,
+                            "width": 64,
+                            "atlasName": "popup-member-modular",
+                            "frameName": "buttons/arrow-right"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "templates": [
+        {
+            "type": "UIElement",
+            "name": "congrats0",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.5,
+            "relativeWidth": 1,
+            "relativeHeight": 1,
+            "children": [
+                {
+                    "type": "Text",
+                    "name": "header",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.1,
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.1,
+                    "textKey": "MEMBERSHIP_CONGRATULATIONS",
+                    "font": "ui",
+                    "fontSize": 0,
+                    "horizontalAlignment": "center",
+                    "verticalAlignment": "center"
+                },
+                {
+                    "type": "Text",
+                    "name": "body",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.3,
+                    "relativeWidth": 0.8,
+                    "relativeHeight": 1,
+                    "textKey": "MEMBERSHIP_CLOUD_MOUNT",
+                    "font": "black",
+                    "fontSize": 20,
+                    "horizontalAlignment": "center",
+                    "verticalAlignment": "center"
+                },
+                {
+                    "type": "Graphic",
+                    "name": "cloudMount",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.6,
+                    "width": 320,
+                    "height": 243,
+                    "atlasName": "popup-member-modular",
+                    "frameName": "cloud-mount-member"
+                },
+                {
+                    "type": "Graphic",
+                    "name": "noot",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": -0.15,
+                    "relativeY": 0.95,
+                    "atlasName": "npc-face-noot",
+                    "frameName": "face_2"
+                }
+            ]
+        },
+        {
+            "type": "UIElement",
+            "name": "congrats1",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.5,
+            "relativeWidth": 1,
+            "relativeHeight": 1,
+            "children": [
+                {
+                    "type": "Text",
+                    "name": "header",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.1,
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.1,
+                    "textKey": "MEMBERSHIP_CONGRATULATIONS",
+                    "font": "ui",
+                    "fontSize": 0,
+                    "horizontalAlignment": "center",
+                    "verticalAlignment": "center"
+                },
+                {
+                    "type": "Text",
+                    "name": "body",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.3,
+                    "relativeWidth": 0.8,
+                    "relativeHeight": 1,
+                    "textKey": "MEMBERSHIP_MOUNT_EQUIP",
+                    "font": "black",
+                    "fontSize": 20,
+                    "horizontalAlignment": "center",
+                    "verticalAlignment": "center"
+                },
+                {
+                    "type": "Button",
+                    "name": "closeButton",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.987,
+                    "relativeY": 0.115,
+                    "width": 50,
+                    "height": 56,
+                    "children": [
+                        {
+                            "type": "Graphic",
+                            "name": "closeGraphic",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "relativeWidth": 1,
+                            "relativeHeight": 1,
+                            "atlasName": "popup-member-modular",
+                            "frameName": "exit-button"
+                        }
+                    ]
+                },
+                {
+                    "type": "Graphic",
+                    "name": "toggleScreenshot",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.6,
+                    "width": 320,
+                    "height": 220,
+                    "atlasName": "popup-member-modular",
+                    "frameName": "cloud-mount-howto"
+                },
+                {
+                    "type": "Graphic",
+                    "name": "noot",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": -0.15,
+                    "relativeY": 0.95,
+                    "atlasName": "npc-face-noot",
+                    "frameName": "face_2"
+                }
+            ]
+        },
+        {
+            "type": "UIElement",
+            "name": "becomeMember0",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.5,
+            "relativeWidth": 1,
+            "relativeHeight": 1,
+            "children": [
+                {
+                    "type": "Text",
+                    "name": "header",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.1,
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.1,
+                    "textKey": "MEMBERSHIP_GET_MOUNT",
+                    "font": "ui",
+                    "fontSize": 0,
+                    "horizontalAlignment": "center",
+                    "verticalAlignment": "center"
+                },
+                {
+                    "type": "Text",
+                    "name": "body",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.3,
+                    "relativeWidth": 0.8,
+                    "relativeHeight": 1,
+                    "textKey": "MEMBERSHIP_GET_MOUNT_BODY",
+                    "font": "black",
+                    "fontSize": 20,
+                    "horizontalAlignment": "center",
+                    "verticalAlignment": "center"
+                },
+                {
+                    "type": "Button",
+                    "name": "closeButton",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.987,
+                    "relativeY": 0.115,
+                    "width": 50,
+                    "height": 56,
+                    "children": [
+                        {
+                            "type": "Graphic",
+                            "name": "closeGraphic",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "relativeWidth": 1,
+                            "relativeHeight": 1,
+                            "atlasName": "popup-member-modular",
+                            "frameName": "exit-button"
+                        }
+                    ]
+                },
+                {
+                    "type": "Graphic",
+                    "name": "cloudMount",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.6,
+                    "width": 320,
+                    "height": 243,
+                    "atlasName": "popup-member-modular",
+                    "frameName": "cloud-mount-member"
+                },
+                {
+                    "type": "Button",
+                    "name": "signUpButton",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0.955,
+                    "relativeHeight": 0.1,
+                    "relativeWidth": 0.3,
+                    "children": [
+                        {
+                            "type": "Graphic",
+                            "name": "closeGraphic",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "width": 248,
+                            "height": 80,
+                            "atlasName": "popup-member-modular",
+                            "frameName": "member-button"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

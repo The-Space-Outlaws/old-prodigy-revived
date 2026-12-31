@@ -1,0 +1,39 @@
+{"frames": {
+
+"1":
+{
+	"frame": {"x":0,"y":0,"w":82,"h":272},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":82,"h":272},
+	"sourceSize": {"w":82,"h":272},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"2":
+{
+	"frame": {"x":0,"y":272,"w":82,"h":272},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":82,"h":272},
+	"sourceSize": {"w":82,"h":272},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"3":
+{
+	"frame": {"x":0,"y":544,"w":82,"h":272},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":82,"h":272},
+	"sourceSize": {"w":82,"h":272},
+	"pivot": {"x":0.5,"y":0.5}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "boss-titan-spark.png",
+	"format": "RGBA8888",
+	"size": {"w":82,"h":816},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:e28ea0c5b2f1f2b2fa51d623c5f06b6d:56cb9630a239612e821b16a933f8903e:f099b27ef8439700ff5ee9c36b96d7da$"
+}
+}

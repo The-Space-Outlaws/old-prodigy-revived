@@ -1,0 +1,322 @@
+{
+    "elements": [
+        {
+            "type": "SlicedGraphic",
+            "name": "woodBackground",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.45,
+            "relativeWidth": 0.5,
+            "relativeHeight": 0.68,
+            "atlasName": "ui-shared",
+            "baseFrameName": "bases/backgroundwood",
+            "sliceType": "nineScale",
+            "children": [		
+				{
+                    "type": "UIElement",
+                    "name": "progressContainer",
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.96,
+                    "children":[
+						{
+							"type": "UIElement",
+							"name": "rewardsContainer",
+							"relativeWidth": 1,
+							"relativeHeight": 1,
+							"visible": true,
+							"children":[	
+								{
+									"type": "Graphic",
+									"name": "harveyGraphic",
+									"anchorX": 0.5,
+									"anchorY": 0.5,
+									"relativeX": 0.2,
+									"relativeY": 0.29,
+									"atlasName": "npc-face-harvey",
+									"frameName": "face_1"
+								},
+								{
+									"type": "Text",
+									"name": "infoText",
+									"relativeHeight": 0.3,
+									"relativeWidth": 0.57,
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.33,
+									"relativeY": 0.12,
+									"textKey": "UI_TITAN_BATTLES_INFO",
+									"font": "black",
+									"fontSize": 20,
+									"horizontalAlignment": "left",
+									"verticalAlignment" : "center"
+								},	
+								{
+									"type": "SlicedGraphic",
+									"name": "textBackground",
+									"anchorX": 0.5,
+									"anchorY": 0.5,
+									"relativeX": 0.5,
+									"relativeY": 0.73,
+									"relativeWidth": 0.85,
+									"relativeHeight": 0.38,
+									"atlasName": "ui-shared",
+									"baseFrameName": "bases/matte",
+									"sliceType": "nineScale",
+									"children": [
+										{	
+										"type": "SlicedGraphic",
+										"name": "battlesWon",
+										"anchorX": 0,
+										"anchorY": 0,
+										"relativeX": 0.35,
+										"relativeY": -0.1,
+										"relativeWidth": 0.3,
+										"relativeHeight": 0.55,
+										"atlasName": "ui-shared",
+										"baseFrameName": "banners/tag",
+										"sliceType": "threeScale",
+										"children": [ 
+											{
+												"type": "Graphic",
+												"name": "battlesWonText",
+												"anchorX": 0,
+												"anchorY": 0,
+												"relativeX": 0.15,
+												"relativeY": 0.12,
+												"atlasName": "ui-titan",
+												"frameName": "battles-won"
+											}
+										]
+										},
+										{
+											"type": "SlicedGraphic",
+											"name": "leftRope",
+											"anchorX": 0,
+											"anchorY": 0,
+											"relativeX": 0.075,
+											"relativeY": -0.01,
+											"relativeWidth": 0.3,
+											"relativeHeight": 0.55,
+											"atlasName": "ui-shared",
+											"baseFrameName": "banners/rope-horiz",
+											"sliceType": "three",
+											"children": [ 
+											]
+										},
+										{
+											"type": "SlicedGraphic",
+											"name": "rightRope",
+											"anchorX": 0,
+											"anchorY": 0,
+											"relativeX": 0.63,
+											"relativeY": -0.01,
+											"relativeWidth": 0.3,
+											"relativeHeight": 0.55,
+											"atlasName": "ui-shared",
+											"baseFrameName": "banners/rope-horiz",
+											"sliceType": "three",
+											"children": [ 
+											]
+										},										
+										{
+											"type": "Slider",
+											"name": "progressSlider",
+											"relativeY": 0.18,
+											"relativeX": 0.05,
+											"relativeWidth": 0.9,
+											"height": 80,
+
+											"atlasName": "ui-shared",
+											"activeTrackBaseFrameName": "scroll-tracks/pink-large-fill",
+											"inactiveTrackBaseFrameName": "scroll-tracks/pink-large-track",
+
+											"showHead": false,
+											"isVertical": false,
+											"isInteractive": false
+										}
+									]
+								}
+							]
+						},						
+						{
+							"type": "UIElement",
+							"name": "infoContainer",
+							"relativeWidth": 1,
+							"relativeHeight": 1,
+							"visible": false,
+							"children":[	
+								{
+									"type": "Text",
+									"name": "infoText",
+									"relativeHeight": 0.3,
+									"relativeWidth": 0.9,
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.05,
+									"relativeY": 0,
+									"textKey": "UI_TITAN_APPEAR_INFO",
+									"font": "black",
+									"fontSize": 20,
+									"horizontalAlignment": "center",
+									"verticalAlignment" : "center"
+								},			
+								{
+									"type": "Graphic",
+									"name": "shardGraphic",
+									"anchorX": 0.5,
+									"anchorY": 0.5,
+									"relativeX": 0.5,
+									"relativeY": 0.46,
+									"atlasName": "ui-titan",
+									"frameName": "titan-mapimage"
+								},	
+								{
+									"type": "Text",
+									"name": "infoText",
+									"relativeHeight": 0.3,
+									"relativeWidth": 0.9,
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.05,
+									"relativeY": 0.65,
+									"textKey": "UI_TITAN_SHARDS_INFO",
+									"font": "black",
+									"fontSize": 20,
+									"horizontalAlignment": "center",
+									"verticalAlignment" : "center"
+								}								
+							]
+						}		
+					]
+				},
+				{
+                    "type": "UIElement",
+                    "name": "titleContainer",
+                    "relativeWidth": 1,
+                    "relativeHeight": 1,
+					"visible": true,
+                    "children":[	
+						{
+							"type": "SlicedBanner",
+							"name": "titleBanner",
+							"isThreeSlice": true,
+							"anchorX": 0.5,
+							"anchorY": 0.5,
+							"relativeX": 0.5,
+							"relativeY": -0.02,
+							"relativeWidth": 0.85,
+							"relativeHeight": 0.1,
+							"atlasName": "ui-titan",
+							"baseFrameName": "harv-banner",
+							"textKey": "UI_TITAN_REWARDS_TITLE"
+						}					
+					]
+				},	
+				{
+					"type": "UIElement",
+					"name": "mainPanelButtons",
+					"relativeWidth": 1,
+                    "relativeHeight": 0.96,
+					"children": [
+						{
+							"type": "Button",
+							"name": "closeButton",
+							"anchorX": 0.52,
+							"anchorY": 0.46,
+							"relativeX": 1,
+							"relativeY": 0,
+							"relativeHeight": 0.1,
+							"relativeWidth": 0.05,
+							"visible": true,
+							"children": [
+								{
+									"type": "Graphic",
+									"name": "closeGraphic",
+									"anchorX": 0.5,
+									"anchorY": 0.5,
+									"relativeX": 0.5,
+									"relativeY": 0.5,
+									"atlasName": "ui-shared",
+									"frameName": "buttons/close"
+								}
+							]
+						}
+					]
+				}				
+			]
+        }
+    ],
+    "templates": [	
+		{
+			"type": "UIElement",
+			"name": "notch",
+			"anchorX": 0.5,
+			"anchorY": 0.5,
+			"width": 32, 
+			"height": 51,
+			"children": [
+				{
+					"type": "Graphic",
+					"name": "shardGraphic",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": 0.3,
+					"atlasName": "ui-titan",
+					"frameName": "shardIcon-meter"
+				},
+				{
+					"type": "Text",
+					"name": "shardCount",
+					"relativeHeight": 1,
+					"relativeWidth": 1,
+					"anchorX": 0,
+					"anchorY": 0,
+					"relativeX": 0,
+					"relativeY": 0.3,
+					"text": "",
+					"font": "general",
+					"fontSize": 20,
+					"horizontalAlignment": "center",
+					"verticalAlignment" : "center"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "notchFade",
+			"anchorX": 0.5,
+			"anchorY": 0.5,
+			"width": 32, 
+			"height": 51,
+			"children": [
+				{
+					"type": "Graphic",
+					"name": "shardGraphic",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": 0.3,
+					"atlasName": "ui-titan",
+					"frameName": "shardIcon-meter-desat"
+				},
+				{
+					"type": "Text",
+					"name": "shardCount",
+					"relativeHeight": 1,
+					"relativeWidth": 1,
+					"anchorX": 0,
+					"anchorY": 0,
+					"relativeX": 0,
+					"relativeY": 0.3,
+					"text": "",
+					"font": "general",
+					"fontSize": 20,
+					"horizontalAlignment": "center",
+					"verticalAlignment" : "center"
+				}
+			]
+		}
+	]
+}

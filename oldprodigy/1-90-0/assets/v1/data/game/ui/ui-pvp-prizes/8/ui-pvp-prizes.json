@@ -1,0 +1,411 @@
+{
+    "elements": [
+        {
+            "type": "WoodSlicedPanel",
+            "name": "woodBackground",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.375,
+            "width": 900,
+            "height": 446,
+            "atlasName": "ui-shared",
+            "baseFrameName": "bases/backgroundwood",
+            "sliceType": "nineScale",
+            "children": [
+                {
+                    "type": "SlicedGraphic",
+                    "name": "contentBackground",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "y": 232,
+                    "width": 780,
+                    "height": 290,
+                    "atlasName": "ui-shared",
+                    "baseFrameName": "bases/matte",
+                    "sliceType": "nineScale",
+                    "children": [
+                        {
+                            "type": "UIElement",
+                            "name": "prizes",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "relativeWidth": 1,
+                            "relativeHeight": 1,
+                            "children": [
+                                {
+                                    "type": "UIElement",
+                                    "name": "upperPrizes",
+                                    "anchorX": 0,
+                                    "anchorY": 0,
+                                    "x": 30,
+                                    "y": 30,
+                                    "relativeWidth": 1,
+                                    "height": 100,
+                                    "layoutConfig": {
+                                        "type": "horizontal",
+                                        "alignment": "left",
+                                        "offset": 0,
+                                        "spacing": 20
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "type": "UIElement",
+                                    "name": "lowerPrizes",
+                                    "x": 30,
+                                    "y": 160,
+                                    "relativeWidth": 1,
+                                    "height": 100,
+                                    "layoutConfig": {
+                                        "type": "horizontal",
+                                        "alignment": "left",
+                                        "offset": 0,
+                                        "spacing": 20
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Graphic",
+                            "name": "spinner",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "atlasName": "core",
+                            "frameName": "loading",
+                            "visible": true
+                        }
+                    ]
+                },
+                {
+                    "type": "SlicedGraphic",
+                    "name": "titleBanner",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": 0,
+                    "relativeWidth": 0.45,
+                    "height": 70,
+                    "atlasName": "ui-shipwreck-progress",
+                    "baseFrameName": "banner/banner",
+                    "sliceType": "threeScale",
+                    "children": [
+                        {
+                            "type": "Text",
+                            "name": "titleText",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.7,
+                            "relativeWidth": 1,
+                            "relativeHeight": 1,
+                            "textKey": "UI_PVP_PRIZES",
+                            "font": "ui",
+                            "fontSize": 0
+                        }
+                    ]
+                },
+                {
+                    "type": "Text",
+                    "name": "disclaimer",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "y": 70,
+                    "relativeWidth": 0.98,
+                    "relativeHeight": 0.1,
+                    "textKey": "UI_PVP_PRIZES_DESC",
+                    "font": "black",
+                    "fontSize": 16
+                },
+                {
+                    "type": "Button",
+                    "name": "closeButton",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 1,
+                    "relativeY": 0,
+                    "relativeHeight": 0.15,
+                    "relativeWidth": 0.08,
+                    "visible": true,
+                    "children": [
+                        {
+                            "type": "Graphic",
+                            "name": "closeGraphic",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "atlasName": "ui-shared",
+                            "frameName": "buttons/close"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "templates": [
+        {
+            "type": "UIElement",
+            "name": "prizeItem",
+            "anchorX": 0,
+            "anchorY": 0,
+            "x": 0,
+            "y": 0,
+            "width": 345,
+            "relativeHeight": 1,
+            "children": [
+                {
+                    "type": "Button",
+                    "name": "infoButton",
+                    "anchorX": 0,
+                    "anchorY": 0,
+                    "x": 0,
+                    "y": 0,
+                    "relativeWidth": 1,
+                    "relativeHeight": 1,
+                    "children": [
+                        {
+
+                            "type": "SlicedGraphic",
+                            "name": "bgGraphic",
+                            "anchorX": 0,
+                            "anchorY": 0,
+                            "x": 0,
+                            "y": 0,
+                            "relativeWidth": 1,
+                            "relativeHeight": 1,
+                            "atlasName": "test-box-prize",
+                            "atlasName": "ui-shared",
+                            "baseFrameName": "bases/beige",
+                            "sliceType": "nineScale"
+                        },
+                        {
+                            "type": "UIElement",
+                            "name": "info",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.64,
+                            "relativeY": 0.5,
+                            "relativeWidth": 0.73,
+                            "relativeHeight": 1,
+                            "children": [
+                                {
+                                    "type": "Text",
+                                    "name": "prizeName",
+                                    "relativeWidth": 1,
+                                    "relativeHeight": 0.5,
+                                    "anchorX": 0.5,
+                                    "anchorY": 0,
+                                    "relativeX": 0.5,
+                                    "y": 0,
+                                    "textKey": "UI_PVP_COOL_ARMOR",
+                                    "font": "general",
+                                    "fontSize": 20,
+                                    "horizontalAlignment": "left",
+                                    "verticalAlignment": "center"
+                                },
+                                {
+                                    "type": "Text",
+                                    "name": "requirements",
+                                    "relativeWidth": 1,
+                                    "relativeHeight": 0.5,
+                                    "anchorX": 0.5,
+                                    "anchorY": 1,
+                                    "relativeX": 0.5,
+                                    "y": 94,
+                                    "textKey": "UI_PVP_1000_POINTS",
+                                    "font": "general",
+                                    "fontSize": 20,
+                                    "horizontalAlignment": "left",
+                                    "verticalAlignment": "center"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "UIElement",
+                            "name": "background",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "width": 100,
+                            "height": 100,
+                            "relativeX": 0.125,
+                            "relativeY": 0.48,
+                            "children": [
+                                {
+                                    "type": "UIElement",
+                                    "name": "prizeIcon",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "WoodSlicedPanel",
+            "name": "grandPrize",
+            "anchorX": 0.5,
+            "anchorY": 0,
+            "relativeX": 0.48,
+            "y": 400,
+            "width": 500,
+            "height": 154,
+            "atlasName": "test-box-prize",
+            "atlasName": "ui-shared",
+            "baseFrameName": "bases/backgroundwood",
+            "sliceType": "nineScale",
+            "children": [
+                {
+                    "type": "Button",
+                    "name": "infoButton",
+                    "anchorX": 0,
+                    "anchorY": 0,
+                    "x": 0,
+                    "y": 0,
+                    "relativeWidth": 1,
+                    "relativeHeight": 1,
+                    "children": [
+                        {
+                            "type": "UIElement",
+                            "name": "background",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "width": 100,
+                            "height": 100,
+                            "relativeX": 0.125,
+                            "relativeY": 0.48,
+                            "children": [
+                                {
+                                    "type": "UIElement",
+                                    "name": "prizeIcon",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5
+                                }
+                            ]
+                        },
+                        {
+                            "type": "UIElement",
+                            "name": "info",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.64,
+                            "relativeY": 0.5,
+                            "relativeWidth": 0.73,
+                            "relativeHeight": 0.6,
+                            "layoutConfig": {
+                                "type": "vertical",
+                                "alignment": "top",
+                                "offset": 0,
+                                "spacing": 0
+                            },
+                            "children": [
+                                {
+                                    "type": "Text",
+                                    "name": "prizeName",
+                                    "relativeWidth": 1,
+                                    "relativeHeight": 0.5,
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "textKey": "UI_PVP_COOL_ARMOR",
+                                    "font": "general",
+                                    "fontSize": 20,
+                                    "offset": 20,
+                                    "horizontalAlignment": "left",
+                                    "verticalAlignment": "center"
+                                },
+                                {
+                                    "type": "Text",
+                                    "name": "requirements",
+                                    "relativeWidth": 1,
+                                    "relativeHeight": 0.5,
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "textKey": "UI_PVP_1000_POINTS",
+                                    "font": "general",
+                                    "fontSize": 20,
+                                    "horizontalAlignment": "left",
+                                    "verticalAlignment": "center"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "SlicedGraphic",
+                    "name": "grandBanner",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "x": 250,
+                    "relativeY": -0.05,
+                    "relativeWidth": 0.65,
+                    "height": 50,
+                    "atlasName": "ui-forest-progress",
+                    "baseFrameName": "banner/banner",
+                    "sliceType": "threeScale",
+                    "children": [
+                        {
+                            "type": "Text",
+                            "name": "headerText",
+                            "relativeWidth": 1,
+                            "relativeHeight": 1,
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "y": 25,
+                            "textKey": "UI_PVP_GRAND_PRIZE",
+                            "font": "button",
+                            "fontSize": 36,
+                            "horizontalAlignment": "center",
+                            "verticalAlignment": "center"
+                        }
+                    ]
+                },
+                {
+                    "type": "SlicedGraphic",
+                    "name": "leftRope",
+                    "anchorX": 0.5,
+                    "anchorY": 1,
+                    "x": 50,
+                    "relativeY": 0.2,
+                    "width": 14,
+                    "height": 110,
+                    "atlasName": "ui-shared",
+                    "baseFrameName": "banners/rope-vert",
+                    "sliceType": "three",
+                    "isVertical": true
+                },
+                {
+                    "type": "SlicedGraphic",
+                    "name": "rightRope",
+                    "anchorX": 0.5,
+                    "anchorY": 1,
+                    "x": 450,
+                    "relativeY": 0.2,
+                    "width": 14,
+                    "height": 110,
+                    "atlasName": "ui-shared",
+                    "baseFrameName": "banners/rope-vert",
+                    "sliceType": "three",
+                    "isVertical": true
+                }
+            ]
+        }
+    ]
+}

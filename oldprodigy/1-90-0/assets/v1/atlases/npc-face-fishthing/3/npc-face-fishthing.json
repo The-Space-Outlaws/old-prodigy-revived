@@ -1,0 +1,30 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":2,"y":2,"w":240,"h":200},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":200},
+	"sourceSize": {"w":240,"h":200},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"face_1":
+{
+	"frame": {"x":244,"y":2,"w":222,"h":200},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":222,"h":200},
+	"sourceSize": {"w":222,"h":200},
+	"pivot": {"x":0.5,"y":0.5}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-fishthing.png",
+	"format": "RGBA5555",
+	"size": {"w":468,"h":204},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:3a9feda47a621b867052044653d606d6:9014245a5cd7a016da0d6f0c3994762e:cead79ddff217bf4173f2a04db4dd0de$"
+}
+}

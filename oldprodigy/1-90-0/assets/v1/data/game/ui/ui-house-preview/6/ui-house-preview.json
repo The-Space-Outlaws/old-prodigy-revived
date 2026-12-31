@@ -1,0 +1,258 @@
+{
+    "elements": [
+        {
+            "type": "SlicedGraphic",
+            "name": "woodBackground",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.5,
+            "relativeWidth": 0.5,
+            "relativeHeight": 0.5,
+            "atlasName": "ui-shared",
+            "baseFrameName": "bases/wood",
+            "sliceType": "nine",
+            "children": [
+                {
+                    "type": "UIElement",
+                    "name": "panelContainer",
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.96,
+                    "children": [
+                        {
+                            "type": "Button",
+                            "name": "closeButton",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 1,
+                            "relativeY": 0,
+                            "relativeHeight": 0.15,
+                            "relativeWidth": 0.08,
+                            "visible": false,
+                            "children": [
+                                {
+                                    "type": "Graphic",
+                                    "name": "closeGraphic",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "atlasName": "ui-shared",
+                                    "frameName": "buttons/close"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "SlicedGraphic",
+                            "name": "contentBackground",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.5,
+                            "relativeWidth": 0.86,
+                            "relativeHeight": 0.61,
+                            "atlasName": "ui-shared",
+                            "baseFrameName": "bases/beige",
+                            "sliceType": "nine",
+                            "children": [
+                                {
+                                    "type": "UIElement",
+                                    "name": "textContainer",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "relativeWidth": 0.9,
+                                    "relativeHeight": 0.9,
+                                    "children": [
+                                        {
+                                            "type": "Text",
+                                            "name": "contentText",
+                                            "relativeHeight": 1,
+                                            "relativeWidth": 1,
+                                            "text": "",
+                                            "font": "general",
+                                            "fontSize": 20,
+                                            "horizontalAlignment": "left"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "Graphic",
+                                    "name": "houseGraphic",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "atlasName": "",
+                                    "frameName": ""
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Button",
+                            "name": "noButton",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.3,
+                            "relativeY": 0.9,
+                            "relativeHeight": 0.13,
+                            "relativeWidth": 0.3,
+                            "visible": false,
+                            "children": [
+                                {
+                                    "type": "SlicedGraphic",
+                                    "name": "noGraphic",
+                                    "atlasName": "ui-shared",
+                                    "baseFrameName": "buttons/red",
+                                    "sliceType": "three",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 40,
+                                    "relativeWidth": 1
+                                },
+                                {
+                                    "type": "Text",
+                                    "name": "noText",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 30,
+                                    "relativeWidth": 1,
+                                    "textKey": "BUTTON_GO_BACK",
+                                    "font": "ui",
+                                    "fontSize": 0,
+                                    "horizontalAlignment": "center",
+                                    "forceUpperCase": true
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Button",
+                            "name": "okayButton",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.5,
+                            "relativeY": 0.9,
+                            "relativeHeight": 0.13,
+                            "relativeWidth": 0.2,
+                            "visible": false,
+                            "children": [
+                                {
+                                    "type": "SlicedGraphic",
+                                    "name": "okayGraphic",
+                                    "atlasName": "ui-shared",
+                                    "baseFrameName": "buttons/orange",
+                                    "sliceType": "three",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 40,
+                                    "relativeWidth": 1
+                                },
+                                {
+                                    "type": "Text",
+                                    "name": "okayText",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 30,
+                                    "relativeWidth": 1,
+                                    "textKey": "BUTTON_OKAY_UPPERCASE",
+                                    "font": "ui",
+                                    "fontSize": 0,
+                                    "horizontalAlignment": "center",
+                                    "forceUpperCase": true
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Button",
+                            "name": "yesButton",
+                            "anchorX": 0.5,
+                            "anchorY": 0.5,
+                            "relativeX": 0.7,
+                            "relativeY": 0.9,
+                            "relativeHeight": 0.13,
+                            "relativeWidth": 0.3,
+                            "visible": false,
+                            "children": [
+                                {
+                                    "type": "SlicedGraphic",
+                                    "name": "yesGraphic",
+                                    "atlasName": "ui-shared",
+                                    "baseFrameName": "buttons/green",
+                                    "sliceType": "three",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 40,
+                                    "relativeWidth": 1,
+                                    "children": [
+                                        {
+                                            "type": "Graphic",
+                                            "name": "goldGraphic",
+                                            "anchorX": 0,
+                                            "anchorY": 0.5,
+                                            "relativeX": 0.05,
+                                            "relativeY": 0.5,
+                                            "atlasName": "icons",
+                                            "frameName": "mail-gold"
+                                        },
+                                        {
+                                            "type": "Graphic",
+                                            "name": "membershipGraphic",
+                                            "anchorX": 0.5,
+                                            "anchorY": 0.5,
+                                            "relativeX": 1,
+                                            "relativeY": 0,
+                                            "atlasName": "icons",
+                                            "frameName": "mail-member",
+                                            "visible": false
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "Text",
+                                    "name": "yesText",
+                                    "anchorX": 0.5,
+                                    "anchorY": 0.5,
+                                    "relativeX": 0.5,
+                                    "relativeY": 0.5,
+                                    "height": 30,
+                                    "relativeWidth": 1,
+                                    "textKey": "BUTTON_YES_UPPERCASE",
+                                    "font": "ui",
+                                    "fontSize": 0,
+                                    "horizontalAlignment": "center",
+                                    "forceUpperCase": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "SlicedBanner",
+                    "name": "titleBanner",
+                    "anchorX": 0.5,
+                    "anchorY": 0.5,
+                    "relativeX": 0.5,
+                    "relativeY": -0.05,
+                    "relativeWidth": 0.8,
+                    "relativeHeight": 0.28,
+                    "atlasName": "ui-shared",
+                    "baseFrameName": "banners/red",
+                    "text": "",
+                    "visible": false
+                }
+            ]
+        }
+    ],
+    "templates": []
+}
