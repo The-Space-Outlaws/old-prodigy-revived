@@ -24,6 +24,8 @@ relative paths:
 A few entries use an absolute `base` (the login atlas points at jsDelivr); those
 are fetched from their absolute URL but still written under the matching
 images/... path, so the result is a drop-in replacement for the CDN root.
+Relative asset paths are downloaded from the Prodigy CDN by default; use
+`--base` to override it.
 
 Examples:
     ./download_daboss_assets.py
@@ -55,8 +57,19 @@ except ImportError:  # pragma: no cover
 
 REPO_ROOT = Path(__file__).resolve().parent
 DEFAULT_VERSION = "1-39-0"
+DEFAULT_ASSETS_LOCATION = "https://cdn.prodigygame.com/game/assets/"
 
-ASSET_TYPES = {"atlas", "json", "sprite", "spritesheet", "sfx", "bgm", "spine"}
+ASSET_TYPES = {
+    "atlas",
+    "bitmapFont",
+    "json",
+    "singleImage",
+    "sprite",
+    "spritesheet",
+    "sfx",
+    "bgm",
+    "spine",
+}
 
 
 # --------------------------------------------------------------------------- #
@@ -139,14 +152,19 @@ def _resolve_value(raw: str, variables: dict[str, str], depth: int = 0) -> str |
 def parse_assets_source(js_path: Path) -> tuple[str, dict[str, dict]]:
     src = js_path.read_text(encoding="utf-8", errors="replace")
 
-    m = re.search(r'ASSETS_LOCATION"?\]?\s*=\s*"([^"]+)"', src)
-    if not m:
-        raise SystemExit(f"error: could not find GameConstants.Build.ASSETS_LOCATION in {js_path}")
-    assets_location = m.group(1)
+    m = re.search(r'ASSETS_LOCATION"?\]?\s*(?:=|:)\s*"([^"]+)"', src)
+    assets_location = m.group(1) if m else DEFAULT_ASSETS_LOCATION
 
-    fn = re.search(r"Prodigy\.Assets\s*=\s*function\s*\(\)\s*\{", src)
+    fn = re.search(r"Prodigy\.Assets\s*=\s*function\s*\([^)]*\)\s*\{", src)
     if not fn:
-        raise SystemExit(f"error: could not find the Prodigy.Assets table in {js_path}")
+        table = re.search(r"this\._assets\s*=\s*\{", src)
+        if table:
+            constructors = list(
+                re.finditer(r"\bfunction\s*\([^)]*\)\s*\{", src[: table.start()])
+            )
+            fn = constructors[-1] if constructors else None
+        if not fn:
+            raise SystemExit(f"error: could not find the Prodigy.Assets table in {js_path}")
     body_open = fn.end() - 1
     body_close = _find_matching_brace(src, body_open)
     body = src[body_open + 1 : body_close]
@@ -182,8 +200,16 @@ def parse_assets_source(js_path: Path) -> tuple[str, dict[str, dict]]:
     table_text = body[brace_at : _find_matching_brace(body, brace_at) + 1]
 
     entries: dict[str, dict] = {}
+    first_entry = re.search(
+        r'\n([ \t]+)(?:"((?:[^"\\]|\\.)*)"|([A-Za-z_$][\w$]*))\s*:\s*\{',
+        table_text,
+    )
+    if not first_entry:
+        return assets_location, entries
     entry_re = re.compile(
-        r'\n\t\t(?:"((?:[^"\\]|\\.)*)"|([A-Za-z_$][\w$]*))\s*:\s*\{'
+        r'\n'
+        + re.escape(first_entry.group(1))
+        + r'(?:"((?:[^"\\]|\\.)*)"|([A-Za-z_$][\w$]*))\s*:\s*\{'
     )
     for em in entry_re.finditer(table_text):
         raw_key = em.group(1)
@@ -256,6 +282,11 @@ def build_jobs(
         base = fields.get("base", "")
         v = fields.get("v", "")
 
+        full_url = fields.get("fullURL")
+        if kind in {"json", "sprite", "spritesheet"} and full_url:
+            add(asset_id, kind, full_url)
+            continue
+
         if kind in {"json", "sprite", "spritesheet"}:
             url = fields.get("url")
             if not url:
@@ -268,9 +299,23 @@ def build_jobs(
             if not v:
                 problems.append(f"{asset_id} (atlas): missing v")
                 continue
-            prefix = _combine(base, f"{key}/{v}/{key}")
+            prefix = _combine(base or "v1/atlases/", f"{key}/{v}/{key}")
             add(asset_id, kind, prefix + ".png")
             add(asset_id, kind, prefix + ".json")
+
+        elif kind == "singleImage":
+            if not v:
+                problems.append(f"{asset_id} (singleImage): missing v")
+                continue
+            add(asset_id, kind, f"v1/single-images/{asset_id}/{v}/{asset_id}.png")
+
+        elif kind == "bitmapFont":
+            if not v:
+                problems.append(f"{asset_id} (bitmapFont): missing v")
+                continue
+            stem = f"v1/bitmap-fonts/{asset_id}/{v}/{asset_id}"
+            add(asset_id, kind, stem + ".png")
+            add(asset_id, kind, stem + ".xml")
 
         elif kind in {"sfx", "bgm"}:
             if not v:
@@ -462,7 +507,11 @@ def main() -> int:
     ap.add_argument("--js", help="explicit path to game.min.js (version is inferred when inside oldprodigy/)")
     ap.add_argument("--jobs", type=int, default=8, help="parallel downloads (default: 8)")
     ap.add_argument("--types", help="comma-separated subset, e.g. atlas,json,sfx")
-    ap.add_argument("--base", help="override ASSETS_LOCATION for relative paths")
+    ap.add_argument(
+        "--base",
+        default=DEFAULT_ASSETS_LOCATION,
+        help=f"asset base URL for relative paths (default: {DEFAULT_ASSETS_LOCATION})",
+    )
     ap.add_argument("--force", action="store_true", help="re-download files that already exist")
     ap.add_argument("--dry-run", action="store_true", help="build the list but download nothing")
     ap.add_argument("--list-files", action="store_true", help="print every source/destination pair")
@@ -471,10 +520,8 @@ def main() -> int:
     args = ap.parse_args()
 
     js_path = find_game_js(args.version, args.js)
+    _, entries = parse_assets_source(js_path)
     assets_location = args.base
-    parsed_location, entries = parse_assets_source(js_path)
-    if not assets_location:
-        assets_location = parsed_location
     if not assets_location.endswith("/"):
         assets_location += "/"
     out_dir = output_dir_for(args.version, js_path)
