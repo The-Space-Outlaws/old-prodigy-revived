@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Download every asset listed in Prodigy.Assets and mirror it into a local folder
-using the exact relative paths the client builds at runtime.
+Download every asset listed in Prodigy.Assets, plus direct asset URLs and
+CDN-relative file paths referenced elsewhere in game.min.js, and mirror them
+into a local folder using the paths the client builds at runtime.
 
 The asset table lives in <version>/js/game.min.js:
 
@@ -79,6 +80,31 @@ ASSET_TYPES = {
     "tileset-data",
     "tilesetdata",
 }
+ASSET_FILE_EXTENSIONS = {
+    ".atlas",
+    ".avif",
+    ".bin",
+    ".css",
+    ".fnt",
+    ".gif",
+    ".jpeg",
+    ".jpg",
+    ".js",
+    ".json",
+    ".mp3",
+    ".mp4",
+    ".ogg",
+    ".png",
+    ".svg",
+    ".ttf",
+    ".wav",
+    ".webp",
+    ".webm",
+    ".woff",
+    ".woff2",
+    ".xml",
+}
+ASSET_PATH_PREFIXES = ("audio/", "fonts/", "images/", "v1/")
 
 
 # --------------------------------------------------------------------------- #
@@ -401,6 +427,7 @@ def build_jobs(
         if not rel:
             problems.append(f"{asset_id} ({kind}): cannot derive local path from {full}")
             return
+        rel = rel.split("?", 1)[0].split("#", 1)[0]
         rel = posixpath.normpath(rel)
         if rel.startswith("../") or rel == ".." or rel.startswith("/"):
             problems.append(f"{asset_id} ({kind}): unsafe local path {rel!r}")
@@ -510,6 +537,37 @@ def build_jobs(
                 problems.append(f"{asset_id} ({kind}): unsupported asset type or missing url")
 
     return sorted(jobs.values(), key=lambda j: j["path"]), problems
+
+
+def _literal_asset_entries(src: str) -> dict[str, dict]:
+    """Find direct asset URLs and CDN-relative asset paths outside the asset table."""
+    entries: dict[str, dict] = {}
+    literal_re = re.compile(r'"((?:\\.|[^"\\])*)"|\'((?:\\.|[^\'\\])*)\'')
+    reference_re = re.compile(
+        r"(?:https?:)?//[^\s\"'()]+|"
+        r"(?:audio|fonts|images|v1)/[^\s\"'()]+",
+        re.IGNORECASE,
+    )
+    for match in literal_re.finditer(src):
+        raw = match.group(1) if match.group(1) is not None else match.group(2)
+        if "\\" in raw:
+            try:
+                raw = json.loads(f'"{raw}"') if match.group(1) is not None else raw
+            except json.JSONDecodeError:
+                continue
+        for reference in reference_re.findall(raw):
+            parsed = urlparse(reference)
+            path = parsed.path
+            if Path(path).suffix.lower() not in ASSET_FILE_EXTENSIONS:
+                continue
+            absolute = parsed.scheme.lower() in {"http", "https"} or bool(parsed.netloc)
+            if not absolute and not path.startswith(ASSET_PATH_PREFIXES):
+                continue
+            entries[f"literal-{len(entries)}"] = {
+                "type": "image",
+                "fullURL": reference,
+            }
+    return entries
 
 
 # --------------------------------------------------------------------------- #
@@ -732,10 +790,24 @@ def main() -> int:
             raise SystemExit(f"error: unknown --types: {', '.join(sorted(unknown))}")
 
     jobs, problems = build_jobs(assets_location, entries, want_types)
+    literal_entries = _literal_asset_entries(
+        js_path.read_text(encoding="utf-8", errors="replace")
+    )
+    literal_jobs, literal_problems = build_jobs(
+        assets_location, literal_entries, {"image"}
+    )
+    jobs_by_path = {job["path"]: job for job in jobs}
+    for job in literal_jobs:
+        jobs_by_path.setdefault(job["path"], job)
+    jobs = sorted(jobs_by_path.values(), key=lambda job: job["path"])
+    problems.extend(literal_problems)
 
     print(f"source : {js_path}")
     print(f"base   : {assets_location}")
-    print(f"assets : {len(entries)} entries -> {len(jobs)} files in {out_dir.resolve()}")
+    print(
+        f"assets : {len(entries)} table entries + {len(literal_jobs)} direct "
+        f"references -> {len(jobs)} files in {out_dir.resolve()}"
+    )
     if problems:
         print(f"warnings: {len(problems)}")
         for p in problems:
