@@ -65,6 +65,7 @@ ASSET_TYPES = {
     "atlas",
     "bitmapFont",
     "json",
+    "images",
     "local",
     "localAtlas",
     "script",
