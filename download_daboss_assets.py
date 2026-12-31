@@ -542,21 +542,44 @@ def build_jobs(
 def _literal_asset_entries(src: str) -> dict[str, dict]:
     """Find direct asset URLs and CDN-relative asset paths outside the asset table."""
     entries: dict[str, dict] = {}
-    literal_re = re.compile(r'"((?:\\.|[^"\\])*)"|\'((?:\\.|[^\'\\])*)\'')
     reference_re = re.compile(
         r"(?:https?:)?//[^\s\"'()]+|"
         r"(?:audio|fonts|images|v1)/[^\s\"'()]+",
         re.IGNORECASE,
     )
-    for match in literal_re.finditer(src):
-        raw = match.group(1) if match.group(1) is not None else match.group(2)
-        if "\\" in raw:
-            try:
-                raw = json.loads(f'"{raw}"') if match.group(1) is not None else raw
-            except json.JSONDecodeError:
-                continue
+    i = 0
+    while i < len(src):
+        if src.startswith("//", i):
+            newline = src.find("\n", i + 2)
+            i = len(src) if newline < 0 else newline + 1
+            continue
+        if src.startswith("/*", i):
+            close = src.find("*/", i + 2)
+            i = len(src) if close < 0 else close + 2
+            continue
+        quote = src[i]
+        if quote not in "\"'`":
+            i += 1
+            continue
+
+        start = i + 1
+        i = start
+        while i < len(src):
+            if src[i] == "\\":
+                i += 2
+            elif src[i] == quote:
+                break
+            else:
+                i += 1
+        raw = src[start:i].replace("\\/", "/")
+        if i < len(src):
+            i += 1
+
         for reference in reference_re.findall(raw):
-            parsed = urlparse(reference)
+            try:
+                parsed = urlparse(reference)
+            except ValueError:
+                continue
             path = parsed.path
             if Path(path).suffix.lower() not in ASSET_FILE_EXTENSIONS:
                 continue
