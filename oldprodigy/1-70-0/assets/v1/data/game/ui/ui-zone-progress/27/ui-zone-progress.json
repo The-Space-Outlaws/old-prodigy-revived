@@ -1,0 +1,1568 @@
+{
+    "elements": [
+        {
+            "type": "SlicedGraphic",
+            "name": "woodBackground",
+            "anchorX": 0.5,
+            "anchorY": 0.5,
+            "relativeX": 0.5,
+            "relativeY": 0.45,
+            "relativeWidth": 0.5,
+            "relativeHeight": 0.6,
+            "atlasName": "ui-forest-progress",
+            "baseFrameName": "base/wood",
+            "sliceType": "nineScale",
+            "children": [		
+				{
+                    "type": "UIElement",
+                    "name": "titleContainer",
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.96,
+					"visible": true,
+                    "children":[						
+					]
+				},			
+				{
+                    "type": "UIElement",
+                    "name": "summaryContainer",
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.96,
+					"visible": true,
+                    "children":[						
+						{
+							"type": "SlicedGraphic",
+							"name": "summaryMatte",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.05,
+							"relativeY": 0.35,
+							"relativeWidth": 0.89,
+							"relativeHeight": 0.55,
+							"atlasName": "ui-forest-progress",
+							"baseFrameName": "base/matte",
+							"sliceType": "nineScale",
+							"children": [ 
+								{
+									"type": "Text",
+									"name": "summaryText",
+									"relativeHeight": 0.78,
+									"relativeWidth": 0.88,
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.07,
+									"relativeY": 0,
+									"text": "Test Text",
+									"font": "black",
+									"fontSize": 20,
+									"horizontalAlignment": "left",
+									"verticalAlignment" : "center"
+								}
+							]
+						},
+						{
+							"type": "Graphic",
+							"name": "jewelMatte",
+							"anchorX": 0.5,
+							"anchorY": 0.5,
+							"relativeX": 0.5,
+							"relativeY": 0.2,
+							"atlasName": "ui-forest-progress",
+							"frameName": "image/gem-matte",
+							"children": [
+								{
+									"type": "Graphic",
+									"name": "jewel",
+									"anchorX": 0.5,
+									"anchorY": 0.5,
+									"relativeX": 0.5,
+									"relativeY": 0.5,
+									"atlasName": "ui-forest-progress",
+									"frameName": "image/gem-large"
+								}							
+							]
+						},
+						{
+							"type": "SlicedGraphic",
+							"name": "questProgress",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.315,
+							"relativeY": 0.30,
+							"relativeWidth": 0.36,
+							"relativeHeight": 0.55,
+							"atlasName": "ui-shared",
+							"baseFrameName": "banners/tag",
+							"sliceType": "threeScale",
+							"children": [ 
+								{
+									"type": "Graphic",
+									"name": "questProgressText",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.19,
+									"relativeY": 0.06,
+									"atlasName": "ui-forest-progress",
+									"frameName": "image/quest-summary"
+								}
+							]
+						},
+						{
+							"type": "SlicedGraphic",
+							"name": "leftRope",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.09,
+							"relativeY": 0.34,
+							"relativeWidth": 0.26,
+							"relativeHeight": 0.55,
+							"atlasName": "ui-shared",
+							"baseFrameName": "banners/rope-horiz",
+							"sliceType": "three",
+							"children": [ 
+							]
+						},
+						{
+							"type": "SlicedGraphic",
+							"name": "rightRope",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.65,
+							"relativeY": 0.34,
+							"relativeWidth": 0.26,
+							"relativeHeight": 0.55,
+							"atlasName": "ui-shared",
+							"baseFrameName": "banners/rope-horiz",
+							"sliceType": "three",
+							"children": [ 
+							]
+						}				
+					]
+				},
+				{
+                    "type": "UIElement",
+                    "name": "progressContainer",
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.96,
+					"visible": false,
+                    "children":[
+						{
+							"type": "UIElement",
+							"name": "completeContainer",
+							"relativeWidth": 1,
+							"relativeHeight": 1,
+							"visible": false,
+							"children":[						
+								{
+									"type": "SlicedGraphic",
+									"name": "completeMatte",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.05,
+									"relativeY": 0.15,
+									"relativeWidth": 0.89,
+									"relativeHeight": 0.83,
+									"atlasName": "ui-forest-progress",
+									"baseFrameName": "base/matte",
+									"sliceType": "nineScale",
+									"children": [ 
+										{
+											"type": "SlicedGraphic",
+											"name": "npcCellMatte",
+											"anchorX": 0,
+											"anchorY": 0,
+											"relativeX": 0.03,
+											"relativeY": 0.1,
+											"relativeWidth": 0.93,
+											"relativeHeight": 0.55,
+											"atlasName": "ui-forest-progress",
+											"baseFrameName": "base/bg-bar",
+											"sliceType": "nineScale",
+											"children": [
+												{
+													"type": "Graphic",
+													"name": "npc",
+													"anchorX": 0.5,
+													"anchorY": 0.5,
+													"relativeX": 0.2,
+													"relativeY": 0.48,										
+													"atlasName": "ui-forest-progress",
+													"frameName": "image/npc-face"
+												},
+												{
+													"type": "Text",
+													"name": "completeText",
+													"relativeHeight": 0.78,
+													"relativeWidth": 0.6,
+													"anchorX": 0,
+													"anchorY": 0,
+													"relativeX": 0.4,
+													"relativeY": 0.05,
+													"text": "Keep checking out this area for its unique items and interesting challenges!",
+													"font": "black",
+													"fontSize": 20,
+													"horizontalAlignment": "left",
+													"verticalAlignment" : "center"
+												}
+											]
+										},
+										{
+											"type": "Slider",
+											"name": "completeQuestSlider",
+											"relativeY": 0.72,
+											"relativeX": 0.04,
+											"relativeWidth": 0.85,
+											"height": 80,
+
+											"atlasName": "ui-shared",
+											"activeTrackBaseFrameName": "scroll-tracks/pink-large-fill",
+											"inactiveTrackBaseFrameName": "scroll-tracks/pink-large-track",
+
+											"endCapAtlas": "ui-forest-progress",
+											"endCapFrameName": "image/gem-large-outline",
+											
+											"showHead": false,
+											"isVertical": false,
+											"isInteractive": false
+										}
+									]
+								},					
+								{
+									"type": "SlicedGraphic",
+									"name": "questComplete",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.33,
+									"relativeY": 0.1,
+									"relativeWidth": 0.34,
+									"relativeHeight": 0.55,
+									"atlasName": "ui-shared",
+									"baseFrameName": "banners/tag",
+									"sliceType": "threeScale",
+									"children": [ 
+										{
+											"type": "Graphic",
+											"name": "questCompleteText",
+											"anchorX": 0,
+											"anchorY": 0,
+											"relativeX": 0.17,
+											"relativeY": 0.06,
+											"atlasName": "ui-forest-progress",
+											"frameName": "image/questcomplete"
+										}
+									]
+								},
+								{
+									"type": "SlicedGraphic",
+									"name": "leftRope",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.11,
+									"relativeY": 0.14,
+									"relativeWidth": 0.26,
+									"relativeHeight": 0.55,
+									"atlasName": "ui-shared",
+									"baseFrameName": "banners/rope-horiz",
+									"sliceType": "three",
+									"children": [ 
+									]
+								},
+								{
+									"type": "SlicedGraphic",
+									"name": "rightRope",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.64,
+									"relativeY": 0.14,
+									"relativeWidth": 0.26,
+									"relativeHeight": 0.55,
+									"atlasName": "ui-shared",
+									"baseFrameName": "banners/rope-horiz",
+									"sliceType": "three",
+									"children": [ 
+									]
+								}						
+							]
+						},
+						{
+							"type": "UIElement",
+							"name": "inProgressContainer",
+							"relativeWidth": 1,
+							"relativeHeight": 1,
+							"visible": true,
+							"children":[
+								{
+									"type": "SlicedGraphic",
+									"name": "progressMatte",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.05,
+									"relativeY": 0.35,
+									"relativeWidth": 0.89,
+									"relativeHeight": 0.55,
+									"atlasName": "ui-forest-progress",
+									"baseFrameName": "base/matte",
+									"sliceType": "nineScale",
+									"children": [ 
+										{
+											"type": "Slider",
+											"name": "mainQuestSlider",
+											"relativeY": 0.33,
+											"relativeX": 0.045,
+											"relativeWidth": 0.87,
+											"height": 80,
+
+											"atlasName": "ui-shared",
+											"activeTrackBaseFrameName": "scroll-tracks/pink-large-fill",
+											"inactiveTrackBaseFrameName": "scroll-tracks/pink-large-track",
+
+											"endCapAtlas": "ui-forest-progress",
+											"endCapFrameName": "image/gem-large-outline",
+											
+											"showHead": true,
+											"isVertical": false,
+											"isInteractive": false
+										}
+									]
+								},
+								{
+									"type": "UIElement",
+									"name": "taskContainer",
+									"relativeX": 0.05,
+									"relativeY": 0.19,
+									"relativeWidth": 1,
+									"relativeHeight": 0.3,
+									"children":[
+										{
+											"type": "Graphic",
+											"name": "currentTaskText",
+											"anchorX": 0,
+											"anchorY": 0,
+											"relativeX": 0,
+											"relativeY": -0.09,
+											"atlasName": "ui-forest-progress",
+											"frameName": "image/current-task"
+										},
+										{
+											"type": "Text",
+											"name": "questText",
+											"relativeHeight": 1,
+											"relativeWidth": 0.65,
+											"anchorX": 0.5,
+											"anchorY": 0.5,
+											"relativeX": 0.57,
+											"relativeY": 0,
+											"text": "Test Text",
+											"font": "black",
+											"fontSize": 20,
+											"horizontalAlignment": "left",
+											"verticalAlignment" : "center"
+										}
+									]
+								},
+								{
+									"type": "SlicedGraphic",
+									"name": "questProgress",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.315,
+									"relativeY": 0.30,
+									"relativeWidth": 0.36,
+									"relativeHeight": 0.55,
+									"atlasName": "ui-shared",
+									"baseFrameName": "banners/tag",
+									"sliceType": "threeScale",
+									"children": [ 
+										{
+											"type": "Graphic",
+											"name": "questProgressText",
+											"anchorX": 0,
+											"anchorY": 0,
+											"relativeX": 0.15,
+											"relativeY": 0.06,
+											"atlasName": "ui-forest-progress",
+											"frameName": "image/quest-progress"
+										}
+									]
+								},
+								{
+									"type": "SlicedGraphic",
+									"name": "leftRope",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.09,
+									"relativeY": 0.34,
+									"relativeWidth": 0.26,
+									"relativeHeight": 0.55,
+									"atlasName": "ui-shared",
+									"baseFrameName": "banners/rope-horiz",
+									"sliceType": "three",
+									"children": [ 
+									]
+								},
+								{
+									"type": "SlicedGraphic",
+									"name": "rightRope",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.65,
+									"relativeY": 0.34,
+									"relativeWidth": 0.26,
+									"relativeHeight": 0.55,
+									"atlasName": "ui-shared",
+									"baseFrameName": "banners/rope-horiz",
+									"sliceType": "three",
+									"children": [ 
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+                    "type": "UIElement",
+                    "name": "friendsContainer",
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.96,
+					"visible": false,
+                    "children":[						
+						{
+							"type": "SlicedGraphic",
+							"name": "friendsMatte",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.05,
+							"relativeY": 0.15,
+							"relativeWidth": 0.89,
+							"relativeHeight": 0.75,
+							"atlasName": "ui-forest-progress",
+							"baseFrameName": "base/matte",
+							"sliceType": "nineScale",
+							"children": [
+								{
+									"type": "UIElement",
+									"name": "noFriendsElement",
+									"relativeWidth": 1,
+									"relativeHeight": 1,
+									"relativeX": 0,
+									"relativeY": 0.05,
+									"visible": true,
+									"children": [
+										{
+											"type": "Text",
+											"name": "noFriendsText",
+											"relativeHeight": 1,
+											"relativeWidth": 0.8,
+											"anchorX": 0.5,
+											"anchorY": 0.5,
+											"relativeX": 0.5,
+											"relativeY": 0.4,
+											"text": "Add players as friends to see how well you do against them!",
+											"font": "black",
+											"fontSize": 20,
+											"horizontalAlignment": "center",
+											"verticalAlignment" : "center"
+										}
+									]
+								},
+								{
+									"type": "UIElement",
+									"name": "friendScrollElement",
+									"relativeWidth": 1,
+									"relativeHeight": 1,
+									"relativeX": 0,
+									"relativeY": 0.05,
+									"children": [
+										{
+											"type": "ScrollView",
+											"name": "friendScrollView",
+											"anchorX": 0.5,
+											"anchorY": 0.5,
+											"relativeX": 0.5,
+											"relativeY": 0.45,
+											"relativeWidth": 1,
+											"relativeHeight": 0.83,
+											"scrollContentsName": "friendContents",
+											"enableTouchScroll": true,
+											"children": [
+												{
+													"type": "UIElement",
+													"name": "friendContents",
+													"relativeWidth": 1,
+													"relativeHeight": 1,
+													"layoutConfig": {
+														"type": "vertical",
+														"alignment": "top",
+														"offset": 0,
+														"spacing": -15
+													}
+												}
+											]
+										},
+										{
+											"type": "ScrollBar",
+											"name": "friendScrollBar",
+											"relativeHeight": 0.8,
+											"width": 20,
+											"relativeX": 0.96,
+											"relativeY": 0.48,
+											"anchorX": 0,
+											"anchorY": 0.5,
+											"atlasName": "ui-forest-progress",
+											"thumbFrameName": "image/slider-knob",
+											"trackFrameName": "image/slider-track"
+										}
+									]
+								}								
+							]
+						},					
+						{
+							"type": "SlicedGraphic",
+							"name": "friendsProgress",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.3,
+							"relativeY": 0.1,
+							"relativeWidth": 0.4,
+							"relativeHeight": 0.55,
+							"atlasName": "ui-shared",
+							"baseFrameName": "banners/tag",
+							"sliceType": "threeScale",
+							"children": [ 
+								{
+									"type": "Graphic",
+									"name": "friendsProgressText",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.1,
+									"relativeY": 0.06,
+									"atlasName": "ui-forest-progress",
+									"frameName": "image/friend-quest-progress"
+								}
+							]
+						},
+						{
+							"type": "SlicedGraphic",
+							"name": "leftRope",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.12,
+							"relativeY": 0.14,
+							"relativeWidth": 0.21,
+							"relativeHeight": 0.55,
+							"atlasName": "ui-shared",
+							"baseFrameName": "banners/rope-horiz",
+							"sliceType": "three",
+							"children": [ 
+							]
+						},
+						{
+							"type": "SlicedGraphic",
+							"name": "rightRope",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.67,
+							"relativeY": 0.14,
+							"relativeWidth": 0.21,
+							"relativeHeight": 0.55,
+							"atlasName": "ui-shared",
+							"baseFrameName": "banners/rope-horiz",
+							"sliceType": "three",
+							"children": [ 
+							]
+						}
+					]
+				},				
+				{
+					"type": "UIElement",
+					"name": "mainPanelButtons",
+					"relativeWidth": 1,
+                    "relativeHeight": 0.96,
+					"children": [
+						{
+							"type": "Button",
+							"name": "closeButton",
+							"anchorX": 0.52,
+							"anchorY": 0.46,
+							"relativeX": 1,
+							"relativeY": 0,
+							"relativeHeight": 0.1,
+							"relativeWidth": 0.05,
+							"visible": true,
+							"children": [
+								{
+									"type": "Graphic",
+									"name": "closeGraphic",
+									"anchorX": 0.5,
+									"anchorY": 0.5,
+									"relativeX": 0.5,
+									"relativeY": 0.5,
+									"atlasName": "ui-shared",
+									"frameName": "buttons/close"
+								}
+							]
+						},
+						{
+							"type": "Button",
+							"name": "leftPage",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": -0.055,
+							"relativeY": 0.4,
+							"relativeHeight": 0.13,
+							"relativeWidth": 0.07,
+							"visible": false,
+							"children": [
+								{
+									"type": "Graphic",
+									"name": "arrowLeft",
+									"anchorX": 0.5,
+									"anchorY": 0.5,
+									"relativeX": 0.5,
+									"relativeY": 0.5,
+									"atlasName": "ui-shared",
+									"frameName": "buttons/blue-arrow-left"
+								}
+							]
+						},
+						{
+							"type": "Button",
+							"name": "rightPage",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.985,
+							"relativeY": 0.4,
+							"relativeHeight": 0.13,
+							"relativeWidth": 0.07,
+							"visible": true,
+							"children": [
+								{
+									"type": "Graphic",
+									"name": "arrowRight",
+									"anchorX": 0.5,
+									"anchorY": 0.5,
+									"relativeX": 0.5,
+									"relativeY": 0.5,
+									"atlasName": "ui-shared",
+									"frameName": "buttons/blue-arrow-right"
+								}
+							]
+						}
+					]
+				},							
+				{
+                    "type": "UIElement",
+                    "name": "buttonsContainer",
+                    "relativeWidth": 1,
+                    "relativeHeight": 0.96,					
+					"layoutConfig": {
+						 "type": "horizontal",
+						 "alignment": "center",
+						 "offset": 25
+					},
+                    "children":[				
+                        {
+							"type": "UIElement",
+							"name": "bossButtonContainer",
+							"anchorX": 0.5,
+							"anchorY": 0.5,
+							"relativeX": 0.3,
+							"relativeY": 1.23,
+							"relativeHeight": 0.30,
+							"relativeWidth": 0.31,
+							"visible": false,
+							"children": [
+								{
+									"type": "SlicedGraphic",
+									"name": "bossButtonBackground",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0,
+									"relativeY": 0,
+									"relativeWidth": 1,
+									"relativeHeight": 1,
+									"atlasName": "ui-shared",
+									"baseFrameName": "bases/pm-backgroundwood",
+									"sliceType": "nineScale",
+									"children": [
+										{	
+											"type": "SlicedGraphic",
+											"name": "leftRope",
+											"anchorX": 0.5,
+											"anchorY": 0.5,
+											"relativeX": 0.31,
+											"relativeY": -0.1,
+											"relativeWidth": 0.25,
+											"relativeHeight": 0.5,
+											"atlasName": "ui-shared",
+											"baseFrameName": "banners/rope-vert",
+											"sliceType": "threeScale",
+											"isVertical": true,
+											"children": [ 
+											]
+										},
+										{	
+											"type": "SlicedGraphic",
+											"name": "rightRope",
+											"anchorX": 0.5,
+											"anchorY": 0.5,
+											"relativeX": 1,
+											"relativeY": -0.1,
+											"relativeWidth": 0.25,
+											"relativeHeight": 0.5,
+											"atlasName": "ui-shared",
+											"baseFrameName": "banners/rope-vert",
+											"sliceType": "threeScale",
+											"isVertical": true,
+											"children": [ 
+											]
+										},
+										{
+											"type": "Button",
+											"name": "bossButton",
+											"anchorX": 0,
+											"anchorY": 0,
+											"relativeWidth": 1,
+											"relativeHeight": 1,
+											"children": [
+												{
+													"type": "Graphic",
+													"name": "bossText",
+													"anchorX": 0.5,
+													"anchorY": 0.5,
+													"relativeX": 0.33,
+													"relativeY": 0.45,
+													"atlasName": "ui-titan",
+													"frameName": "battletitan-text"
+												},
+												{
+													"type": "Graphic",
+													"name": "buttonBoss",
+													"anchorX": 0.5,
+													"anchorY": 0.5,
+													"relativeX": 0.73,
+													"relativeY": 0.45,
+													"atlasName": "ui-titan",
+													"frameName": "button-titan"
+												}
+											]
+										}
+									]
+								}							
+                            ]
+                        }, 					
+						{
+							"type": "UIElement",
+							"name": "buttonContainer",
+							"anchorX": 0.5,
+							"anchorY": 0.5,
+							"relativeX": 0.5,
+							"relativeY": 1.23,
+							"relativeHeight": 0.30,
+							"relativeWidth": 0.31,
+							"visible": true,
+							"children": [
+								{
+									"type": "SlicedGraphic",
+									"name": "PlayButtonBackground",
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0,
+									"relativeY": 0,
+									"relativeWidth": 1,
+									"relativeHeight": 1,
+									"atlasName": "ui-forest-progress",
+									"baseFrameName": "base/wood",
+									"sliceType": "nineScale",
+									"children": [
+										{	
+											"type": "SlicedGraphic",
+											"name": "leftRope",
+											"anchorX": 0.5,
+											"anchorY": 0.5,
+											"relativeX": 0.31,
+											"relativeY": -0.1,
+											"relativeWidth": 0.25,
+											"relativeHeight": 0.5,
+											"atlasName": "ui-shared",
+											"baseFrameName": "banners/rope-vert",
+											"sliceType": "threeScale",
+											"isVertical": true,
+											"children": [ 
+											]
+										},
+										{	
+											"type": "SlicedGraphic",
+											"name": "rightRope",
+											"anchorX": 0.5,
+											"anchorY": 0.5,
+											"relativeX": 1,
+											"relativeY": -0.1,
+											"relativeWidth": 0.25,
+											"relativeHeight": 0.5,
+											"atlasName": "ui-shared",
+											"baseFrameName": "banners/rope-vert",
+											"sliceType": "threeScale",
+											"isVertical": true,
+											"children": [ 
+											]
+										},
+										{
+											"type": "Button",
+											"name": "playButton",
+											"anchorX": 0,
+											"anchorY": 0,
+											"relativeWidth": 1,
+											"relativeHeight": 1,
+											"children": [
+												{
+													"type": "Text",
+													"name": "playText",
+													"relativeHeight": 1,
+													"relativeWidth": 0.9,
+													"anchorX": 0.5,
+													"anchorY": 0.5,
+													"relativeX": 0.33,
+													"relativeY": 0.45,
+													"text": "PLAY",
+													"font": "ui",
+													"fontSize": 0,
+													"horizontalAlignment": "center",
+													"verticalAlignment" : "center"
+												},
+												{
+													"type": "Graphic",
+													"name": "buttonNPC",
+													"anchorX": 0.5,
+													"anchorY": 0.5,
+													"relativeX": 0.73,
+													"relativeY": 0.45,
+													"atlasName": "ui-forest-progress",
+													"frameName": "image/button-npc"
+												}
+											]
+										}
+									]
+								}							
+                            ]
+                        }   						
+                    ]
+                },              								
+				{
+                    "type": "UIElement",
+                    "name": "zoneDecals",
+                    "relativeWidth": 1,
+                    "relativeHeight": 1,
+					"visible": true,
+                    "children":[
+					]
+				}				
+			]
+        }
+    ],
+    "templates": [
+		{
+			"type": "UIElement",
+			"name": "friendCell",
+			"width": 490,
+			"height": 80,
+			"children":[
+				{
+					"type": "SlicedGraphic",
+					"name": "friendsCellMatte",
+					"anchorX": 0,
+					"anchorY": 0,
+					"relativeX": 0.05,
+					"relativeY": 0.15,
+					"relativeWidth": 1,
+					"relativeHeight": 1,
+					"atlasName": "ui-forest-progress",
+					"baseFrameName": "base/bg-bar",
+					"sliceType": "nineScale",
+					"children": [
+						{
+							"type": "SlicedGraphic",
+							"name": "friendsCellHighlightLayer",
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeWidth": 1,
+							"relativeHeight": 1,
+							"atlasName": "ui-forest-progress",
+							"baseFrameName": "base/bg-stroke",
+							"sliceType": "nineScale",
+							"visible": false
+						},
+						{
+							"type": "UIElement",
+							"name": "friendFace",
+							"anchorX": 0.5,
+							"anchorY": 0.5,
+							"relativeX": 0.1,
+							"relativeY": 1.4							
+						},
+						{
+							"type": "Graphic",
+							"name": "starGraphic",
+							"anchorX": 0.5,
+							"anchorY": 0.5,
+							"relativeX": 0.2,
+							"relativeY": 0.26,
+							"atlasName": "ui-shared",
+							"frameName": "buttons/leaderboard-level-star",
+							"children": [
+								{
+									"type": "Text",
+									"name": "levelText",
+									"relativeHeight": 0.78,
+									"relativeWidth": 0.88,
+									"anchorX": 0,
+									"anchorY": 0,
+									"relativeX": 0.09,
+									"relativeY": 0.14,
+									"text": "99",
+									"font": "general",
+									"fontSize": 16,
+									"horizontalAlignment": "center",
+									"verticalAlignment" : "center"
+								}
+							]
+						},
+						{
+							"type": "Graphic",
+							"name": "memberGraphic",
+							"anchorX": 0.5,
+							"anchorY": 0.5,
+							"relativeX": 0.27,
+							"relativeY": 0.28,
+							"atlasName": "ui-forest-progress",
+							"frameName": "image/icon-mini-member"
+						},
+						{
+							"type": "Text",
+							"name": "friendName",
+							"relativeHeight": 0.78,
+							"relativeWidth": 0.88,
+							"anchorX": 0,
+							"anchorY": 0,
+							"relativeX": 0.3,
+							"relativeY": -0.1,
+							"text": "test",
+							"font": "black",
+							"fontSize": 16,
+							"horizontalAlignment": "left",
+							"verticalAlignment" : "center"
+						},
+						{
+							"type": "Slider",
+							"name": "friendsQuestSlider",
+							"relativeY": 0.1,
+							"relativeX": 0.25,
+							"relativeWidth": 0.67,
+							"height": 80,
+
+							"atlasName": "ui-shared",
+							"activeTrackBaseFrameName": "scroll-tracks/meter-small-fill",
+							"inactiveTrackBaseFrameName": "scroll-tracks/meter-small-track",
+							"thumbFrameName": "scroll-tracks/meter-small-fill-right",
+							"thumbAnchor": {"x" : -0.1, "y": 0},
+
+							"isVertical": false,
+							"isInteractive": false
+						},
+						{
+							"type": "Graphic",
+							"name": "friendsJewel",
+							"anchorX": 0.5,
+							"anchorY": 0.5,
+							"relativeX": 0.92,
+							"relativeY": 0.5,
+							"atlasName": "ui-forest-progress",
+							"frameName": "image/gem-reduced-outline"
+						},
+						{
+							"type": "Button",
+							"name": "friendButton",
+							"relativeWidth": 1,
+							"relativeHeight": 1,
+							"anchorX": 0.5,
+							"anchorY": 0.5,
+							"relativeX": 0.5,
+							"relativeY": 0.45
+						}
+					]
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "forestZoneDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "bottomRightVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.993,
+					"relativeY": 0.87,
+					"atlasName": "ui-forest-progress",
+					"frameName": "image/banner-firefly-art-cornerRight"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightMushroom",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 1.02,
+					"relativeY": 0.63,
+					"atlasName": "ui-forest-progress",
+					"frameName": "image/banner-firefly-art-mushroom2"
+				},
+				{
+					"type": "Graphic",
+					"name": "bottomLeftVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.032,
+					"relativeY": 0.868,
+					"atlasName": "ui-forest-progress",
+					"frameName": "image/banner-firefly-art-cornerLeft"
+				},
+				{
+					"type": "Graphic",
+					"name": "leftMushroom",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": -0.026,
+					"relativeY": 0.2,
+					"atlasName": "ui-forest-progress",
+					"frameName": "image/banner-firefly-art-mushroom1"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "bonfireZoneDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "bottomRightVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.976,
+					"relativeY": 0.81,
+					"atlasName": "ui-bonfire-progress",
+					"frameName": "image/banner-bonfire-art-cornerRight"
+				},
+				{
+					"type": "Graphic",
+					"name": "bottomLeftVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.04,
+					"relativeY": 0.925,
+					"atlasName": "ui-bonfire-progress",
+					"frameName": "image/banner-bonfire-art-cornerLeft"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "shipwreckZoneDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "bottomRightVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.956,
+					"relativeY": 0.79,
+					"atlasName": "ui-shipwreck-progress",
+					"frameName": "image/banner-shipwreck-art-cornerRight"
+				},
+				{
+					"type": "Graphic",
+					"name": "bottomLeftVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.04,
+					"relativeY": 0.8,
+					"atlasName": "ui-shipwreck-progress",
+					"frameName": "image/banner-shipwreck-art-cornerLeft"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "shiverchillZoneDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "bottomRightVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.945,
+					"relativeY": 0.885,
+					"atlasName": "ui-shiverchill-progress",
+					"frameName": "image/banner-shiverchill-art-cornerRight"
+				},
+				{
+					"type": "Graphic",
+					"name": "bottomLeftVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.06,
+					"relativeY": 0.885,
+					"atlasName": "ui-shiverchill-progress",
+					"frameName": "image/banner-shiverchill-art-cornerLeft"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "skywatchZoneDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "bottomRightVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.973,
+					"relativeY": 0.8,
+					"atlasName": "ui-skywatch-progress",
+					"frameName": "image/banner-skywatch-art-cornerRight"
+				},
+				{
+					"type": "Graphic",
+					"name": "bottomLeftVine",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.029,
+					"relativeY": 0.8,
+					"atlasName": "ui-skywatch-progress",
+					"frameName": "image/banner-skywatch-art-cornerLeft"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "shipwreckBannerDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "ship",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": -0.11,
+					"atlasName": "ui-shipwreck-progress",
+					"frameName": "image/banner-shipwreck-art-middle"
+				},							
+				{
+					"type": "Graphic",
+					"name": "leftStatue",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.22,
+					"relativeY": -0.11,
+					"atlasName": "ui-shipwreck-progress",
+					"frameName": "image/banner-shipwreck-art-left1"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightStatue",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.775,
+					"relativeY": -0.11,
+					"atlasName": "ui-shipwreck-progress",
+					"frameName": "image/banner-shipwreck-art-right1"
+				},
+				{
+					"type": "SlicedBanner",
+					"name": "titleBanner",
+					"isThreeSlice": true,
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": -0.02,
+					"relativeWidth": 0.73,
+					"relativeHeight": 0.1,
+					"atlasName": "ui-shipwreck-progress",
+					"baseFrameName": "banner/banner",
+					"text": "SHIPWRECK SHORE"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "forestBannerDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "treeHouse",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": -0.115,
+					"atlasName": "ui-forest-progress",
+					"frameName": "image/banner-firefly-art-middle"
+				},
+				{
+					"type": "Graphic",
+					"name": "leftTrees",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.27,
+					"relativeY": -0.07,
+					"atlasName": "ui-forest-progress",
+					"frameName": "image/banner-firefly-art-left1"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightTrees",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.73,
+					"relativeY": -0.07,
+					"atlasName": "ui-forest-progress",
+					"frameName": "image/banner-firefly-art-right1"
+				},
+				{
+					"type": "Graphic",
+					"name": "leftBranch",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.16,
+					"relativeY": 0.02,
+					"atlasName": "ui-forest-progress",
+					"frameName": "image/banner-firefly-art-left2"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightBranch",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.835,
+					"relativeY": 0.005,
+					"atlasName": "ui-forest-progress",
+					"frameName": "image/banner-firefly-art-right2"
+				},
+				{
+					"type": "SlicedBanner",
+					"name": "titleBanner",
+					"isThreeSlice": true,
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": -0.02,
+					"relativeWidth": 0.66,
+					"relativeHeight": 0.1,
+					"atlasName": "ui-forest-progress",
+					"baseFrameName": "banner/banner",
+					"text": "FIREFLY FOREST"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "shiverchillBannerDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "mountain",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.49,
+					"relativeY": -0.15,
+					"atlasName": "ui-shiverchill-progress",
+					"frameName": "image/banner-shiverchill-art-middle"
+				},
+				{
+					"type": "Graphic",
+					"name": "leftTrees",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.23,
+					"relativeY": -0.08,
+					"atlasName": "ui-shiverchill-progress",
+					"frameName": "image/banner-shiverchill-art-left1"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightTrees",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.77,
+					"relativeY": -0.08,
+					"atlasName": "ui-shiverchill-progress",
+					"frameName": "image/banner-shiverchill-art-right1"
+				},
+				{
+					"type": "Graphic",
+					"name": "leftBranch",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.071,
+					"relativeY": 0.02,
+					"atlasName": "ui-shiverchill-progress",
+					"frameName": "image/banner-shiverchill-art-left2"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightBranch",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.925,
+					"relativeY": 0.02,
+					"atlasName": "ui-shiverchill-progress",
+					"frameName": "image/banner-shiverchill-art-right2"
+				},
+				{
+					"type": "SlicedBanner",
+					"name": "titleBanner",
+					"isThreeSlice": true,
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": -0.03,
+					"relativeWidth": 0.9,
+					"relativeHeight": 0.1,
+					"atlasName": "ui-shiverchill-progress",
+					"baseFrameName": "banner/banner",
+					"text": "SHIVERCHILL MOUNTAINS"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "bonfireBannerDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "volcano",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": -0.115,
+					"atlasName": "ui-bonfire-progress",
+					"frameName": "image/banner-bonfire-art-middle"
+				},
+				{
+					"type": "Graphic",
+					"name": "leftBranch",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.16,
+					"relativeY": -0.09,
+					"atlasName": "ui-bonfire-progress",
+					"frameName": "image/banner-bonfire-art-left2"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightBranch",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.85,
+					"relativeY": -0.08,
+					"atlasName": "ui-bonfire-progress",
+					"frameName": "image/banner-bonfire-art-right2"
+				},
+				{
+					"type": "Graphic",
+					"name": "leftStatue",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.26,
+					"relativeY": -0.12,
+					"atlasName": "ui-bonfire-progress",
+					"frameName": "image/banner-bonfire-art-left1"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightStatue",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.75,
+					"relativeY": -0.13,
+					"atlasName": "ui-bonfire-progress",
+					"frameName": "image/banner-bonfire-art-right1"
+				},
+				{
+					"type": "SlicedBanner",
+					"name": "titleBanner",
+					"isThreeSlice": true,
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": -0.02,
+					"relativeWidth": 0.62,
+					"relativeHeight": 0.1,
+					"atlasName": "ui-bonfire-progress",
+					"baseFrameName": "banner/banner",
+					"text": "BONFIRE SPIRE"
+				}
+			]
+		},
+		{
+			"type": "UIElement",
+			"name": "skywatchBannerDecals",
+			"relativeWidth": 1,
+			"relativeHeight": 1,
+			"children":[
+				{
+					"type": "Graphic",
+					"name": "cloud",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": -0.115,
+					"atlasName": "ui-skywatch-progress",
+					"frameName": "image/banner-skywatch-art-middle"
+				},
+				{
+					"type": "Graphic",
+					"name": "leftCloud",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.23,
+					"relativeY": -0.08,
+					"atlasName": "ui-skywatch-progress",
+					"frameName": "image/banner-skywatch-art-left1"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightCloud",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.76,
+					"relativeY": -0.08,
+					"atlasName": "ui-skywatch-progress",
+					"frameName": "image/banner-skywatch-art-right1"
+				},
+				{
+					"type": "Graphic",
+					"name": "leftLeaf",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.23,
+					"relativeY": 0.05,
+					"atlasName": "ui-skywatch-progress",
+					"frameName": "image/banner-skywatch-art-leaf2"
+				},
+				{
+					"type": "Graphic",
+					"name": "rightLeaf",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.77,
+					"relativeY": 0.05,
+					"atlasName": "ui-skywatch-progress",
+					"frameName": "image/banner-skywatch-art-leaf"
+				},
+				{
+					"type": "SlicedBanner",
+					"name": "titleBanner",
+					"isThreeSlice": true,
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": -0.04,
+					"relativeWidth": 0.52,
+					"relativeHeight": 0.1,
+					"atlasName": "ui-skywatch-progress",
+					"baseFrameName": "banner/banner",
+					"text": "SKYWATCH"
+				}
+			]
+		},
+		{
+			"type": "Button",
+			"name": "notch",
+			"anchorX": 0.5,
+			"anchorY": 0.5,
+			"width": 32, 
+			"height": 51,
+			"visible": true,
+			"children": [
+				{
+					"type": "Graphic",
+					"name": "notchGraphic",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": 0.5,
+					"atlasName": "ui-shared",
+					"frameName": "buttons/player-button"
+				},
+				{
+					"type": "Text",
+					"name": "friendCount",
+					"relativeHeight": 0.78,
+					"relativeWidth": 0.88,
+					"anchorX": 1,
+					"anchorY": 0,
+					"relativeX": 0.5,
+					"relativeY": -0.45,
+					"text": "",
+					"font": "general",
+					"fontSize": 20,
+					"horizontalAlignment": "center",
+					"verticalAlignment" : "center"
+				}
+			]
+		},
+		{
+			"type": "Button",
+			"name": "notchFlip",
+			"anchorX": 0.5,
+			"anchorY": 0.5,
+			"width": 32, 
+			"height": 51,
+			"visible": true,
+			"children": [
+				{
+					"type": "Graphic",
+					"name": "notchFlipGraphic",
+					"anchorX": 0.5,
+					"anchorY": 0.5,
+					"relativeX": 0.5,
+					"relativeY": 0.5,
+					"atlasName": "ui-shared",
+					"frameName": "buttons/player-button-flip"
+				},
+				{
+					"type": "Text",
+					"name": "friendCount",
+					"relativeHeight": 0.78,
+					"relativeWidth": 0.88,
+					"anchorX": 1,
+					"anchorY": 0,
+					"relativeX": 0.5,
+					"relativeY": 0.45,
+					"text": "",
+					"font": "general",
+					"fontSize": 20,
+					"horizontalAlignment": "center",
+					"verticalAlignment" : "center"
+				}
+			]
+		}
+	]
+}

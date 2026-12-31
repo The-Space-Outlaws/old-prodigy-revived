@@ -1,0 +1,102 @@
+{"frames": {
+
+"gender-female":
+{
+	"frame": {"x":164,"y":2,"w":62,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":62,"h":64},
+	"sourceSize": {"w":62,"h":64},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"gender-male":
+{
+	"frame": {"x":164,"y":68,"w":62,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":62,"h":64},
+	"sourceSize": {"w":62,"h":64},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"stylist-eyes":
+{
+	"frame": {"x":164,"y":134,"w":58,"h":36},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":58,"h":36},
+	"sourceSize": {"w":58,"h":36},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"stylist-faces":
+{
+	"frame": {"x":82,"y":181,"w":67,"h":55},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":67,"h":55},
+	"sourceSize": {"w":67,"h":55},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"stylist-gender":
+{
+	"frame": {"x":82,"y":238,"w":60,"h":66},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":60,"h":66},
+	"sourceSize": {"w":60,"h":66},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"stylist-hair-color":
+{
+	"frame": {"x":144,"y":249,"w":66,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":66,"h":64},
+	"sourceSize": {"w":66,"h":64},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"stylist-hair":
+{
+	"frame": {"x":2,"y":261,"w":64,"h":50},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":64,"h":50},
+	"sourceSize": {"w":64,"h":50},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"stylist-icon":
+{
+	"frame": {"x":2,"y":181,"w":78,"h":78},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":78,"h":78},
+	"sourceSize": {"w":78,"h":78},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"stylist-npc-portrait":
+{
+	"frame": {"x":2,"y":2,"w":160,"h":177},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":34,"y":23,"w":160,"h":177},
+	"sourceSize": {"w":200,"h":200},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"stylist-skin":
+{
+	"frame": {"x":151,"y":181,"w":66,"h":66},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":66,"h":66},
+	"sourceSize": {"w":66,"h":66},
+	"pivot": {"x":0.5,"y":0.5}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "store-stylist.png",
+	"format": "RGBA5555",
+	"size": {"w":228,"h":315},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:56eeafecd37ee5e7255dc5ae684883f7:057e132c4430522e88bb93f4a511981e:10f73debb862f942db3d1e712480bcbb$"
+}
+}
