@@ -1,0 +1,57 @@
+{"frames": {
+
+"bg_1":
+{
+	"frame": {"x":0,"y":0,"w":1280,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1280,"h":720},
+	"sourceSize": {"w":1280,"h":720},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"bg_2":
+{
+	"frame": {"x":0,"y":722,"w":1280,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1280,"h":720},
+	"sourceSize": {"w":1280,"h":720},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"login":
+{
+	"frame": {"x":360,"y":1444,"w":300,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":300,"h":80},
+	"sourceSize": {"w":300,"h":80},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"student":
+{
+	"frame": {"x":0,"y":1444,"w":358,"h":100},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":358,"h":100},
+	"sourceSize": {"w":358,"h":100},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"website":
+{
+	"frame": {"x":662,"y":1444,"w":106,"h":90},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":106,"h":90},
+	"sourceSize": {"w":106,"h":90},
+	"pivot": {"x":0.5,"y":0.5}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "general-login.png",
+	"format": "RGBA5555",
+	"size": {"w":1280,"h":1544},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:00fc6ee5dbed6223c4a4d2a4ae7f736d:4474795f9b00296d618b0e4d6155ffe1:a54cd1053660dff6578dbc1aa7dbaae0$"
+}
+}
