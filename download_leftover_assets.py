@@ -14,10 +14,11 @@ Anything already covered by the primary table (game.min.js) is skipped, so the
 two folders never overlap. CDN paths keep the client's layout
 (v1/atlases/..., images/..., etc.); external URLs go under
 external/<host>/<original path> (use --no-external to skip them). Files are
-written to oldprodigy/<version>/other by default.
+written to oldprodigy/<version>/other_assets by default.
 
 Examples:
     ./download_leftover_assets.py
+    ./download_leftover_assets.py --version 1-46-2
     ./download_leftover_assets.py --no-external
     ./download_leftover_assets.py --dry-run --list-files
 """
@@ -39,7 +40,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 import download_daboss_assets as base  # noqa: E402  (same directory)
 
-DEFAULT_OUT = "other"
+DEFAULT_OUT = "other_assets"
 
 ATTR_RE = re.compile(r'(?:src|href)\s*=\s*["\']([^"\']+)["\']', re.I)
 CSS_URL_RE = re.compile(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', re.I)
@@ -242,7 +243,7 @@ def collect(
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="Download the 1-39-0 asset references outside Prodigy.Assets.",
+        description="Download asset references outside Prodigy.Assets for a game version.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("--version", default=base.DEFAULT_VERSION,
