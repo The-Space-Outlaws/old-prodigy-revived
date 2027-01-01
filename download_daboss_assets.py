@@ -248,11 +248,7 @@ def _game_data_config(js_path: Path, src: str) -> tuple[str | None, str | None]:
     config_path = js_path.parent.parent / "assets" / "data" / "prodigy-game.json"
     if config_path.is_file() and (not data_path or not data_version):
         config = json.loads(config_path.read_text(encoding="utf-8"))
-        values = {
-            item.get("name"): item.get("value")
-            for item in config
-            if isinstance(item, dict)
-        }
+        values = _game_data_values(config)
         data_path = data_path or values.get("gameDataPath")
         data_version = data_version or values.get("gameDataVersion")
     return data_path, str(data_version) if data_version is not None else None
@@ -291,15 +287,25 @@ def _asset_folder(src: str, entries: dict[str, dict]) -> str:
 
 
 def _game_data_values(config: object) -> dict[str, str]:
-    if not isinstance(config, list):
-        return {}
-    return {
-        item["name"]: str(item["value"])
-        for item in config
-        if isinstance(item, dict)
-        and item.get("name") in {"gameDataPath", "gameDataVersion"}
-        and item.get("value") is not None
-    }
+    keys = {"gameDataPath", "gameDataVersion"}
+    if isinstance(config, dict):
+        values = {}
+        for key in keys:
+            value = config.get(key)
+            if isinstance(value, dict):
+                value = value.get("value")
+            if value is not None:
+                values[key] = str(value)
+        return values
+    if isinstance(config, list):
+        return {
+            item["name"]: str(item["value"])
+            for item in config
+            if isinstance(item, dict)
+            and item.get("name") in keys
+            and item.get("value") is not None
+        }
+    return {}
 
 
 def _get_json(url: str) -> object:
@@ -490,16 +496,12 @@ def _data_asset_entries(data: object) -> dict[str, dict]:
                     if normalized_category == "boss" and style == "default":
                         entries[f"boss-{item_id}"] = dict(fields)
 
-            if (
-                normalized_category in {"outfit", "pet", "mount"}
-                and item_id is not None
-            ):
-                icon_version = metadata.get("vIcon")
-                if icon_version is not None:
-                    entries[f"icon-{category}-{item_id}"] = {
-                        "type": "singleImage",
-                        "v": str(icon_version),
-                    }
+            icon_version = metadata.get("vIcon")
+            if item_id is not None and icon_version is not None:
+                entries[f"icon-{category}-{item_id}"] = {
+                    "type": "singleImage",
+                    "v": str(icon_version),
+                }
 
     return entries
 
@@ -520,6 +522,18 @@ def _resolve_dynamic_data_url(
         src,
     )
     method_text = src[method.start() : method.start() + 700] if method else ""
+    uri_helper = re.search(
+        r"(?:getURI\s*=\s*function|getURI\s*:\s*function|"
+        r"[\w$]+\.getURI\s*=\s*function)"
+        r"[^{}]*\{(?P<body>[^{}]{0,800})\}",
+        src,
+    )
+    helper_text = uri_helper.group("body") if uri_helper else ""
+    if data_version and (
+        ".json?v=" in helper_text
+        or re.search(r'\.json["\']?\s*\+\s*["\']\?v=', helper_text)
+    ):
+        return f"{data_path}{name}.json?v={data_version}"
     versioned_path = bool(
         data_version
         and "gameDataVersion" in method_text
