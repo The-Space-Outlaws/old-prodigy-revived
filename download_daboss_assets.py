@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
 Download every asset listed in Prodigy.Assets, plus direct asset URLs and
-CDN-relative file paths referenced elsewhere in game.min.js, and mirror them
-into a local folder using the paths the client builds at runtime.
+CDN-relative file paths referenced elsewhere in game.min.js. Newer clients
+also create player, outfit, and single-image assets from game-data.json, so the
+script resolves that catalog and expands its asset metadata before downloading.
+Files are mirrored using the paths the client builds at runtime.
 
 The asset table lives in <version>/js/game.min.js:
 
@@ -26,8 +28,7 @@ A few entries use an absolute `base` (the login atlas points at jsDelivr); those
 are fetched from their absolute URL but still written under the matching
 images/... path, so the result is a drop-in replacement for the CDN root.
 Relative asset paths are downloaded from the Prodigy CDN by default; use
-`--base` to override it. The asset folder is discovered from the version's
-loader routes or, when unavailable, from structured paths in its asset table.
+`--base` to override it.
 
 Examples:
     ./download_daboss_assets.py
@@ -36,6 +37,8 @@ Examples:
     ./download_daboss_assets.py --dry-run --list-files
     ./download_daboss_assets.py --types atlas,json --jobs 16
     ./download_daboss_assets.py --skip-existing
+    ./download_daboss_assets.py --environment staging
+    ./download_daboss_assets.py --data-url https://example/game/data.json
 """
 
 from __future__ import annotations
@@ -110,17 +113,6 @@ ASSET_FILE_EXTENSIONS = {
     ".xml",
 }
 ASSET_PATH_PREFIXES = ("audio/", "fonts/", "images/", "v1/")
-ASSET_ROOT_ROUTES = (
-    "atlases/",
-    "audio/",
-    "bitmap-fonts/",
-    "data/game/streamed-map/",
-    "single-images/",
-    "spine/",
-    "spritesheets/",
-    "tiled-data/",
-    "tilesets/",
-)
 
 
 # --------------------------------------------------------------------------- #
@@ -271,36 +263,167 @@ def _asset_folder(src: str, entries: dict[str, dict]) -> str:
     if match:
         return match.group(1).strip("/")
 
-    route_pattern = "|".join(
-        re.escape(route.rstrip("/")) for route in ASSET_ROOT_ROUTES
-    )
-    roots = re.findall(
-        rf"""["']([A-Za-z0-9_-]+)/(?:{route_pattern})/["']""", src
-    )
-    if roots:
-        return max(roots, key=roots.count)
-
-    roots = []
-    for fields in entries.values():
-        base = fields.get("base", "").strip("/")
-        for route in ASSET_ROOT_ROUTES:
-            route = route.rstrip("/")
-            if base.endswith("/" + route):
-                root = base[: -(len(route) + 1)].strip("/")
-                if root:
-                    roots.append(root)
-                break
-    if roots:
-        return max(roots, key=roots.count)
-
     roots = [
         fields["base"].strip("/").split("/", 1)[0]
         for fields in entries.values()
         if fields.get("base", "").strip("/")
-        and fields["base"].strip("/").split("/", 1)[0]
-        not in {"assets", "audio", "fonts", "images"}
     ]
     return max(roots, key=roots.count) if roots else "v1"
+
+
+def _game_data_values(config: object) -> dict[str, str]:
+    if not isinstance(config, list):
+        return {}
+    return {
+        item["name"]: str(item["value"])
+        for item in config
+        if isinstance(item, dict)
+        and item.get("name") in {"gameDataPath", "gameDataVersion"}
+        and item.get("value") is not None
+    }
+
+
+def _get_json(url: str) -> object:
+    with _session().get(url, timeout=(15, 90)) as response:
+        if response.status_code != 200:
+            raise RuntimeError(f"HTTP {response.status_code} for {url}")
+        return response.json()
+
+
+def _runtime_game_data_url(
+    js_path: Path,
+    src: str,
+    entries: dict[str, dict],
+    environment: str,
+    data_url: str | None,
+) -> str | None:
+    if data_url:
+        return data_url
+    for asset_id, fields in entries.items():
+        if asset_id in {"game-data", "gameData"} and fields.get("fullURL"):
+            full_url = fields["fullURL"]
+            if not (
+                environment == "production"
+                and "staging" in full_url
+            ):
+                return full_url
+
+    data_path, data_version = _game_data_config(js_path, src)
+    fallback_data_config = bool(
+        data_path
+        and environment == "production"
+        and "staging" in data_path
+        and not data_version
+    )
+    if not data_path or fallback_data_config:
+        config_url = (
+            f"https://cdn.prodigygame.com/flags/{environment}/prodigy-game.json"
+        )
+        values = _game_data_values(_get_json(config_url))
+        data_path = values.get("gameDataPath") or data_path
+        data_version = data_version or values.get("gameDataVersion")
+    if not data_path:
+        return None
+
+    method = re.search(
+        r"getDataURI\s*=\s*function[^{}]*\{(?P<body>[^{}]{0,800})\}",
+        src,
+    ) or re.search(
+        r"getDataURI\s*:\s*function[^{}]*\{(?P<body>[^{}]{0,800})\}",
+        src,
+    )
+    method_text = method.group("body") if method else ""
+    versioned = bool(
+        data_version
+        and "gameDataVersion" in method_text
+        and ("data.json" in method_text or "getURI" in method_text)
+    )
+    path = data_path.rstrip("/") + "/"
+    if versioned and not path.rstrip("/").endswith("/" + data_version):
+        path += data_version.strip("/") + "/"
+    return path + "data.json"
+
+
+def _data_asset_entries(data: object) -> dict[str, dict]:
+    """Translate item records in game-data.json into loader asset descriptors."""
+    if not isinstance(data, dict):
+        raise ValueError("game data JSON must be an object")
+
+    entries: dict[str, dict] = {}
+    asset_types = {
+        "atlas",
+        "bitmapFont",
+        "bgm",
+        "singleImage",
+        "sfx",
+        "spine",
+        "sprite",
+        "spritesheet",
+        "streamedMap",
+        "tiledMap",
+        "tileset",
+    }
+    normalized_asset_types = {kind.lower() for kind in asset_types}
+    for category, items in data.items():
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            item_id = item.get("ID")
+            item_data = item.get("data")
+            metadata = item.get("metadata")
+            if not isinstance(item_data, dict):
+                item_data = {}
+            if not isinstance(metadata, dict):
+                metadata = {}
+            filename = item_data.get("filename") or item.get("filename")
+            assets = metadata.get("assets")
+            default_asset = assets.get("default") if isinstance(assets, dict) else None
+            version = (
+                default_asset.get("v", 1)
+                if isinstance(default_asset, dict)
+                else 1
+            )
+
+            normalized_category = category.lower()
+            if (
+                normalized_category in normalized_asset_types
+                and item_id is not None
+                and filename
+            ):
+                entries[f"{category}-{item_id}"] = {
+                    "type": category,
+                    "filename": str(filename),
+                    "v": str(version),
+                }
+
+            if isinstance(assets, dict) and filename and item_id is not None:
+                for style, descriptor in assets.items():
+                    if not isinstance(descriptor, dict):
+                        continue
+                    kind = descriptor.get("type")
+                    if not kind:
+                        continue
+                    asset_id = f"{style}-{category}-{item_id}"
+                    fields = dict(descriptor)
+                    fields.setdefault("type", kind)
+                    fields.setdefault("filename", str(filename))
+                    fields.setdefault("v", str(version))
+                    entries[asset_id] = fields
+
+            if (
+                normalized_category in {"outfit", "pet", "mount"}
+                and item_id is not None
+            ):
+                icon_version = metadata.get("vIcon")
+                if icon_version is not None:
+                    entries[f"icon-{category}-{item_id}"] = {
+                        "type": "singleImage",
+                        "v": str(icon_version),
+                    }
+
+    return entries
 
 
 def _resolve_dynamic_data_url(
@@ -414,15 +537,8 @@ def parse_assets_source(js_path: Path) -> tuple[str, dict[str, dict]]:
         obj = _strip_comments(table_text[obj_open + 1 : obj_close])
 
         fields: dict[str, str] = {}
-        value_token = (
-            r'(?:[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*(?:\(\))?|'
-            r'"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)'
-        )
         for fm in re.finditer(
-            r'([A-Za-z_$][\w$]*)\s*:\s*('
-            + value_token
-            + rf'(?:\s*\+\s*{value_token})*|[^,\n}}]+)',
-            obj,
+            r'([A-Za-z_$][\w$]*)\s*:\s*("(?:[^"\\]|\\.)*"|[^,\n}]+)', obj
         ):
             name, raw = fm.group(1), fm.group(2).strip()
             value = _resolve_value(raw, variables)
@@ -891,6 +1007,16 @@ def main() -> int:
         help="asset base URL for relative paths (defaults to the value in game.min.js)",
     )
     ap.add_argument(
+        "--environment",
+        choices=("production", "staging", "dev"),
+        default="production",
+        help="environment used to resolve the game's remote data catalog (default: production)",
+    )
+    ap.add_argument(
+        "--data-url",
+        help="explicit game data JSON URL; overrides the URL derived from the game bundle",
+    )
+    ap.add_argument(
         "--force",
         action="store_true",
         help="re-download existing files (default; retained for compatibility)",
@@ -927,6 +1053,39 @@ def main() -> int:
     jobs, problems = build_jobs(
         assets_location, entries, want_types, asset_folder=asset_folder
     )
+    dynamic_asset_count = 0
+    data_url = None
+    try:
+        data_url = _runtime_game_data_url(
+            js_path, js_source, entries, args.environment, args.data_url
+        )
+        if data_url:
+            data_catalog = _get_json(data_url)
+            data_entries = _data_asset_entries(data_catalog)
+            dynamic_asset_count = len(data_entries)
+            data_jobs, data_problems = build_jobs(
+                assets_location,
+                data_entries,
+                {fields["type"] for fields in data_entries.values()},
+                asset_folder=asset_folder,
+            )
+            catalog_job, catalog_problems = build_jobs(
+                assets_location,
+                {"game-data": {"type": "json", "fullURL": data_url}},
+                {"json"},
+                asset_folder=asset_folder,
+            )
+            jobs.extend(data_jobs)
+            jobs.extend(catalog_job)
+            problems.extend(data_problems)
+            problems.extend(catalog_problems)
+        elif "getDataURI" in js_source:
+            problems.append(
+                "game data catalog URL could not be resolved; use --data-url to provide it"
+            )
+    except (RuntimeError, ValueError, requests.RequestException) as exc:
+        problems.append(f"could not expand dynamic game assets: {exc}")
+
     literal_entries = _literal_asset_entries(js_source)
     literal_jobs, literal_problems = build_jobs(
         assets_location, literal_entries, {"image"}
@@ -939,11 +1098,13 @@ def main() -> int:
 
     print(f"source : {js_path}")
     print(f"base   : {assets_location}")
-    print(f"folder : {asset_folder}")
     print(
-        f"assets : {len(entries)} table entries + {len(literal_jobs)} direct "
-        f"references -> {len(jobs)} files in {out_dir.resolve()}"
+        f"assets : {len(entries)} table entries + {dynamic_asset_count} "
+        f"game-data entries + {len(literal_jobs)} direct references -> "
+        f"{len(jobs)} files in {out_dir.resolve()}"
     )
+    if data_url:
+        print(f"data   : {data_url}")
     if problems:
         print(f"warnings: {len(problems)}")
         for p in problems:
@@ -960,7 +1121,6 @@ def main() -> int:
         "version": args.version,
         "source": str(js_path),
         "assets_location": assets_location,
-        "asset_folder": asset_folder,
         "files": jobs,
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
