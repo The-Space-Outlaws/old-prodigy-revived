@@ -1108,9 +1108,11 @@ def find_game_js(version: str, explicit: str | None) -> tuple[Path, str, str]:
     return virtual_path, source, source_url
 
 
-def output_dir_for(version: str, js_path: Path) -> Path:
-    """Save downloads beside this script, without an oldprodigy/version tree."""
-    return REPO_ROOT / version / "assets"
+def output_dir_for(version: str) -> Path:
+    """Return the version's assets directory inside the oldprodigy tree."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", version):
+        raise ValueError(f"version must be a single folder name, got {version!r}")
+    return REPO_ROOT / "oldprodigy" / version / "assets"
 
 
 def main() -> int:
@@ -1152,13 +1154,17 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true", help="only print failures and the summary")
     args = ap.parse_args()
 
+    try:
+        out_dir = output_dir_for(args.version)
+    except ValueError as exc:
+        ap.error(str(exc))
+
     js_path, js_source, js_source_label = find_game_js(args.version, args.js)
     parsed_location, entries = parse_assets_source(js_path, js_source)
     asset_folder = _asset_folder(js_source, entries)
     assets_location = args.base or parsed_location
     if not assets_location.endswith("/"):
         assets_location += "/"
-    out_dir = output_dir_for(args.version, js_path)
 
     version_types = {fields["type"] for fields in entries.values() if fields.get("type")}
     want_types = version_types
