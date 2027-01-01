@@ -32,6 +32,7 @@ Relative asset paths are downloaded from the Prodigy CDN by default; use
 
 Examples:
     ./download_daboss_assets.py
+    ./download_daboss_assets.py --version auto
     ./download_daboss_assets.py --version 1-39-0
     ./download_daboss_assets.py --version 4-10-0
     ./download_daboss_assets.py --dry-run --list-files
@@ -53,7 +54,7 @@ import sys
 import threading
 import time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse, urlsplit, urlunsplit
 
 try:
     import requests
@@ -63,7 +64,7 @@ except ImportError:  # pragma: no cover
     sys.exit("error: this script needs 'requests' (pip install requests)")
 
 REPO_ROOT = Path(__file__).resolve().parent
-DEFAULT_VERSION = "1-39-0"
+DEFAULT_VERSION = "auto"
 DEFAULT_ASSETS_LOCATION = "https://cdn.prodigygame.com/game/assets/"
 
 ASSET_TYPES = {
@@ -661,10 +662,13 @@ def build_jobs(
     root = (asset_folder or _asset_folder("", entries)).strip("/")
 
     def add(asset_id: str, kind: str, url: str) -> None:
-        if _is_absolute(url):
+        if url.startswith("//"):
+            scheme = urlsplit(assets_location).scheme or "https"
+            full = f"{scheme}:{url}"
+        elif _is_absolute(url):
             full = url
         else:
-            full = assets_location + url
+            full = urljoin(assets_location, url)
         rel = full[len(assets_location) :] if full.startswith(assets_location) else None
         if rel is None:
             # Keep recognizable asset paths from absolute overrides.
@@ -906,13 +910,24 @@ _thread_local = threading.local()
 
 def _alternate_asset_urls(url: str) -> list[str]:
     alternates: list[str] = []
-    for from_root, to_root in (
-        ("v1_cache/", "v1/"),
-        ("v1/", "v1_cache/"),
-    ):
-        alternate = url.replace(from_root, to_root, 1)
-        if alternate != url:
-            alternates.append(alternate)
+    parts = urlsplit(url)
+    path_parts = parts.path.split("/")
+    for index, part in enumerate(path_parts):
+        replacement = {"v1": "v1_cache", "v1_cache": "v1"}.get(part)
+        if replacement:
+            candidate_path = list(path_parts)
+            candidate_path[index] = replacement
+            alternate = urlunsplit(
+                (
+                    parts.scheme,
+                    parts.netloc,
+                    "/".join(candidate_path),
+                    parts.query,
+                    parts.fragment,
+                )
+            )
+            if alternate != url and alternate not in alternates:
+                alternates.append(alternate)
     return alternates
 
 
@@ -985,34 +1000,47 @@ def download_one(
     result = dict(job)
     result["status"] = "failed"
     result["error"] = ""
+    result["attempts"] = []
 
     if target.exists() and not force and skip_existing:
         if verify:
             valid, _ = _verify_file(target)
         else:
-            valid = target.stat().st_size > 0
+            try:
+                valid = target.stat().st_size > 0
+            except OSError as exc:
+                result["error"] = f"cannot inspect existing file: {exc}"
+                return result
         if valid:
             result["status"] = "skipped"
             return result
-        target.unlink(missing_ok=True)
+        try:
+            target.unlink(missing_ok=True)
+        except OSError as exc:
+            result["error"] = f"cannot remove invalid existing file: {exc}"
+            return result
 
-    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        result["error"] = f"cannot create output directory: {exc}"
+        return result
     part = target.with_name(target.name + ".part")
 
     urls = [job["url"]] + _alternate_asset_urls(job["url"])
-    last_error: Exception | None = None
     downloaded_url = job["url"]
     for download_url in urls:
-        part.unlink(missing_ok=True)
         try:
+            part.unlink(missing_ok=True)
             with _session().get(download_url, stream=True, timeout=(15, 90)) as resp:
                 if resp.status_code != 200:
+                    reason = f" {resp.reason}" if getattr(resp, "reason", "") else ""
+                    raise RuntimeError(f"HTTP {resp.status_code}{reason}")
+                content_type = resp.headers.get("Content-Type", "").lower()
+                if "text/html" in content_type:
                     raise RuntimeError(
-                        f"HTTP {resp.status_code}" + (
-                            f" ({download_url})"
-                            if download_url != job["url"]
-                            else ""
-                        )
+                        "server returned text/html instead of an asset "
+                        "(the URL may point to an error page)"
                     )
                 expected = resp.headers.get("Content-Length")
                 encoded = resp.headers.get("Content-Encoding")
@@ -1035,13 +1063,26 @@ def download_one(
                     )
             os.replace(part, target)
             downloaded_url = download_url
-            last_error = None
+            result["attempts"].append(
+                {"url": download_url, "result": "downloaded"}
+            )
             break
         except Exception as exc:  # noqa: BLE001 - try alternate roots, then report
-            last_error = exc
-    if last_error is not None:
-        part.unlink(missing_ok=True)
-        result["error"] = str(last_error)
+            result["attempts"].append(
+                {"url": download_url, "result": "failed", "error": str(exc)}
+            )
+    if not result["attempts"] or result["attempts"][-1]["result"] != "downloaded":
+        try:
+            part.unlink(missing_ok=True)
+        except OSError as exc:
+            result["attempts"].append(
+                {"url": str(part), "result": "cleanup failed", "error": str(exc)}
+            )
+        result["error"] = "; ".join(
+            f"{attempt['url']}: {attempt['error']}"
+            for attempt in result["attempts"]
+            if attempt.get("error")
+        )
         return result
     if downloaded_url != job["url"]:
         result["url"] = downloaded_url
@@ -1049,12 +1090,22 @@ def download_one(
     if verify:
         ok, why = _verify_file(target)
         if not ok:
-            target.unlink(missing_ok=True)
-            result["error"] = f"verification failed: {why}"
+            try:
+                target.unlink(missing_ok=True)
+            except OSError as exc:
+                result["error"] = (
+                    f"verification failed: {why}; cannot remove invalid file: {exc}"
+                )
+            else:
+                result["error"] = f"verification failed: {why}"
             return result
 
     result["status"] = "downloaded"
-    result["bytes"] = target.stat().st_size
+    try:
+        result["bytes"] = target.stat().st_size
+    except OSError as exc:
+        result["status"] = "failed"
+        result["error"] = f"download completed but output could not be inspected: {exc}"
     return result
 
 
@@ -1062,7 +1113,23 @@ def download_one(
 # CLI
 # --------------------------------------------------------------------------- #
 
-def find_game_js(version: str, explicit: str | None) -> Path:
+def available_game_versions(root: Path | None = None) -> list[str]:
+    versions_root = root or REPO_ROOT / "oldprodigy"
+    if not versions_root.is_dir():
+        return []
+    versions = (
+        path.name
+        for path in versions_root.iterdir()
+        if path.is_dir()
+        and re.fullmatch(r"\d+(?:-\d+)*", path.name)
+        and (path / "js" / "game.min.js").is_file()
+    )
+    return sorted(
+        versions, key=lambda version: tuple(map(int, version.split("-")))
+    )
+
+
+def find_game_js(version: str | None, explicit: str | None) -> Path:
     if explicit:
         p = Path(explicit).expanduser().resolve()
         if not p.is_file():
@@ -1070,25 +1137,38 @@ def find_game_js(version: str, explicit: str | None) -> Path:
         return p
 
     cwd = Path.cwd()
+    versions = available_game_versions()
+    if version in (None, "auto"):
+        if versions:
+            version = versions[-1]
+        else:
+            version = None
     candidates = []
-    if cwd.name == version:
+    if version and cwd.name == version:
         candidates.append(cwd / "js" / "game.min.js")   # inside the matching version folder
-    candidates += [
-        REPO_ROOT / "oldprodigy" / version / "js" / "game.min.js",
-        cwd / "oldprodigy" / version / "js" / "game.min.js",
-        cwd / version / "js" / "game.min.js",
-        cwd / "js" / "game.min.js",
-    ]
+    if version:
+        candidates += [
+            REPO_ROOT / "oldprodigy" / version / "js" / "game.min.js",
+            cwd / "oldprodigy" / version / "js" / "game.min.js",
+            cwd / version / "js" / "game.min.js",
+        ]
+    candidates.append(cwd / "js" / "game.min.js")
     for c in candidates:
         if c.is_file():
             return c.resolve()
 
-    found = sorted(p.name for p in (REPO_ROOT / "oldprodigy").glob("*/js/game.min.js"))
-    hint = "\n  ".join(str(REPO_ROOT / "oldprodigy" / v / "js" / "game.min.js") for v in found)
-    raise SystemExit(f"error: could not find game.min.js for {version}.\nAvailable:\n  {hint}")
+    found = available_game_versions()
+    hint = "\n  ".join(
+        str(REPO_ROOT / "oldprodigy" / v / "js" / "game.min.js") for v in found
+    )
+    requested = version or "auto"
+    raise SystemExit(
+        f"error: could not find game.min.js for {requested}."
+        + (f"\nAvailable:\n  {hint}" if hint else "\nNo local game versions were found.")
+    )
 
 
-def output_dir_for(version: str, js_path: Path) -> Path:
+def output_dir_for(version: str | None, js_path: Path) -> Path:
     versions_root = (REPO_ROOT / "oldprodigy").resolve()
     try:
         relative_js = js_path.resolve().relative_to(versions_root)
@@ -1098,7 +1178,7 @@ def output_dir_for(version: str, js_path: Path) -> Path:
     if relative_js and len(relative_js.parts) >= 3 and relative_js.parts[1] == "js":
         version = relative_js.parts[0]
 
-    version_dir = (versions_root / version).resolve()
+    version_dir = (versions_root / (version or "custom")).resolve()
     try:
         relative_version = version_dir.relative_to(versions_root)
     except ValueError:
@@ -1113,7 +1193,11 @@ def main() -> int:
         description="Mirror every Prodigy.Assets file using the client's own relative paths.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    ap.add_argument("--version", default=DEFAULT_VERSION, help=f"game version folder (default: {DEFAULT_VERSION})")
+    ap.add_argument(
+        "--version",
+        default=DEFAULT_VERSION,
+        help="game version folder, or 'auto' to select the newest local version (default: auto)",
+    )
     ap.add_argument("--js", help="explicit path to game.min.js (version is inferred when inside oldprodigy/)")
     ap.add_argument("--jobs", type=int, default=8, help="parallel downloads (default: 8)")
     ap.add_argument("--types", help="comma-separated subset, e.g. atlas,json,sfx")
@@ -1154,7 +1238,18 @@ def main() -> int:
     assets_location = args.base or parsed_location
     if not assets_location.endswith("/"):
         assets_location += "/"
-    out_dir = output_dir_for(args.version, js_path)
+    try:
+        relative_js = js_path.resolve().relative_to(
+            (REPO_ROOT / "oldprodigy").resolve()
+        )
+    except ValueError:
+        relative_js = None
+    resolved_version = (
+        relative_js.parts[0]
+        if relative_js and len(relative_js.parts) >= 3 and relative_js.parts[1] == "js"
+        else (args.version if args.version != "auto" else None)
+    )
+    out_dir = output_dir_for(resolved_version, js_path)
 
     version_types = {fields["type"] for fields in entries.values() if fields.get("type")}
     want_types = version_types
@@ -1233,6 +1328,7 @@ def main() -> int:
     problems.extend(literal_problems)
 
     print(f"source : {js_path}")
+    print(f"version: {resolved_version or 'custom'}")
     print(f"base   : {assets_location}")
     print(
         f"assets : {len(entries)} table entries + {dynamic_asset_count} "
@@ -1254,7 +1350,7 @@ def main() -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "version": args.version,
+        "version": resolved_version or "custom",
         "source": str(js_path),
         "assets_location": assets_location,
         "environment": args.environment,
@@ -1290,7 +1386,13 @@ def main() -> int:
                     failures.append(res)
                     print(f"[{done}/{total}] FAIL {res['path']} ({res['error']})")
                 elif res["status"] == "downloaded" and not args.quiet:
-                    print(f"[{done}/{total}] ok   {res['path']}")
+                    if res["url"] != res["attempts"][0]["url"]:
+                        print(
+                            f"[{done}/{total}] ok   {res['path']} "
+                            f"(recovered via {res['url']})"
+                        )
+                    else:
+                        print(f"[{done}/{total}] ok   {res['path']}")
                 elif args.quiet and done % 100 == 0:
                     print(f"[{done}/{total}] ...")
 
@@ -1298,12 +1400,16 @@ def main() -> int:
     if failures:
         failed_path = out_dir / "failed.txt"
         failed_path.write_text(
-            "asset\ttype\tpath\turl\terror\n"
+            "asset\ttype\tpath\turl\terror\tattempts\n"
             + "\n".join(
                 "\t".join(
                     str(f.get(field, "")).replace("\t", " ").replace("\n", " ")
                     for field in ("asset", "type", "path", "url", "error")
                 )
+                + "\t"
+                + json.dumps(f.get("attempts", []), ensure_ascii=True).replace(
+                    "\t", " "
+                ).replace("\n", " ")
                 for f in failures
             )
             + "\n",
