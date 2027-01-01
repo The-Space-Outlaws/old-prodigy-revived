@@ -1067,7 +1067,7 @@ def download_one(
 # --------------------------------------------------------------------------- #
 
 DEFAULT_GAME_JS_URL = (
-    "https://daboss7173.github.io/oldprodigy/1-39-0/js/game.min.js"
+    "https://prodigy.entraptadoeztech.nya.je/oldprodigy/4-10-0/js/game.min.js"
 )
 
 
