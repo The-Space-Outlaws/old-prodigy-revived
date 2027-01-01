@@ -1,0 +1,36 @@
+{"frames": {
+
+"body_0":
+{
+	"frame": {"x":2,"y":2,"w":76,"h":98},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":76,"h":98},
+	"sourceSize": {"w":76,"h":98}
+},
+"body_1":
+{
+	"frame": {"x":80,"y":2,"w":76,"h":98},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":76,"h":98},
+	"sourceSize": {"w":76,"h":98}
+},
+"body_2":
+{
+	"frame": {"x":158,"y":2,"w":76,"h":98},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":76,"h":98},
+	"sourceSize": {"w":76,"h":98}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-sprite-potion.png",
+	"format": "RGBA5555",
+	"size": {"w":236,"h":102},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:228704bc55d0a73fd9fe6a4dce07cdaa:f7ff9b751acb96dde09ee634b843c803:0d743942090e7864f252ed5da540c2dd$"
+}
+}

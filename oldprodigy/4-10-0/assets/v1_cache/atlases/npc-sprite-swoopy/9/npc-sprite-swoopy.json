@@ -1,0 +1,100 @@
+{"frames": {
+
+"backpack-0":
+{
+	"frame": {"x":116,"y":2,"w":44,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":44,"h":34},
+	"sourceSize": {"w":44,"h":34}
+},
+"body-0":
+{
+	"frame": {"x":2,"y":2,"w":36,"h":44},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":36,"h":44},
+	"sourceSize": {"w":36,"h":44}
+},
+"body-1":
+{
+	"frame": {"x":40,"y":2,"w":36,"h":44},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":36,"h":44},
+	"sourceSize": {"w":36,"h":44}
+},
+"body-2":
+{
+	"frame": {"x":78,"y":2,"w":36,"h":44},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":36,"h":44},
+	"sourceSize": {"w":36,"h":44}
+},
+"l-arm-0":
+{
+	"frame": {"x":116,"y":38,"w":8,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":18},
+	"sourceSize": {"w":8,"h":18}
+},
+"l-arm-1":
+{
+	"frame": {"x":126,"y":38,"w":8,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":18},
+	"sourceSize": {"w":8,"h":18}
+},
+"l-arm-2":
+{
+	"frame": {"x":136,"y":38,"w":8,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":18},
+	"sourceSize": {"w":8,"h":18}
+},
+"legs-0":
+{
+	"frame": {"x":46,"y":48,"w":22,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":22,"h":8},
+	"sourceSize": {"w":22,"h":8}
+},
+"puff-0":
+{
+	"frame": {"x":162,"y":2,"w":30,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":30,"h":34},
+	"sourceSize": {"w":30,"h":34}
+},
+"r-arm-0":
+{
+	"frame": {"x":146,"y":38,"w":8,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":18},
+	"sourceSize": {"w":8,"h":18}
+},
+"shadow-0":
+{
+	"frame": {"x":2,"y":48,"w":42,"h":10},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":42,"h":10},
+	"sourceSize": {"w":42,"h":10}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-sprite-swoopy.png",
+	"format": "RGBA5555",
+	"size": {"w":194,"h":60},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:34703b06d5264d4c519462e6af3fbae3:dc0ba0ef01d895b644e43648265e7f1f:c1a92aa9c980441c5e79c3f6aa51566c$"
+}
+}

@@ -1,0 +1,28 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":2,"y":2,"w":200,"h":200},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":200,"h":200},
+	"sourceSize": {"w":200,"h":200}
+},
+"face_1":
+{
+	"frame": {"x":204,"y":2,"w":200,"h":200},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":200,"h":200},
+	"sourceSize": {"w":200,"h":200}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-sir-vey.png",
+	"format": "RGBA5555",
+	"size": {"w":406,"h":204},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:1505bbfb5ffbbb52539037bd69a11c18:e0132fba8288153290b4a1d595f473ed:95be799d94115b7533689e8c9923103c$"
+}
+}

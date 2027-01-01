@@ -1,0 +1,60 @@
+{"frames": {
+
+"eve-body":
+{
+	"frame": {"x":214,"y":2,"w":54,"h":43},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":54,"h":43},
+	"sourceSize": {"w":54,"h":43}
+},
+"eve-face-1":
+{
+	"frame": {"x":214,"y":47,"w":42,"h":24},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":42,"h":24},
+	"sourceSize": {"w":42,"h":24}
+},
+"eve-face-2":
+{
+	"frame": {"x":214,"y":73,"w":42,"h":24},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":42,"h":24},
+	"sourceSize": {"w":42,"h":24}
+},
+"eve-face-3":
+{
+	"frame": {"x":214,"y":99,"w":42,"h":24},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":42,"h":24},
+	"sourceSize": {"w":42,"h":24}
+},
+"eve-head-1":
+{
+	"frame": {"x":2,"y":2,"w":104,"h":121},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":104,"h":121},
+	"sourceSize": {"w":104,"h":121}
+},
+"eve-head-2":
+{
+	"frame": {"x":108,"y":2,"w":104,"h":121},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":104,"h":121},
+	"sourceSize": {"w":104,"h":121}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-sprite-windsail.png",
+	"format": "RGBA5555",
+	"size": {"w":270,"h":125},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:299e77ea166c60249acc0bd9f977d707:c1a273f5abd3dbbe63836caf453602c9:8150d70925f36a85810c63d30e999d66$"
+}
+}

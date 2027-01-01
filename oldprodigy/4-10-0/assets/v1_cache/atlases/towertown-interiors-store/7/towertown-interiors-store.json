@@ -1,0 +1,220 @@
+{"frames": {
+
+"tt-int-ph":
+{
+	"frame": {"x":1,"y":1,"w":120,"h":120},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":120,"h":120},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-fire-1":
+{
+	"frame": {"x":123,"y":123,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-fire-2":
+{
+	"frame": {"x":123,"y":244,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-fire-3":
+{
+	"frame": {"x":1,"y":245,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-fire-4":
+{
+	"frame": {"x":123,"y":1,"w":120,"h":120},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":120,"h":120},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-fire-5":
+{
+	"frame": {"x":123,"y":365,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-ice-1":
+{
+	"frame": {"x":1,"y":366,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-ice-2":
+{
+	"frame": {"x":123,"y":486,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-ice-3":
+{
+	"frame": {"x":1,"y":487,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-ice-4":
+{
+	"frame": {"x":123,"y":607,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-ice-5":
+{
+	"frame": {"x":1,"y":608,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-plant-1":
+{
+	"frame": {"x":123,"y":728,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-plant-2":
+{
+	"frame": {"x":1,"y":729,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-plant-3":
+{
+	"frame": {"x":123,"y":849,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-plant-4":
+{
+	"frame": {"x":1,"y":850,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-plant-5":
+{
+	"frame": {"x":123,"y":970,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-storm-1":
+{
+	"frame": {"x":1,"y":971,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-storm-2":
+{
+	"frame": {"x":123,"y":1091,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-storm-3":
+{
+	"frame": {"x":1,"y":1092,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-storm-4":
+{
+	"frame": {"x":1,"y":123,"w":120,"h":120},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":120,"h":120},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-storm-5":
+{
+	"frame": {"x":123,"y":1212,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-water-1":
+{
+	"frame": {"x":1,"y":1213,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-water-2":
+{
+	"frame": {"x":123,"y":1333,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-water-3":
+{
+	"frame": {"x":1,"y":1334,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-water-4":
+{
+	"frame": {"x":123,"y":1454,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+},
+"tt-interior-water-5":
+{
+	"frame": {"x":1,"y":1455,"w":120,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":120,"h":119},
+	"sourceSize": {"w":120,"h":120}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "towertown-interiors-store.png",
+	"format": "RGBA8888",
+	"size": {"w":244,"h":1575},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:6c0e509385c1efba70359dc0cded50ff:c987bed2a6d0d353e661ec7108252c9c:2b409679b07eb61998aa490cda78e6f1$"
+}
+}

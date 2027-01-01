@@ -1,0 +1,52 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":2,"y":2,"w":198,"h":191},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":198,"h":191},
+	"sourceSize": {"w":198,"h":191}
+},
+"face_1":
+{
+	"frame": {"x":2,"y":195,"w":198,"h":191},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":198,"h":191},
+	"sourceSize": {"w":198,"h":191}
+},
+"face_2":
+{
+	"frame": {"x":2,"y":388,"w":198,"h":191},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":198,"h":191},
+	"sourceSize": {"w":198,"h":191}
+},
+"face_3":
+{
+	"frame": {"x":2,"y":581,"w":198,"h":191},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":198,"h":191},
+	"sourceSize": {"w":198,"h":191}
+},
+"face_4":
+{
+	"frame": {"x":2,"y":774,"w":198,"h":191},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":198,"h":191},
+	"sourceSize": {"w":198,"h":191}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-slime-worker.png",
+	"format": "RGBA5555",
+	"size": {"w":202,"h":967},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:d83d59c766d35e9acc4f26817086f0ba:36a4f6445e5d4a483653b9ba6ab805e0:8fe2a4874a6872d4e3f18327d986a1b2$"
+}
+}

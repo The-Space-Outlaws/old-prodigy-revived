@@ -1,0 +1,20 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":1,"y":1,"w":165,"h":179},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":17,"y":0,"w":165,"h":179},
+	"sourceSize": {"w":200,"h":179}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-mamastar.png",
+	"format": "RGBA5551",
+	"size": {"w":167,"h":181},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:a134279ba4a9a6cd7f2675f5a4e64463:0781ba6406fb62b1032bee72c4b25e5d:fde85842679cb21443d51788599e2894$"
+}
+}

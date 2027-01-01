@@ -1,0 +1,20 @@
+{"frames": {
+
+"tiny-bubble":
+{
+	"frame": {"x":2,"y":2,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "skin-underwater.png",
+	"format": "RGBA5555",
+	"size": {"w":20,"h":20},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:0497f7f7fd4b97aae6637f6d6c945786:9f0e8f8dcd4035b4e0a7bd26cac07635:824096c0bf7fd31ab53e3b062090219d$"
+}
+}

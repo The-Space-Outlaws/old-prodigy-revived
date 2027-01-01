@@ -1,0 +1,44 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":1,"y":397,"w":196,"h":199},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":1,"w":196,"h":199},
+	"sourceSize": {"w":200,"h":200}
+},
+"face_1":
+{
+	"frame": {"x":1,"y":598,"w":194,"h":198},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":2,"w":194,"h":198},
+	"sourceSize": {"w":200,"h":200}
+},
+"face_2":
+{
+	"frame": {"x":1,"y":201,"w":197,"h":194},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":6,"w":197,"h":194},
+	"sourceSize": {"w":200,"h":200}
+},
+"face_3":
+{
+	"frame": {"x":1,"y":1,"w":197,"h":198},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":2,"w":197,"h":198},
+	"sourceSize": {"w":200,"h":200}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-athena.png",
+	"format": "RGBA5551",
+	"size": {"w":199,"h":797},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:4a4cb168fb3a669e3bc4f40c613f89b5:4a4d6e61aa6335db0fa5b7fe8187df65:3e17c1239c874b1ecd6341a3262cfb8b$"
+}
+}

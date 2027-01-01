@@ -1,0 +1,20 @@
+{"frames": {
+
+"popup-gohome":
+{
+	"frame": {"x":1,"y":1,"w":464,"h":258},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":464,"h":258},
+	"sourceSize": {"w":464,"h":258}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "popup-gohome.png",
+	"format": "RGBA5551",
+	"size": {"w":466,"h":260},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:979ac526b55ecdde023e630588ad5bc0:ffe5d1dcfbbc9945a9fb7be3ea61a282:c6102311c1cc4610c96c4215e831ba88$"
+}
+}

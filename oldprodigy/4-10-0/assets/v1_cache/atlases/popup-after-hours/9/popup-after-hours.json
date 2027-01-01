@@ -1,0 +1,20 @@
+{"frames": {
+
+"after-hours-mail-notice-image":
+{
+	"frame": {"x":2,"y":2,"w":496,"h":182},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":496,"h":182},
+	"sourceSize": {"w":496,"h":182}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "popup-after-hours.png",
+	"format": "RGBA5555",
+	"size": {"w":500,"h":186},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:45f9631ea50e433e76450524c13b11ea:99111c1ce5998fc592c41ef34139f2fb:82855f14b1e303702f0a2416d33b0c81$"
+}
+}

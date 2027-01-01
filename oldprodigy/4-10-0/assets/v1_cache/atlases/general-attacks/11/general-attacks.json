@@ -1,0 +1,44 @@
+{"frames": {
+
+"core-circle-small":
+{
+	"frame": {"x":215,"y":747,"w":60,"h":60},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":60,"h":60},
+	"sourceSize": {"w":60,"h":60}
+},
+"storm-lightning-0":
+{
+	"frame": {"x":1,"y":1,"w":105,"h":747},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":15,"y":0,"w":105,"h":747},
+	"sourceSize": {"w":121,"h":747}
+},
+"storm-lightning-1":
+{
+	"frame": {"x":108,"y":1,"w":105,"h":746},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":11,"y":0,"w":105,"h":746},
+	"sourceSize": {"w":121,"h":747}
+},
+"storm-lightning-2":
+{
+	"frame": {"x":215,"y":1,"w":102,"h":744},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":11,"y":0,"w":102,"h":744},
+	"sourceSize": {"w":121,"h":747}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "general-attacks.png",
+	"format": "RGBA5555",
+	"size": {"w":318,"h":808},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:65c6bdfd93c097a6a3f6c6440ba9d19f:45ce1022331d4b06581574b68c6b3b4b:b437458a893f8130d62770742db3b51c$"
+}
+}

@@ -1,0 +1,36 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":1,"y":1,"w":128,"h":198},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":39,"y":2,"w":128,"h":198},
+	"sourceSize": {"w":200,"h":200}
+},
+"face_1-brows":
+{
+	"frame": {"x":131,"y":1,"w":138,"h":196},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":39,"y":2,"w":138,"h":196},
+	"sourceSize": {"w":200,"h":200}
+},
+"face_1":
+{
+	"frame": {"x":271,"y":1,"w":138,"h":196},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":39,"y":2,"w":138,"h":196},
+	"sourceSize": {"w":200,"h":200}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-floatling-merchant.png",
+	"format": "RGBA5551",
+	"size": {"w":410,"h":200},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:260bf054809d3a15556bee85b7e634f1:dfa84055326b5146f61911501e8f9529:03fabddff02113fc0c00ea8223fdba92$"
+}
+}

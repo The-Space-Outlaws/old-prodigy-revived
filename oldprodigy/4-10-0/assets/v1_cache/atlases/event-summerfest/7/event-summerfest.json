@@ -1,0 +1,20 @@
+{"frames": {
+
+"wheel-of-sun-map-asset":
+{
+	"frame": {"x":0,"y":0,"w":206,"h":196},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":206,"h":196},
+	"sourceSize": {"w":206,"h":196}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "event-summerfest.png",
+	"format": "RGBA5555",
+	"size": {"w":256,"h":256},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:5a9a0b00cbfc7ce04c735891a240cd62:d42abe0927910088dbcd669227fb7c86:a3a02305c26d2c7ddd6684c0e8798c01$"
+}
+}

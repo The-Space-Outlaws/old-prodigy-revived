@@ -1,0 +1,36 @@
+{"frames": {
+
+"pet-xp-boost-backing-left":
+{
+	"frame": {"x":1,"y":1,"w":16,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":34},
+	"sourceSize": {"w":16,"h":34}
+},
+"pet-xp-boost-backing-middle":
+{
+	"frame": {"x":37,"y":1,"w":1,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":34},
+	"sourceSize": {"w":1,"h":34}
+},
+"pet-xp-boost-backing-right":
+{
+	"frame": {"x":19,"y":1,"w":16,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":34},
+	"sourceSize": {"w":16,"h":34}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "pet-xp-boost.png",
+	"format": "RGBA5551",
+	"size": {"w":39,"h":36},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:6d5184d7d0b5be4f943fdb7d4f98fc88:377246341c1fa867b30818bfa79fa2c2:cd6bc14318d797c62daaa2f4310e2a5c$"
+}
+}

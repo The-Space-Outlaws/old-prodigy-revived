@@ -1,0 +1,60 @@
+{"frames": {
+
+"chest-A-1":
+{
+	"frame": {"x":2,"y":2,"w":83,"h":72},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":10,"w":83,"h":72},
+	"sourceSize": {"w":83,"h":82}
+},
+"chest-A-2":
+{
+	"frame": {"x":2,"y":76,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":83,"h":79},
+	"sourceSize": {"w":83,"h":82}
+},
+"chest-B-1":
+{
+	"frame": {"x":87,"y":2,"w":83,"h":72},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":10,"w":83,"h":72},
+	"sourceSize": {"w":83,"h":82}
+},
+"chest-B-2":
+{
+	"frame": {"x":87,"y":76,"w":83,"h":79},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":83,"h":79},
+	"sourceSize": {"w":83,"h":82}
+},
+"chest-C-1":
+{
+	"frame": {"x":2,"y":157,"w":83,"h":82},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":83,"h":82},
+	"sourceSize": {"w":83,"h":82}
+},
+"chest-C-2":
+{
+	"frame": {"x":87,"y":157,"w":83,"h":82},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":83,"h":82},
+	"sourceSize": {"w":83,"h":82}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "tileset-core.png",
+	"format": "RGBA5555",
+	"size": {"w":172,"h":241},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:cc459588594fe518acc246784fdff4a3:c21e1cefd8d94932d1193a00d83dbafa:7900e810fbcce6405013df260ad6ec2a$"
+}
+}

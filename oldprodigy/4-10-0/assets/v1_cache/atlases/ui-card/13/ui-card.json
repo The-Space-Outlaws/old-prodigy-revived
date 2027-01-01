@@ -1,0 +1,196 @@
+{"frames": {
+
+"card-common-bottom-shadowless":
+{
+	"frame": {"x":187,"y":271,"w":182,"h":31},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":31},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-common-bottom":
+{
+	"frame": {"x":1,"y":1,"w":194,"h":38},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":194,"h":38},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-common-middle":
+{
+	"frame": {"x":199,"y":1,"w":182,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":50},
+	"sourceSize": {"w":194,"h":50}
+},
+"card-common-top":
+{
+	"frame": {"x":187,"y":376,"w":182,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":30},
+	"sourceSize": {"w":194,"h":30}
+},
+"card-heroic-bottom-shadowless":
+{
+	"frame": {"x":187,"y":306,"w":182,"h":31},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":31},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-heroic-bottom":
+{
+	"frame": {"x":1,"y":43,"w":194,"h":38},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":194,"h":38},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-heroic-middle":
+{
+	"frame": {"x":199,"y":55,"w":182,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":50},
+	"sourceSize": {"w":194,"h":50}
+},
+"card-heroic-top":
+{
+	"frame": {"x":1,"y":377,"w":182,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":30},
+	"sourceSize": {"w":194,"h":30}
+},
+"card-legendary-bottom-shadowless":
+{
+	"frame": {"x":1,"y":307,"w":182,"h":31},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":31},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-legendary-bottom":
+{
+	"frame": {"x":1,"y":85,"w":194,"h":38},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":194,"h":38},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-legendary-middle":
+{
+	"frame": {"x":199,"y":109,"w":182,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":50},
+	"sourceSize": {"w":194,"h":50}
+},
+"card-legendary-top":
+{
+	"frame": {"x":187,"y":410,"w":182,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":30},
+	"sourceSize": {"w":194,"h":30}
+},
+"card-locked-bottom":
+{
+	"frame": {"x":1,"y":127,"w":194,"h":38},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":194,"h":38},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-locked-middle":
+{
+	"frame": {"x":199,"y":163,"w":182,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":50},
+	"sourceSize": {"w":194,"h":50}
+},
+"card-locked-top":
+{
+	"frame": {"x":1,"y":411,"w":182,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":30},
+	"sourceSize": {"w":194,"h":30}
+},
+"card-rare-bottom-shadowless":
+{
+	"frame": {"x":187,"y":341,"w":182,"h":31},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":31},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-rare-bottom":
+{
+	"frame": {"x":1,"y":169,"w":194,"h":38},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":194,"h":38},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-rare-middle":
+{
+	"frame": {"x":199,"y":217,"w":182,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":50},
+	"sourceSize": {"w":194,"h":50}
+},
+"card-rare-top":
+{
+	"frame": {"x":1,"y":445,"w":182,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":30},
+	"sourceSize": {"w":194,"h":30}
+},
+"card-uncommon-bottom-shadowless":
+{
+	"frame": {"x":1,"y":342,"w":182,"h":31},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":31},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-uncommon-bottom":
+{
+	"frame": {"x":1,"y":211,"w":194,"h":38},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":194,"h":38},
+	"sourceSize": {"w":194,"h":38}
+},
+"card-uncommon-middle":
+{
+	"frame": {"x":1,"y":253,"w":182,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":50},
+	"sourceSize": {"w":194,"h":50}
+},
+"card-uncommon-top":
+{
+	"frame": {"x":187,"y":444,"w":182,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":0,"w":182,"h":30},
+	"sourceSize": {"w":194,"h":30}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "ui-card.png",
+	"format": "RGBA8888",
+	"size": {"w":382,"h":476},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:629ebcffd01b49df28596398271b3668:d005d801230f9ff2a5189b16c73a03b3:d5d3910abc244e0eb9c89934c3f0a4a4$"
+}
+}

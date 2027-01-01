@@ -1,0 +1,109 @@
+{
+"skeleton": {
+	"hash": "kA/dSopta596ppJB0VsDyiq+QX0",
+	"spine": "3.8.82",
+	"x": -46.5,
+	"y": -46.25,
+	"width": 93,
+	"height": 159.75,
+	"images": "./images/",
+	"audio": "/Users/jon.westwood/Documents/prodigy/SVN/art/spine/spine-arena-centrepiece"
+},
+"bones": [
+	{ "name": "root", "x": -1 },
+	{ "name": "master", "parent": "root", "x": 1, "scaleX": 0.25, "scaleY": 0.25, "color": "ff0000ff" },
+	{ "name": "pool-1", "parent": "master", "y": 120, "color": "29ff00ff" },
+	{ "name": "pool-2", "parent": "master", "y": -152, "color": "29ff00ff" },
+	{ "name": "waterfall-L", "parent": "master", "x": -128, "y": -20, "color": "29ff00ff" },
+	{ "name": "waterfall-R", "parent": "master", "x": 128, "y": -4, "color": "29ff00ff" },
+	{ "name": "waterfall-T", "parent": "master", "x": -4, "y": 272, "color": "29ff00ff" }
+],
+"slots": [
+	{ "name": "pool-1", "bone": "pool-1", "attachment": "pool-1-1" },
+	{ "name": "pool-2", "bone": "pool-2", "attachment": "pool-2-1" },
+	{ "name": "waterfall-L", "bone": "waterfall-L", "attachment": "waterfall-L-1" },
+	{ "name": "waterfall-R", "bone": "waterfall-R", "attachment": "waterfall-R-1" },
+	{ "name": "waterfall-T", "bone": "waterfall-T", "attachment": "waterfall-T-1" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"pool-1": {
+				"pool-1-1": { "y": 16, "width": 290, "height": 120 },
+				"pool-1-2": { "y": 16, "width": 290, "height": 120 }
+			},
+			"pool-2": {
+				"pool-2-1": { "y": 12, "width": 372, "height": 90 },
+				"pool-2-2": { "y": 12, "width": 372, "height": 90 },
+				"pool-2-3": { "y": 12, "width": 372, "height": 90 },
+				"pool-2-4": { "y": 12, "width": 372, "height": 90 }
+			},
+			"waterfall-L": {
+				"waterfall-L-1": { "x": 11, "y": 21, "width": 114, "height": 284 },
+				"waterfall-L-2": { "x": 13, "y": 12, "width": 114, "height": 284 },
+				"waterfall-L-3": { "x": 13, "y": 11, "width": 114, "height": 284 },
+				"waterfall-L-4": { "x": 11, "y": 17, "width": 114, "height": 284 }
+			},
+			"waterfall-R": {
+				"waterfall-R-1": { "x": -15, "y": 3, "width": 114, "height": 284 },
+				"waterfall-R-2": { "x": -16, "y": -9, "width": 114, "height": 284 },
+				"waterfall-R-3": { "x": -15, "y": -9, "width": 114, "height": 284 },
+				"waterfall-R-4": { "x": -14, "y": -1, "width": 114, "height": 284 }
+			},
+			"waterfall-T": {
+				"waterfall-T-1": { "x": 2, "y": -7, "width": 234, "height": 378 },
+				"waterfall-T-2": { "x": 2, "y": -8, "width": 234, "height": 378 },
+				"waterfall-T-3": { "x": 3, "y": -30, "width": 234, "height": 378 },
+				"waterfall-T-4": { "x": 3, "y": -18, "width": 234, "height": 378 }
+			}
+		}
+	}
+],
+"animations": {
+	"idle": {
+		"slots": {
+			"pool-1": {
+				"attachment": [
+					{ "time": 0.1667, "name": "pool-1-2" },
+					{ "time": 0.3333, "name": "pool-1-1" },
+					{ "time": 0.5, "name": "pool-1-2" },
+					{ "time": 0.6667, "name": "pool-1-1" }
+				]
+			},
+			"pool-2": {
+				"attachment": [
+					{ "time": 0.1667, "name": "pool-2-2" },
+					{ "time": 0.3333, "name": "pool-2-3" },
+					{ "time": 0.5, "name": "pool-2-4" },
+					{ "time": 0.6667, "name": "pool-2-1" }
+				]
+			},
+			"waterfall-L": {
+				"attachment": [
+					{ "time": 0.1667, "name": "waterfall-L-2" },
+					{ "time": 0.3333, "name": "waterfall-L-3" },
+					{ "time": 0.5, "name": "waterfall-L-4" },
+					{ "time": 0.6667, "name": "waterfall-L-1" }
+				]
+			},
+			"waterfall-R": {
+				"attachment": [
+					{ "time": 0.1667, "name": "waterfall-R-2" },
+					{ "time": 0.3333, "name": "waterfall-R-3" },
+					{ "time": 0.5, "name": "waterfall-R-4" },
+					{ "time": 0.6667, "name": "waterfall-R-1" }
+				]
+			},
+			"waterfall-T": {
+				"attachment": [
+					{ "time": 0.1667, "name": "waterfall-T-2" },
+					{ "time": 0.3333, "name": "waterfall-T-3" },
+					{ "time": 0.5, "name": "waterfall-T-4" },
+					{ "time": 0.6667, "name": "waterfall-T-1" }
+				]
+			}
+		}
+	}
+}
+}

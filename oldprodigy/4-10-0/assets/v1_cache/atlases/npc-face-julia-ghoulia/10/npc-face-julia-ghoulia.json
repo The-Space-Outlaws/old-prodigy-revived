@@ -1,0 +1,20 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":2,"y":2,"w":192,"h":200},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":192,"h":200},
+	"sourceSize": {"w":192,"h":200}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-julia-ghoulia.png",
+	"format": "RGBA5555",
+	"size": {"w":196,"h":204},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:d085db51dd2ec76eaa7c62e74c91e61a:90a7762e8919b2ec6c2adf13fac2bfd9:07d0d94f4f9c2a8a528c33fac30e007f$"
+}
+}

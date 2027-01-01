@@ -1,0 +1,196 @@
+{"frames": {
+
+"orange-panel-bottom-left":
+{
+	"frame": {"x":94,"y":5,"w":40,"h":40},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":40,"h":40},
+	"sourceSize": {"w":40,"h":40}
+},
+"orange-panel-bottom-right":
+{
+	"frame": {"x":94,"y":47,"w":40,"h":40},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":40,"h":40},
+	"sourceSize": {"w":40,"h":40}
+},
+"orange-panel-bottom":
+{
+	"frame": {"x":178,"y":5,"w":6,"h":40},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":6,"h":40},
+	"sourceSize": {"w":6,"h":40}
+},
+"orange-panel-left":
+{
+	"frame": {"x":94,"y":89,"w":40,"h":10},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":40,"h":10},
+	"sourceSize": {"w":40,"h":10}
+},
+"orange-panel-middle":
+{
+	"frame": {"x":178,"y":89,"w":6,"h":10},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":6,"h":10},
+	"sourceSize": {"w":6,"h":10}
+},
+"orange-panel-right":
+{
+	"frame": {"x":136,"y":89,"w":40,"h":10},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":40,"h":10},
+	"sourceSize": {"w":40,"h":10}
+},
+"orange-panel-top-left":
+{
+	"frame": {"x":136,"y":5,"w":40,"h":40},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":40,"h":40},
+	"sourceSize": {"w":40,"h":40}
+},
+"orange-panel-top-right":
+{
+	"frame": {"x":136,"y":47,"w":40,"h":40},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":40,"h":40},
+	"sourceSize": {"w":40,"h":40}
+},
+"orange-panel-top":
+{
+	"frame": {"x":178,"y":47,"w":6,"h":40},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":6,"h":40},
+	"sourceSize": {"w":6,"h":40}
+},
+"progress-done":
+{
+	"frame": {"x":248,"y":72,"w":18,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":18,"h":18},
+	"sourceSize": {"w":18,"h":18}
+},
+"quest-icon-container":
+{
+	"frame": {"x":1,"y":5,"w":91,"h":96},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":91,"h":96},
+	"sourceSize": {"w":91,"h":96}
+},
+"quest-not-started":
+{
+	"frame": {"x":198,"y":72,"w":28,"h":28},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":28,"h":28},
+	"sourceSize": {"w":28,"h":28}
+},
+"quest-npc-name-container":
+{
+	"frame": {"x":193,"y":40,"w":112,"h":30},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":112,"h":30},
+	"sourceSize": {"w":112,"h":30}
+},
+"quest-task-divider":
+{
+	"frame": {"x":1,"y":1,"w":628,"h":2},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":628,"h":2},
+	"sourceSize": {"w":628,"h":2}
+},
+"task-bar-empty-left":
+{
+	"frame": {"x":186,"y":75,"w":4,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":4,"h":25},
+	"sourceSize": {"w":4,"h":25}
+},
+"task-bar-empty-middle":
+{
+	"frame": {"x":240,"y":72,"w":2,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":2,"h":25},
+	"sourceSize": {"w":2,"h":25}
+},
+"task-bar-empty-right":
+{
+	"frame": {"x":192,"y":75,"w":4,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":4,"h":25},
+	"sourceSize": {"w":4,"h":25}
+},
+"task-bar-filled-left":
+{
+	"frame": {"x":228,"y":72,"w":4,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":4,"h":25},
+	"sourceSize": {"w":4,"h":25}
+},
+"task-bar-filled-middle":
+{
+	"frame": {"x":244,"y":72,"w":2,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":2,"h":25},
+	"sourceSize": {"w":2,"h":25}
+},
+"task-bar-filled-right":
+{
+	"frame": {"x":234,"y":72,"w":4,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":4,"h":25},
+	"sourceSize": {"w":4,"h":25}
+},
+"task-bar-outer-left":
+{
+	"frame": {"x":186,"y":5,"w":5,"h":33},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":5,"h":33},
+	"sourceSize": {"w":5,"h":33}
+},
+"task-bar-outer-middle":
+{
+	"frame": {"x":193,"y":5,"w":2,"h":33},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":2,"h":33},
+	"sourceSize": {"w":2,"h":33}
+},
+"task-bar-outer-right":
+{
+	"frame": {"x":186,"y":40,"w":5,"h":33},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":5,"h":33},
+	"sourceSize": {"w":5,"h":33}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "ui-raster-epicsv2.png",
+	"format": "RGBA5551",
+	"size": {"w":630,"h":102},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:458c4046fc61b23d9f840c9b2ea70228:5c5c30e798f6ff0171efeec496effb13:0ded764cf11d517b86e71e135db4c8df$"
+}
+}

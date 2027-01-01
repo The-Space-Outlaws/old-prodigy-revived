@@ -1,0 +1,84 @@
+{"frames": {
+
+"exit-button":
+{
+	"frame": {"x":808,"y":500,"w":50,"h":56},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":50,"h":56},
+	"sourceSize": {"w":50,"h":56}
+},
+"icons/get-fox-buddy":
+{
+	"frame": {"x":774,"y":2,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164}
+},
+"icons/get-free-apples":
+{
+	"frame": {"x":774,"y":168,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164}
+},
+"icons/small-star-boost":
+{
+	"frame": {"x":774,"y":334,"w":166,"h":164},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":166,"h":164},
+	"sourceSize": {"w":166,"h":164}
+},
+"parent-link-button-success":
+{
+	"frame": {"x":558,"y":522,"w":248,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":248,"h":80},
+	"sourceSize": {"w":248,"h":80}
+},
+"parent-link-button":
+{
+	"frame": {"x":558,"y":604,"w":248,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":248,"h":80},
+	"sourceSize": {"w":248,"h":80}
+},
+"parent-link-title-success":
+{
+	"frame": {"x":2,"y":522,"w":554,"h":90},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":554,"h":90},
+	"sourceSize": {"w":554,"h":90}
+},
+"parent-link-title":
+{
+	"frame": {"x":2,"y":614,"w":554,"h":90},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":554,"h":90},
+	"sourceSize": {"w":554,"h":90}
+},
+"popup-box":
+{
+	"frame": {"x":2,"y":2,"w":770,"h":518},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":770,"h":518},
+	"sourceSize": {"w":770,"h":518}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "popup-parent-link.png",
+	"format": "RGBA5555",
+	"size": {"w":942,"h":706},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:80bcce2397ef1242fcf4821d0422c4fd:f5011fc4bd284714bb259b5616fec7e7:0dc2fb75f844311902388c79975e0387$"
+}
+}

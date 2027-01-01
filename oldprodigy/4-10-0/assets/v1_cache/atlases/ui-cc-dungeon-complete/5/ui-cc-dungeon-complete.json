@@ -1,0 +1,52 @@
+{"frames": {
+
+"label-left":
+{
+	"frame": {"x":95,"y":155,"w":36,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":36,"h":80},
+	"sourceSize": {"w":36,"h":80}
+},
+"label-middle":
+{
+	"frame": {"x":135,"y":155,"w":36,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":36,"h":80},
+	"sourceSize": {"w":36,"h":80}
+},
+"label-right":
+{
+	"frame": {"x":175,"y":155,"w":36,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":36,"h":80},
+	"sourceSize": {"w":36,"h":80}
+},
+"ribbon-1":
+{
+	"frame": {"x":1,"y":155,"w":90,"h":50},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":90,"h":50},
+	"sourceSize": {"w":90,"h":50}
+},
+"ribbon-2":
+{
+	"frame": {"x":1,"y":1,"w":207,"h":150},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":207,"h":150},
+	"sourceSize": {"w":207,"h":150}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "ui-cc-dungeon-complete.png",
+	"format": "RGBA8888",
+	"size": {"w":212,"h":236},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:4c340d474bdeb8cf5bac703168f1162f:e659e7ba3b5fa8434696e80feb31f5de:87c62080fa0c2daf64ba00dda829a580$"
+}
+}

@@ -1,0 +1,108 @@
+{"frames": {
+
+"bubble_0":
+{
+	"frame": {"x":216,"y":11,"w":13,"h":12},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":33,"y":67,"w":13,"h":12},
+	"sourceSize": {"w":80,"h":80}
+},
+"bubble_1":
+{
+	"frame": {"x":201,"y":43,"w":24,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":28,"y":58,"w":24,"h":22},
+	"sourceSize": {"w":80,"h":80}
+},
+"bubble_2":
+{
+	"frame": {"x":194,"y":102,"w":35,"h":29},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":22,"y":50,"w":35,"h":29},
+	"sourceSize": {"w":80,"h":80}
+},
+"bubble_3":
+{
+	"frame": {"x":146,"y":102,"w":46,"h":39},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":41,"w":46,"h":39},
+	"sourceSize": {"w":80,"h":80}
+},
+"bubble_4":
+{
+	"frame": {"x":218,"y":0,"w":11,"h":9},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":48,"y":39,"w":11,"h":9},
+	"sourceSize": {"w":80,"h":80}
+},
+"bubble_5":
+{
+	"frame": {"x":201,"y":87,"w":17,"h":12},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":47,"y":36,"w":17,"h":12},
+	"sourceSize": {"w":80,"h":80}
+},
+"bubble_6":
+{
+	"frame": {"x":201,"y":67,"w":23,"h":18},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":45,"y":30,"w":23,"h":18},
+	"sourceSize": {"w":80,"h":80}
+},
+"cauldron-icon":
+{
+	"frame": {"x":146,"y":43,"w":53,"h":57},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":53,"h":57},
+	"sourceSize": {"w":53,"h":57}
+},
+"cauldron":
+{
+	"frame": {"x":0,"y":146,"w":130,"h":106},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":130,"h":106},
+	"sourceSize": {"w":130,"h":106}
+},
+"food":
+{
+	"frame": {"x":146,"y":0,"w":68,"h":41},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":28,"w":68,"h":41},
+	"sourceSize": {"w":80,"h":80}
+},
+"pot":
+{
+	"frame": {"x":132,"y":146,"w":84,"h":102},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":84,"h":102},
+	"sourceSize": {"w":84,"h":102}
+},
+"visioncone":
+{
+	"frame": {"x":0,"y":0,"w":144,"h":144},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":144,"h":144},
+	"sourceSize": {"w":144,"h":144}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "zone-bonfire.png",
+	"format": "RGBA5555",
+	"size": {"w":229,"h":252},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:a5244602912d55a419974f0697a4457a:3030e56fc077389fc450544fc292037c:f24ea0b2b4c1bb1e3f1f9c0f0f07adeb$"
+}
+}

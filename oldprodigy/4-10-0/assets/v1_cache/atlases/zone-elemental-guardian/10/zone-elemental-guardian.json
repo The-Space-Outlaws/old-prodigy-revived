@@ -1,0 +1,220 @@
+{"frames": {
+
+"crystal-base":
+{
+	"frame": {"x":1,"y":1730,"w":234,"h":216},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":234,"h":216},
+	"sourceSize": {"w":234,"h":216}
+},
+"plant":
+{
+	"frame": {"x":380,"y":1,"w":120,"h":136},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":15,"w":120,"h":136},
+	"sourceSize": {"w":120,"h":160}
+},
+"plant1":
+{
+	"frame": {"x":380,"y":281,"w":111,"h":179},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":26,"y":21,"w":111,"h":179},
+	"sourceSize": {"w":160,"h":200}
+},
+"plant3":
+{
+	"frame": {"x":342,"y":1585,"w":87,"h":104},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":13,"w":87,"h":104},
+	"sourceSize": {"w":120,"h":120}
+},
+"plant5":
+{
+	"frame": {"x":342,"y":1274,"w":129,"h":150},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":21,"y":5,"w":129,"h":150},
+	"sourceSize": {"w":160,"h":160}
+},
+"plant6":
+{
+	"frame": {"x":342,"y":916,"w":144,"h":143},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":15,"w":144,"h":143},
+	"sourceSize": {"w":160,"h":160}
+},
+"rock1":
+{
+	"frame": {"x":342,"y":1490,"w":89,"h":93},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":26,"y":21,"w":89,"h":93},
+	"sourceSize": {"w":120,"h":120}
+},
+"rock2":
+{
+	"frame": {"x":374,"y":462,"w":127,"h":102},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":12,"y":18,"w":127,"h":102},
+	"sourceSize": {"w":160,"h":120}
+},
+"ruin2":
+{
+	"frame": {"x":342,"y":757,"w":152,"h":157},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":3,"w":152,"h":157},
+	"sourceSize": {"w":160,"h":160}
+},
+"ruin3":
+{
+	"frame": {"x":237,"y":1727,"w":169,"h":119},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":25,"y":0,"w":169,"h":119},
+	"sourceSize": {"w":200,"h":120}
+},
+"ruin4":
+{
+	"frame": {"x":380,"y":139,"w":117,"h":140},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":18,"w":117,"h":140},
+	"sourceSize": {"w":120,"h":160}
+},
+"ruin5":
+{
+	"frame": {"x":342,"y":607,"w":160,"h":148},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":12,"w":160,"h":148},
+	"sourceSize": {"w":160,"h":160}
+},
+"ruin6":
+{
+	"frame": {"x":342,"y":1061,"w":142,"h":114},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":18,"y":6,"w":142,"h":114},
+	"sourceSize": {"w":160,"h":120}
+},
+"ruin7":
+{
+	"frame": {"x":237,"y":1848,"w":212,"h":158},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":21,"y":2,"w":212,"h":158},
+	"sourceSize": {"w":240,"h":160}
+},
+"tree1-extension1":
+{
+	"frame": {"x":1,"y":1,"w":377,"h":312},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":0,"w":377,"h":312},
+	"sourceSize": {"w":400,"h":320}
+},
+"tree1-ripple1":
+{
+	"frame": {"x":374,"y":566,"w":127,"h":39},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":9,"y":1,"w":127,"h":39},
+	"sourceSize": {"w":160,"h":40}
+},
+"tree1-ripple2":
+{
+	"frame": {"x":426,"y":1691,"w":76,"h":18},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":16,"w":76,"h":18},
+	"sourceSize": {"w":80,"h":40}
+},
+"tree1-ripple3":
+{
+	"frame": {"x":426,"y":1711,"w":72,"h":17},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":20,"w":72,"h":17},
+	"sourceSize": {"w":80,"h":40}
+},
+"tree1":
+{
+	"frame": {"x":1,"y":315,"w":371,"h":280},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":14,"y":0,"w":371,"h":280},
+	"sourceSize": {"w":400,"h":280}
+},
+"tree2-extension1":
+{
+	"frame": {"x":1,"y":597,"w":339,"h":389},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":10,"w":339,"h":389},
+	"sourceSize": {"w":360,"h":400}
+},
+"tree2-extension2":
+{
+	"frame": {"x":1,"y":988,"w":339,"h":386},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":10,"w":339,"h":386},
+	"sourceSize": {"w":360,"h":400}
+},
+"tree2-ripple1":
+{
+	"frame": {"x":342,"y":1456,"w":90,"h":32},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":8,"w":90,"h":32},
+	"sourceSize": {"w":120,"h":40}
+},
+"tree2-ripple2":
+{
+	"frame": {"x":342,"y":1691,"w":82,"h":27},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":29,"y":13,"w":82,"h":27},
+	"sourceSize": {"w":120,"h":40}
+},
+"tree2-ripple3":
+{
+	"frame": {"x":342,"y":1426,"w":110,"h":28},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":0,"w":110,"h":28},
+	"sourceSize": {"w":120,"h":40}
+},
+"tree2":
+{
+	"frame": {"x":1,"y":1376,"w":339,"h":349},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":16,"y":10,"w":339,"h":349},
+	"sourceSize": {"w":360,"h":360}
+},
+"veg2":
+{
+	"frame": {"x":342,"y":1177,"w":138,"h":95},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":18,"y":23,"w":138,"h":95},
+	"sourceSize": {"w":160,"h":120}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "zone-elemental-guardian.png",
+	"format": "RGBA5551",
+	"size": {"w":503,"h":2007},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:7be0d0be12cbce3add7bdb1fc2537038:7bfa19be13ef48fdc8c50c32ee5fd65c:2a2b49d3133b2e7ceda1be30946cfcac$"
+}
+}

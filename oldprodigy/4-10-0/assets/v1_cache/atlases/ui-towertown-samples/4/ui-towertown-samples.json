@@ -1,0 +1,92 @@
+{"frames": {
+
+"researchpoint-fire":
+{
+	"frame": {"x":1,"y":1,"w":60,"h":76},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":2,"w":60,"h":76},
+	"sourceSize": {"w":80,"h":80}
+},
+"researchpoint-ice":
+{
+	"frame": {"x":1,"y":79,"w":60,"h":76},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":2,"w":60,"h":76},
+	"sourceSize": {"w":80,"h":80}
+},
+"researchpoint-plant":
+{
+	"frame": {"x":1,"y":157,"w":60,"h":76},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":2,"w":60,"h":76},
+	"sourceSize": {"w":80,"h":80}
+},
+"researchpoint-sm-fire":
+{
+	"frame": {"x":1,"y":391,"w":28,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":1,"w":28,"h":30},
+	"sourceSize": {"w":32,"h":32}
+},
+"researchpoint-sm-ice":
+{
+	"frame": {"x":31,"y":391,"w":28,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":1,"w":28,"h":30},
+	"sourceSize": {"w":32,"h":32}
+},
+"researchpoint-sm-plant":
+{
+	"frame": {"x":1,"y":423,"w":28,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":1,"w":28,"h":30},
+	"sourceSize": {"w":32,"h":32}
+},
+"researchpoint-sm-storm":
+{
+	"frame": {"x":31,"y":423,"w":28,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":1,"w":28,"h":30},
+	"sourceSize": {"w":32,"h":32}
+},
+"researchpoint-sm-water":
+{
+	"frame": {"x":1,"y":455,"w":28,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":1,"w":28,"h":30},
+	"sourceSize": {"w":32,"h":32}
+},
+"researchpoint-storm":
+{
+	"frame": {"x":1,"y":235,"w":60,"h":76},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":2,"w":60,"h":76},
+	"sourceSize": {"w":80,"h":80}
+},
+"researchpoint-water":
+{
+	"frame": {"x":1,"y":313,"w":60,"h":76},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":10,"y":2,"w":60,"h":76},
+	"sourceSize": {"w":80,"h":80}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "ui-towertown-samples.png",
+	"format": "RGBA5551",
+	"size": {"w":62,"h":486},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:ba62c10245da624e8e8acebcecfb50ec:7a528794c90002f09e6a12e6013f56d7:6057223500afc4161859babd852573ec$"
+}
+}

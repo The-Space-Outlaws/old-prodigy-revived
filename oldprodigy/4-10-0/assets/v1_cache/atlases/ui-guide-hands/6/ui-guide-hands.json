@@ -1,0 +1,44 @@
+{"frames": {
+
+"clicking-flashing":
+{
+	"frame": {"x":72,"y":77,"w":36,"h":18},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":36,"h":18},
+	"sourceSize": {"w":36,"h":18}
+},
+"clicking-hand":
+{
+	"frame": {"x":72,"y":1,"w":67,"h":72},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":67,"h":72},
+	"sourceSize": {"w":67,"h":72}
+},
+"pointer-hand-straight":
+{
+	"frame": {"x":143,"y":1,"w":65,"h":85},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":65,"h":85},
+	"sourceSize": {"w":65,"h":86}
+},
+"pointer-hand":
+{
+	"frame": {"x":1,"y":1,"w":67,"h":82},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":67,"h":82},
+	"sourceSize": {"w":67,"h":82}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "ui-guide-hands.png",
+	"format": "RGBA8888",
+	"size": {"w":209,"h":96},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:9b6679f6bf789168d2bab7778507b193:460cd29330dae7cd9c07cfbb02ce7065:435ef7471a2d44f805fffcca64c4902e$"
+}
+}

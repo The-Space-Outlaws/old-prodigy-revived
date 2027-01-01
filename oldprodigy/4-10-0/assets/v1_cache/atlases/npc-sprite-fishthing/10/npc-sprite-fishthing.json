@@ -1,0 +1,100 @@
+{"frames": {
+
+"fishthing_1":
+{
+	"frame": {"x":2,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_2":
+{
+	"frame": {"x":386,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_3":
+{
+	"frame": {"x":514,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_4":
+{
+	"frame": {"x":642,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_5":
+{
+	"frame": {"x":770,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_6":
+{
+	"frame": {"x":898,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_7":
+{
+	"frame": {"x":1026,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_8":
+{
+	"frame": {"x":1154,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_9":
+{
+	"frame": {"x":1282,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_10":
+{
+	"frame": {"x":130,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+},
+"fishthing_11":
+{
+	"frame": {"x":258,"y":2,"w":126,"h":136},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":136},
+	"sourceSize": {"w":126,"h":136}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-sprite-fishthing.png",
+	"format": "RGBA5555",
+	"size": {"w":1410,"h":140},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:a663088b96212d33f30bdd607ee5d6a9:13e1778c46cf8a9e7f7445c4b7d3f4b4:2e9cff815529eadfb4b5d3f33bb7dfdd$"
+}
+}

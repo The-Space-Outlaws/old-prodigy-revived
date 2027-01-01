@@ -1,0 +1,28 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":1,"y":1,"w":187,"h":194},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":187,"h":194},
+	"sourceSize": {"w":187,"h":194}
+},
+"face_1":
+{
+	"frame": {"x":190,"y":1,"w":187,"h":194},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":187,"h":194},
+	"sourceSize": {"w":187,"h":194}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-winston.png",
+	"format": "RGBA5551",
+	"size": {"w":378,"h":196},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:79a9f55f679cba5c849baeafa6061b20:66612008aef62aba5f9fda22ece9af06:4e1173069aefa71c1f52f941109f43e6$"
+}
+}

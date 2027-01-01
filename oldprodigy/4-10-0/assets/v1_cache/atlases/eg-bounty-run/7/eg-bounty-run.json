@@ -1,0 +1,92 @@
+{"frames": {
+
+"enemyCon_easy":
+{
+	"frame": {"x":223,"y":1,"w":122,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":0,"w":122,"h":46},
+	"sourceSize": {"w":130,"h":46}
+},
+"enemyCon_hard":
+{
+	"frame": {"x":91,"y":1,"w":130,"h":46},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":130,"h":46},
+	"sourceSize": {"w":130,"h":46}
+},
+"enemyCon_medium":
+{
+	"frame": {"x":472,"y":1,"w":130,"h":39},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":130,"h":39},
+	"sourceSize": {"w":130,"h":46}
+},
+"icon-boss-progress":
+{
+	"frame": {"x":1,"y":1,"w":43,"h":49},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":43,"h":49},
+	"sourceSize": {"w":43,"h":49}
+},
+"icon-boss-unrevealed":
+{
+	"frame": {"x":46,"y":1,"w":43,"h":49},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":43,"h":49},
+	"sourceSize": {"w":43,"h":49}
+},
+"icon-completion":
+{
+	"frame": {"x":347,"y":1,"w":41,"h":45},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":41,"h":45},
+	"sourceSize": {"w":41,"h":45}
+},
+"icon-current":
+{
+	"frame": {"x":390,"y":1,"w":39,"h":43},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":39,"h":43},
+	"sourceSize": {"w":39,"h":43}
+},
+"icon-dash-pass":
+{
+	"frame": {"x":604,"y":1,"w":16,"h":13},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":13},
+	"sourceSize": {"w":16,"h":13}
+},
+"icon-dash-unrevealed":
+{
+	"frame": {"x":604,"y":16,"w":16,"h":13},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":13},
+	"sourceSize": {"w":16,"h":13}
+},
+"icon-unrevealed":
+{
+	"frame": {"x":431,"y":1,"w":39,"h":43},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":39,"h":43},
+	"sourceSize": {"w":39,"h":43}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "eg-bounty-run.png",
+	"format": "RGBA5551",
+	"size": {"w":621,"h":51},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:cea302323de2390ef9eb1326f9a88f41:2cf84e1c533d60aca98b22ca18dca751:d82bba887032561ad78237afeaf0c486$"
+}
+}

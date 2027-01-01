@@ -1,0 +1,292 @@
+{"frames": {
+
+"43-1":
+{
+	"frame": {"x":270,"y":144,"w":48,"h":59},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":8,"w":48,"h":59},
+	"sourceSize": {"w":48,"h":76}
+},
+"43-3":
+{
+	"frame": {"x":319,"y":72,"w":46,"h":59},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":9,"w":46,"h":59},
+	"sourceSize": {"w":48,"h":76}
+},
+"45-1":
+{
+	"frame": {"x":321,"y":132,"w":40,"h":37},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":19,"w":40,"h":37},
+	"sourceSize": {"w":48,"h":76}
+},
+"45-3":
+{
+	"frame": {"x":321,"y":170,"w":38,"h":38},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":6,"y":18,"w":38,"h":38},
+	"sourceSize": {"w":48,"h":76}
+},
+"47-2":
+{
+	"frame": {"x":355,"y":209,"w":11,"h":22},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":11,"h":22},
+	"sourceSize": {"w":11,"h":22}
+},
+"48-1":
+{
+	"frame": {"x":48,"y":151,"w":45,"h":74},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":45,"h":74},
+	"sourceSize": {"w":46,"h":76}
+},
+"48-2":
+{
+	"frame": {"x":270,"y":204,"w":16,"h":22},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":22},
+	"sourceSize": {"w":16,"h":22}
+},
+"48-3":
+{
+	"frame": {"x":94,"y":151,"w":45,"h":74},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":45,"h":74},
+	"sourceSize": {"w":48,"h":76}
+},
+"49-1":
+{
+	"frame": {"x":188,"y":147,"w":34,"h":72},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":34,"h":72},
+	"sourceSize": {"w":34,"h":76}
+},
+"49-2":
+{
+	"frame": {"x":305,"y":94,"w":12,"h":22},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":12,"h":22},
+	"sourceSize": {"w":12,"h":22}
+},
+"49-3":
+{
+	"frame": {"x":186,"y":0,"w":44,"h":72},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":3,"w":44,"h":72},
+	"sourceSize": {"w":48,"h":76}
+},
+"50-1":
+{
+	"frame": {"x":223,"y":145,"w":46,"h":71},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":46,"h":71},
+	"sourceSize": {"w":46,"h":76}
+},
+"50-2":
+{
+	"frame": {"x":287,"y":204,"w":16,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":16,"h":22},
+	"sourceSize": {"w":17,"h":22}
+},
+"50-3":
+{
+	"frame": {"x":242,"y":72,"w":46,"h":71},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":1,"w":46,"h":71},
+	"sourceSize": {"w":48,"h":76}
+},
+"51-1":
+{
+	"frame": {"x":139,"y":0,"w":46,"h":73},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":46,"h":73},
+	"sourceSize": {"w":46,"h":76}
+},
+"51-2":
+{
+	"frame": {"x":304,"y":204,"w":16,"h":22},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":22},
+	"sourceSize": {"w":16,"h":22}
+},
+"51-3":
+{
+	"frame": {"x":95,"y":75,"w":48,"h":73},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":48,"h":73},
+	"sourceSize": {"w":48,"h":76}
+},
+"52-1":
+{
+	"frame": {"x":191,"y":73,"w":50,"h":71},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":5,"w":50,"h":71},
+	"sourceSize": {"w":50,"h":76}
+},
+"52-2":
+{
+	"frame": {"x":289,"y":72,"w":18,"h":21},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":18,"h":21},
+	"sourceSize": {"w":18,"h":22}
+},
+"52-3":
+{
+	"frame": {"x":231,"y":0,"w":48,"h":71},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":5,"w":48,"h":71},
+	"sourceSize": {"w":48,"h":76}
+},
+"53-1":
+{
+	"frame": {"x":0,"y":0,"w":46,"h":76},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":46,"h":76},
+	"sourceSize": {"w":46,"h":76}
+},
+"53-2":
+{
+	"frame": {"x":289,"y":94,"w":15,"h":22},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":15,"h":22},
+	"sourceSize": {"w":15,"h":22}
+},
+"53-3":
+{
+	"frame": {"x":0,"y":77,"w":46,"h":76},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":0,"w":46,"h":76},
+	"sourceSize": {"w":48,"h":76}
+},
+"54-1":
+{
+	"frame": {"x":144,"y":74,"w":46,"h":72},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":4,"w":46,"h":72},
+	"sourceSize": {"w":46,"h":76}
+},
+"54-2":
+{
+	"frame": {"x":321,"y":209,"w":16,"h":22},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":22},
+	"sourceSize": {"w":16,"h":22}
+},
+"54-3":
+{
+	"frame": {"x":140,"y":149,"w":47,"h":72},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":4,"w":47,"h":72},
+	"sourceSize": {"w":48,"h":76}
+},
+"55-1":
+{
+	"frame": {"x":322,"y":0,"w":40,"h":71},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":5,"w":40,"h":71},
+	"sourceSize": {"w":40,"h":76}
+},
+"55-2":
+{
+	"frame": {"x":289,"y":117,"w":14,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":14,"h":22},
+	"sourceSize": {"w":16,"h":22}
+},
+"55-3":
+{
+	"frame": {"x":280,"y":0,"w":41,"h":71},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":5,"w":41,"h":71},
+	"sourceSize": {"w":48,"h":76}
+},
+"56-1":
+{
+	"frame": {"x":47,"y":0,"w":44,"h":75},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":44,"h":75},
+	"sourceSize": {"w":44,"h":76}
+},
+"56-2":
+{
+	"frame": {"x":338,"y":209,"w":16,"h":22},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":22},
+	"sourceSize": {"w":16,"h":22}
+},
+"56-3":
+{
+	"frame": {"x":0,"y":154,"w":47,"h":75},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":1,"w":47,"h":75},
+	"sourceSize": {"w":48,"h":76}
+},
+"57-1":
+{
+	"frame": {"x":92,"y":0,"w":46,"h":74},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":2,"w":46,"h":74},
+	"sourceSize": {"w":46,"h":76}
+},
+"57-2":
+{
+	"frame": {"x":304,"y":117,"w":14,"h":22},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":14,"h":22},
+	"sourceSize": {"w":14,"h":22}
+},
+"57-3":
+{
+	"frame": {"x":47,"y":76,"w":47,"h":74},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":2,"w":47,"h":74},
+	"sourceSize": {"w":48,"h":76}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "font-battle.png",
+	"format": "RGBA5555",
+	"size": {"w":366,"h":231},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:4ed653a1aaab72ccad3117f37a5d466b:f140714f0a3a76e74de59fe814016018:6c42ce6611b5894e29e6273526c17728$"
+}
+}

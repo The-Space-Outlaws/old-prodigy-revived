@@ -1,0 +1,28 @@
+{"frames": {
+
+"pillar-large":
+{
+	"frame": {"x":0,"y":0,"w":70,"h":132},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":70,"h":132},
+	"sourceSize": {"w":70,"h":132}
+},
+"pillar-small":
+{
+	"frame": {"x":0,"y":134,"w":70,"h":90},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":70,"h":90},
+	"sourceSize": {"w":70,"h":90}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "zone-toyzone.png",
+	"format": "RGBA5555",
+	"size": {"w":70,"h":224},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:0866f0c873b857a6b6e5e2391f3dfe9e:c9fcce0594725397295933bee5e9623e:e94d87e7eb645a915094d2e2fa5bc5ae$"
+}
+}

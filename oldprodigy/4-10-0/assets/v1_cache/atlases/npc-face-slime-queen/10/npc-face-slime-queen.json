@@ -1,0 +1,60 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":2,"y":2,"w":197,"h":204},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":197,"h":204},
+	"sourceSize": {"w":197,"h":204}
+},
+"face_1":
+{
+	"frame": {"x":2,"y":208,"w":197,"h":203},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":197,"h":203},
+	"sourceSize": {"w":197,"h":203}
+},
+"face_2":
+{
+	"frame": {"x":201,"y":208,"w":197,"h":203},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":197,"h":203},
+	"sourceSize": {"w":197,"h":203}
+},
+"face_3":
+{
+	"frame": {"x":400,"y":2,"w":193,"h":203},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":193,"h":203},
+	"sourceSize": {"w":193,"h":203}
+},
+"face_4":
+{
+	"frame": {"x":201,"y":2,"w":197,"h":204},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":197,"h":204},
+	"sourceSize": {"w":197,"h":204}
+},
+"face_5":
+{
+	"frame": {"x":400,"y":207,"w":193,"h":203},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":193,"h":203},
+	"sourceSize": {"w":193,"h":203}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-slime-queen.png",
+	"format": "RGBA5555",
+	"size": {"w":595,"h":413},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:575eedb57659f303ee9072ae9f3dc01e:85cd16d3a604fbd238d37e9c003a6f6b:b976dd5e06b400768acf186e688abe09$"
+}
+}

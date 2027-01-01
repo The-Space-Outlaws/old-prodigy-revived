@@ -1,0 +1,44 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":1,"y":197,"w":236,"h":179},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":236,"h":179},
+	"sourceSize": {"w":236,"h":179}
+},
+"face_1":
+{
+	"frame": {"x":197,"y":1,"w":236,"h":179},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":236,"h":179},
+	"sourceSize": {"w":236,"h":179}
+},
+"face_2":
+{
+	"frame": {"x":1,"y":1,"w":194,"h":194},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":194,"h":194},
+	"sourceSize": {"w":194,"h":194}
+},
+"face_3":
+{
+	"frame": {"x":239,"y":182,"w":190,"h":194},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":190,"h":194},
+	"sourceSize": {"w":190,"h":194}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-florian.png",
+	"format": "RGBA5551",
+	"size": {"w":434,"h":377},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:b7a99d301c66d1543601dfa186c6ea64:13ed14262f49611ff61ad7729f23f80e:49d51b2bc05a107d7575be7b1e5a0a99$"
+}
+}

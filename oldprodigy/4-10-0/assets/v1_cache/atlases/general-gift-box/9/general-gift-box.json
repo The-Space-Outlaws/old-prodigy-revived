@@ -1,0 +1,52 @@
+{"frames": {
+
+"animation-bg":
+{
+	"frame": {"x":1,"y":521,"w":680,"h":413},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":9,"w":680,"h":413},
+	"sourceSize": {"w":680,"h":432}
+},
+"base-yellow":
+{
+	"frame": {"x":1,"y":1,"w":771,"h":518},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":0,"w":771,"h":518},
+	"sourceSize": {"w":780,"h":518}
+},
+"conjure-cube-counter-bg":
+{
+	"frame": {"x":683,"y":687,"w":32,"h":36},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":32,"h":36},
+	"sourceSize": {"w":32,"h":36}
+},
+"conjure-cube-hud-icon":
+{
+	"frame": {"x":683,"y":521,"w":87,"h":89},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":0,"w":87,"h":89},
+	"sourceSize": {"w":94,"h":94}
+},
+"conjure-cube-icon":
+{
+	"frame": {"x":683,"y":612,"w":80,"h":73},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":4,"w":80,"h":73},
+	"sourceSize": {"w":80,"h":80}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "general-gift-box.png",
+	"format": "RGBA8888",
+	"size": {"w":773,"h":935},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:4a5564bbbe9a9228f8edee3213a509ad:3fd3700d2d8698aa5e4d05f3d8494a24:3586bd5469399ff03fefaa070f97dc21$"
+}
+}

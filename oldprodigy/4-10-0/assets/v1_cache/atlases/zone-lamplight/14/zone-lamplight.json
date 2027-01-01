@@ -1,0 +1,124 @@
+{"frames": {
+
+"beam-bot":
+{
+	"frame": {"x":334,"y":201,"w":118,"h":17},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":118,"h":17},
+	"sourceSize": {"w":120,"h":17}
+},
+"beam-mid":
+{
+	"frame": {"x":535,"y":190,"w":118,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":118,"h":40},
+	"sourceSize": {"w":120,"h":40}
+},
+"lamp-0":
+{
+	"frame": {"x":817,"y":167,"w":34,"h":42},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":42},
+	"sourceSize": {"w":34,"h":42}
+},
+"lamp-1":
+{
+	"frame": {"x":823,"y":107,"w":34,"h":42},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":42},
+	"sourceSize": {"w":34,"h":42}
+},
+"lamp-2":
+{
+	"frame": {"x":853,"y":151,"w":34,"h":42},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":42},
+	"sourceSize": {"w":34,"h":42}
+},
+"lamp-3":
+{
+	"frame": {"x":859,"y":107,"w":34,"h":42},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":42},
+	"sourceSize": {"w":34,"h":42}
+},
+"page":
+{
+	"frame": {"x":655,"y":190,"w":28,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":28,"h":34},
+	"sourceSize": {"w":28,"h":34}
+},
+"pedestal":
+{
+	"frame": {"x":725,"y":107,"w":64,"h":120},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":64,"h":120},
+	"sourceSize": {"w":64,"h":120}
+},
+"twilightWheelBig":
+{
+	"frame": {"x":535,"y":0,"w":188,"h":188},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":188,"h":188},
+	"sourceSize": {"w":188,"h":188}
+},
+"twilightWheelFrame":
+{
+	"frame": {"x":0,"y":0,"w":332,"h":230},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":332,"h":230},
+	"sourceSize": {"w":332,"h":230}
+},
+"twilightWheelPointer":
+{
+	"frame": {"x":791,"y":107,"w":30,"h":58},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":30,"h":58},
+	"sourceSize": {"w":30,"h":58}
+},
+"wheelBig":
+{
+	"frame": {"x":334,"y":0,"w":199,"h":199},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":199,"h":199},
+	"sourceSize": {"w":199,"h":199}
+},
+"wheelFrame":
+{
+	"frame": {"x":725,"y":0,"w":260,"h":105},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":260,"h":105},
+	"sourceSize": {"w":260,"h":105}
+},
+"wheelPointer":
+{
+	"frame": {"x":791,"y":167,"w":24,"h":55},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":24,"h":55},
+	"sourceSize": {"w":24,"h":55}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "zone-lamplight.png",
+	"format": "RGBA5555",
+	"size": {"w":985,"h":230},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:601360b67ad980ac8127eaba45c8d905:cfaa8b85368f451b307076a7d534fbf5:133365934b6ca43413a1fba057f27a55$"
+}
+}

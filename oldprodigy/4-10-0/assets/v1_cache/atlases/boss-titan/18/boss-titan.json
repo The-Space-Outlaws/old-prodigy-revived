@@ -1,0 +1,36 @@
+{"frames": {
+
+"harvey-cart":
+{
+	"frame": {"x":2,"y":2,"w":158,"h":147},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":158,"h":147},
+	"sourceSize": {"w":158,"h":147}
+},
+"harveySign":
+{
+	"frame": {"x":162,"y":2,"w":83,"h":109},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":83,"h":109},
+	"sourceSize": {"w":83,"h":109}
+},
+"purple-cloud":
+{
+	"frame": {"x":162,"y":113,"w":80,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":80,"h":80},
+	"sourceSize": {"w":80,"h":80}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "boss-titan.png",
+	"format": "RGBA5555",
+	"size": {"w":247,"h":195},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:9c7a077f10c173c2b65b4db3cd96436e:877497bb70adba335dff46e4e3d283b0:3c881db59f5d71f0e26325fc2e28fd6a$"
+}
+}

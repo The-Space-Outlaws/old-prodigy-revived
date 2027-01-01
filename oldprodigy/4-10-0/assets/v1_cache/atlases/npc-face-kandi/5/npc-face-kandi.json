@@ -1,0 +1,20 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":1,"y":1,"w":167,"h":195},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":13,"y":5,"w":167,"h":195},
+	"sourceSize": {"w":200,"h":200}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-kandi.png",
+	"format": "RGBA5551",
+	"size": {"w":169,"h":197},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:70cce8ca90b569cd16fe67779675b447:5c010c6a91e73721f382dd89578c3702:799e841c31a29d4a6840e7ce4c868fe1$"
+}
+}

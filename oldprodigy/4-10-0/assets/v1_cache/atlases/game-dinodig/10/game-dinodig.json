@@ -1,0 +1,52 @@
+{"frames": {
+
+"bg":
+{
+	"frame": {"x":0,"y":0,"w":1280,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1280,"h":720},
+	"sourceSize": {"w":1280,"h":720}
+},
+"hole1":
+{
+	"frame": {"x":1282,"y":158,"w":20,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":20,"h":20},
+	"sourceSize": {"w":20,"h":20}
+},
+"hole2":
+{
+	"frame": {"x":1282,"y":180,"w":20,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":20,"h":20},
+	"sourceSize": {"w":20,"h":20}
+},
+"hole3":
+{
+	"frame": {"x":1282,"y":202,"w":20,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":20,"h":20},
+	"sourceSize": {"w":20,"h":20}
+},
+"platform":
+{
+	"frame": {"x":1282,"y":0,"w":252,"h":156},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":252,"h":156},
+	"sourceSize": {"w":252,"h":156}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "game-dinodig.png",
+	"format": "RGBA5551",
+	"size": {"w":1534,"h":720},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:eba6d9fcf4e55a70491af9838a31992a:73ea4fd97a0adbea3229574d0c18951f:b80490f8097980ea6ad53bffee25f2ac$"
+}
+}

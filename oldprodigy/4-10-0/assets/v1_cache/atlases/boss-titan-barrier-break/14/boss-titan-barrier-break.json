@@ -1,0 +1,92 @@
+{"frames": {
+
+"1":
+{
+	"frame": {"x":458,"y":0,"w":300,"h":283},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":17,"w":300,"h":283},
+	"sourceSize": {"w":300,"h":300}
+},
+"2":
+{
+	"frame": {"x":399,"y":283,"w":300,"h":283},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":17,"w":300,"h":283},
+	"sourceSize": {"w":300,"h":300}
+},
+"3":
+{
+	"frame": {"x":0,"y":520,"w":300,"h":283},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":17,"w":300,"h":283},
+	"sourceSize": {"w":300,"h":300}
+},
+"4":
+{
+	"frame": {"x":300,"y":566,"w":269,"h":300},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":31,"y":0,"w":269,"h":300},
+	"sourceSize": {"w":300,"h":300}
+},
+"5":
+{
+	"frame": {"x":569,"y":566,"w":245,"h":300},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":55,"y":0,"w":245,"h":300},
+	"sourceSize": {"w":300,"h":300}
+},
+"6":
+{
+	"frame": {"x":0,"y":87,"w":174,"h":298},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":126,"y":2,"w":174,"h":298},
+	"sourceSize": {"w":300,"h":300}
+},
+"7":
+{
+	"frame": {"x":174,"y":222,"w":225,"h":298},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":75,"y":2,"w":225,"h":298},
+	"sourceSize": {"w":300,"h":300}
+},
+"8":
+{
+	"frame": {"x":299,"y":0,"w":159,"h":222},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":141,"y":78,"w":159,"h":222},
+	"sourceSize": {"w":300,"h":300}
+},
+"9":
+{
+	"frame": {"x":189,"y":0,"w":110,"h":190},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":190,"y":110,"w":110,"h":190},
+	"sourceSize": {"w":300,"h":300}
+},
+"10":
+{
+	"frame": {"x":0,"y":0,"w":189,"h":87},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":104,"y":213,"w":189,"h":87},
+	"sourceSize": {"w":300,"h":300}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "boss-titan-barrier-break.png",
+	"format": "RGBA5555",
+	"size": {"w":814,"h":866},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:5a52120d36216cb7e2abccdb82d6d5fe:15fa3778388d836c298e741cecf6f0ef:a92bf114d2c621cdb7d341567c51592c$"
+}
+}

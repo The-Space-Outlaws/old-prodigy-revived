@@ -1,0 +1,36 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":1,"y":458,"w":226,"h":236},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":0,"w":226,"h":236},
+	"sourceSize": {"w":240,"h":240}
+},
+"face_1":
+{
+	"frame": {"x":1,"y":1,"w":237,"h":217},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":9,"w":237,"h":217},
+	"sourceSize": {"w":240,"h":240}
+},
+"face_2":
+{
+	"frame": {"x":1,"y":220,"w":235,"h":236},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":0,"w":235,"h":236},
+	"sourceSize": {"w":240,"h":240}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-ice-tower-warden.png",
+	"format": "RGBA5551",
+	"size": {"w":239,"h":695},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:55103794232e00e6dd2d21f9ef585954:f282038ffdbcb93bf76f57bb64ac204f:19e9e98024e798f09f7d463b8d639a05$"
+}
+}

@@ -1,0 +1,44 @@
+{"frames": {
+
+"home":
+{
+	"frame": {"x":626,"y":70,"w":196,"h":68},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":196,"h":68},
+	"sourceSize": {"w":196,"h":68}
+},
+"house-image":
+{
+	"frame": {"x":396,"y":0,"w":228,"h":226},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":228,"h":226},
+	"sourceSize": {"w":228,"h":226}
+},
+"school-image":
+{
+	"frame": {"x":0,"y":0,"w":394,"h":244},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":394,"h":244},
+	"sourceSize": {"w":394,"h":244}
+},
+"school":
+{
+	"frame": {"x":626,"y":0,"w":264,"h":68},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":264,"h":68},
+	"sourceSize": {"w":264,"h":68}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "ui-home-school-server.png",
+	"format": "RGBA5555",
+	"size": {"w":890,"h":244},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:8a5b68406f5e6c5b208e9a157dfb1bfd:32b825828d466aeb81dfa32d70c2736d:8098a0476b68da58f5b1016c775594d8$"
+}
+}

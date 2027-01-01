@@ -1,0 +1,100 @@
+{"frames": {
+
+"cork":
+{
+	"frame": {"x":980,"y":0,"w":140,"h":71},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":140,"h":71},
+	"sourceSize": {"w":140,"h":71}
+},
+"dust":
+{
+	"frame": {"x":790,"y":111,"w":129,"h":42},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":46,"y":204,"w":129,"h":42},
+	"sourceSize": {"w":224,"h":259}
+},
+"jar-back":
+{
+	"frame": {"x":425,"y":0,"w":164,"h":240},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":30,"y":13,"w":164,"h":240},
+	"sourceSize": {"w":224,"h":259}
+},
+"jar-front":
+{
+	"frame": {"x":0,"y":0,"w":224,"h":224},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":35,"w":224,"h":224},
+	"sourceSize": {"w":224,"h":259}
+},
+"redcircle-biggest":
+{
+	"frame": {"x":980,"y":72,"w":76,"h":76},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":76,"h":76},
+	"sourceSize": {"w":76,"h":76}
+},
+"redcircle":
+{
+	"frame": {"x":1000,"y":149,"w":45,"h":45},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":45,"h":45},
+	"sourceSize": {"w":45,"h":45}
+},
+"stars-fill-1":
+{
+	"frame": {"x":838,"y":154,"w":161,"h":66},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":30,"y":183,"w":161,"h":66},
+	"sourceSize": {"w":224,"h":259}
+},
+"stars-fill-2":
+{
+	"frame": {"x":790,"y":0,"w":189,"h":110},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":15,"y":139,"w":189,"h":110},
+	"sourceSize": {"w":224,"h":259}
+},
+"stars-fill-3":
+{
+	"frame": {"x":590,"y":0,"w":199,"h":163},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":11,"y":86,"w":199,"h":163},
+	"sourceSize": {"w":224,"h":259}
+},
+"stars-fill-4":
+{
+	"frame": {"x":225,"y":0,"w":199,"h":245},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":11,"y":4,"w":199,"h":245},
+	"sourceSize": {"w":224,"h":259}
+},
+"yellow-button":
+{
+	"frame": {"x":590,"y":164,"w":247,"h":79},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":247,"h":79},
+	"sourceSize": {"w":247,"h":79}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "popup-star-jar.png",
+	"format": "RGBA5555",
+	"size": {"w":1120,"h":245},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:961f42d764e79fd140bff0c7366abc13:e930e653717383edcec227ef80ac7152:b73437fbd849f3c5356f3c82d51df7a6$"
+}
+}

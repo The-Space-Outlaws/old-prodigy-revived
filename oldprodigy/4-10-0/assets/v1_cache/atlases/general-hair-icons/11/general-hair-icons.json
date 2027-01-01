@@ -1,0 +1,292 @@
+{"frames": {
+
+"female-hair/1":
+{
+	"frame": {"x":76,"y":261,"w":73,"h":72},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":73,"h":72},
+	"sourceSize": {"w":73,"h":72}
+},
+"female-hair/2":
+{
+	"frame": {"x":0,"y":196,"w":74,"h":72},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":74,"h":72},
+	"sourceSize": {"w":74,"h":72}
+},
+"female-hair/3":
+{
+	"frame": {"x":0,"y":270,"w":73,"h":72},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":73,"h":72},
+	"sourceSize": {"w":73,"h":72}
+},
+"female-hair/4":
+{
+	"frame": {"x":0,"y":344,"w":71,"h":72},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":71,"h":72},
+	"sourceSize": {"w":71,"h":72}
+},
+"female-hair/5":
+{
+	"frame": {"x":234,"y":134,"w":74,"h":72},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":74,"h":72},
+	"sourceSize": {"w":74,"h":72}
+},
+"female-hair/6":
+{
+	"frame": {"x":184,"y":0,"w":89,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":64},
+	"sourceSize": {"w":89,"h":64}
+},
+"female-hair/7":
+{
+	"frame": {"x":157,"y":134,"w":75,"h":66},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":75,"h":66},
+	"sourceSize": {"w":75,"h":66}
+},
+"female-hair/8":
+{
+	"frame": {"x":161,"y":66,"w":77,"h":66},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":77,"h":66},
+	"sourceSize": {"w":77,"h":66}
+},
+"female-hair/9":
+{
+	"frame": {"x":240,"y":66,"w":77,"h":66},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":77,"h":66},
+	"sourceSize": {"w":77,"h":66}
+},
+"female-hair/10":
+{
+	"frame": {"x":82,"y":66,"w":77,"h":66},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":77,"h":66},
+	"sourceSize": {"w":77,"h":66}
+},
+"female-hair/11":
+{
+	"frame": {"x":0,"y":128,"w":77,"h":66},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":77,"h":66},
+	"sourceSize": {"w":77,"h":66}
+},
+"female-hair/12":
+{
+	"frame": {"x":79,"y":194,"w":75,"h":65},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":75,"h":65},
+	"sourceSize": {"w":75,"h":65}
+},
+"female-hair/13":
+{
+	"frame": {"x":275,"y":0,"w":87,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":87,"h":64},
+	"sourceSize": {"w":87,"h":64}
+},
+"female-hair/14":
+{
+	"frame": {"x":0,"y":0,"w":90,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":90,"h":64},
+	"sourceSize": {"w":90,"h":64}
+},
+"female-hair/15":
+{
+	"frame": {"x":92,"y":0,"w":90,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":90,"h":64},
+	"sourceSize": {"w":90,"h":64}
+},
+"female-hair/16":
+{
+	"frame": {"x":145,"y":335,"w":73,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":73,"h":64},
+	"sourceSize": {"w":73,"h":64}
+},
+"female-hair/17":
+{
+	"frame": {"x":364,"y":65,"w":81,"h":68},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":81,"h":68},
+	"sourceSize": {"w":81,"h":68}
+},
+"female-hair/18":
+{
+	"frame": {"x":156,"y":202,"w":74,"h":68},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":74,"h":68},
+	"sourceSize": {"w":74,"h":68}
+},
+"female-hair/19":
+{
+	"frame": {"x":73,"y":344,"w":70,"h":68},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":70,"h":68},
+	"sourceSize": {"w":70,"h":68}
+},
+"female-hair/20":
+{
+	"frame": {"x":0,"y":418,"w":70,"h":71},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":70,"h":71},
+	"sourceSize": {"w":70,"h":71}
+},
+"female-hair/21":
+{
+	"frame": {"x":72,"y":418,"w":72,"h":68},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":72,"h":68},
+	"sourceSize": {"w":72,"h":68}
+},
+"female-hair/22":
+{
+	"frame": {"x":0,"y":66,"w":80,"h":60},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":80,"h":60},
+	"sourceSize": {"w":80,"h":60}
+},
+"female-hair/23":
+{
+	"frame": {"x":364,"y":0,"w":83,"h":63},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":83,"h":63},
+	"sourceSize": {"w":83,"h":63}
+},
+"male-hair/1":
+{
+	"frame": {"x":225,"y":272,"w":72,"h":58},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":72,"h":58},
+	"sourceSize": {"w":72,"h":58}
+},
+"male-hair/2":
+{
+	"frame": {"x":146,"y":401,"w":71,"h":62},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":71,"h":62},
+	"sourceSize": {"w":71,"h":62}
+},
+"male-hair/3":
+{
+	"frame": {"x":291,"y":395,"w":70,"h":57},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":70,"h":57},
+	"sourceSize": {"w":70,"h":57}
+},
+"male-hair/4":
+{
+	"frame": {"x":220,"y":334,"w":72,"h":59},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":72,"h":59},
+	"sourceSize": {"w":72,"h":59}
+},
+"male-hair/5":
+{
+	"frame": {"x":447,"y":65,"w":64,"h":53},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":64,"h":53},
+	"sourceSize": {"w":64,"h":53}
+},
+"male-hair/6":
+{
+	"frame": {"x":219,"y":401,"w":70,"h":60},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":70,"h":60},
+	"sourceSize": {"w":70,"h":60}
+},
+"male-hair/7":
+{
+	"frame": {"x":79,"y":134,"w":76,"h":58},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":76,"h":58},
+	"sourceSize": {"w":76,"h":58}
+},
+"male-hair/8":
+{
+	"frame": {"x":232,"y":208,"w":70,"h":58},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":70,"h":58},
+	"sourceSize": {"w":70,"h":58}
+},
+"male-hair/9":
+{
+	"frame": {"x":294,"y":332,"w":68,"h":53},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":68,"h":53},
+	"sourceSize": {"w":68,"h":53}
+},
+"male-hair/10":
+{
+	"frame": {"x":219,"y":463,"w":68,"h":49},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":68,"h":49},
+	"sourceSize": {"w":68,"h":49}
+},
+"male-hair/11":
+{
+	"frame": {"x":151,"y":272,"w":72,"h":60},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":72,"h":60},
+	"sourceSize": {"w":72,"h":60}
+},
+"male-hair/12":
+{
+	"frame": {"x":291,"y":454,"w":72,"h":53},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":72,"h":53},
+	"sourceSize": {"w":72,"h":53}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "general-hair-icons.png",
+	"format": "RGBA5555",
+	"size": {"w":512,"h":512},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:c86dcf63471eb4e5718d346f9e833c89:e1c83040421059e244398f8210dc88e8:cecb0234c249e083382b0480cd9e8862$"
+}
+}

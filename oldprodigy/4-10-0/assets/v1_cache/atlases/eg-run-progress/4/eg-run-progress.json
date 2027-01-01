@@ -1,0 +1,76 @@
+{"frames": {
+
+"icon-boss-complete":
+{
+	"frame": {"x":1,"y":1,"w":97,"h":107},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":97,"h":107},
+	"sourceSize": {"w":97,"h":107}
+},
+"icon-boss-progress":
+{
+	"frame": {"x":100,"y":1,"w":97,"h":107},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":97,"h":107},
+	"sourceSize": {"w":97,"h":107}
+},
+"icon-boss-unrevealed":
+{
+	"frame": {"x":1,"y":110,"w":97,"h":107},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":97,"h":107},
+	"sourceSize": {"w":97,"h":107}
+},
+"icon-completion":
+{
+	"frame": {"x":100,"y":110,"w":39,"h":44},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":39,"h":44},
+	"sourceSize": {"w":39,"h":44}
+},
+"icon-current":
+{
+	"frame": {"x":141,"y":110,"w":39,"h":43},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":39,"h":43},
+	"sourceSize": {"w":39,"h":43}
+},
+"icon-dash-pass":
+{
+	"frame": {"x":100,"y":156,"w":16,"h":13},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":13},
+	"sourceSize": {"w":16,"h":13}
+},
+"icon-dash-unrevealed":
+{
+	"frame": {"x":100,"y":171,"w":16,"h":13},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":13},
+	"sourceSize": {"w":16,"h":13}
+},
+"icon-unrevealed":
+{
+	"frame": {"x":141,"y":155,"w":39,"h":43},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":39,"h":43},
+	"sourceSize": {"w":39,"h":43}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "eg-run-progress.png",
+	"format": "RGBA5551",
+	"size": {"w":198,"h":218},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:92dc72bf245eac964d4898f2a0e5cd9c:4311d95d65ad70fd71a9c38c7fd21994:a5f1513c0a1c65c512fd3eff913ecaac$"
+}
+}

@@ -1,0 +1,116 @@
+{"frames": {
+
+"skill-flag-dm-p":
+{
+	"frame": {"x":493,"y":1,"w":126,"h":78},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":78},
+	"sourceSize": {"w":126,"h":78}
+},
+"skill-flag-g-ss":
+{
+	"frame": {"x":493,"y":81,"w":126,"h":78},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":78},
+	"sourceSize": {"w":126,"h":78}
+},
+"skill-flag-m":
+{
+	"frame": {"x":493,"y":161,"w":126,"h":78},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":78},
+	"sourceSize": {"w":126,"h":78}
+},
+"skill-flag-ns-n":
+{
+	"frame": {"x":621,"y":1,"w":126,"h":78},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":78},
+	"sourceSize": {"w":126,"h":78}
+},
+"skill-flag-o":
+{
+	"frame": {"x":621,"y":81,"w":126,"h":78},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":78},
+	"sourceSize": {"w":126,"h":78}
+},
+"skill-flag-p-a":
+{
+	"frame": {"x":621,"y":161,"w":126,"h":78},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":126,"h":78},
+	"sourceSize": {"w":126,"h":78}
+},
+"skill-flag-star":
+{
+	"frame": {"x":1,"y":229,"w":22,"h":22},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":22,"h":22},
+	"sourceSize": {"w":22,"h":22}
+},
+"skill-flag2-dm-p":
+{
+	"frame": {"x":1,"y":1,"w":162,"h":112},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":162,"h":112},
+	"sourceSize": {"w":162,"h":112}
+},
+"skill-flag2-g-ss":
+{
+	"frame": {"x":1,"y":115,"w":162,"h":112},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":162,"h":112},
+	"sourceSize": {"w":162,"h":112}
+},
+"skill-flag2-m":
+{
+	"frame": {"x":165,"y":1,"w":162,"h":112},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":162,"h":112},
+	"sourceSize": {"w":162,"h":112}
+},
+"skill-flag2-ns-n":
+{
+	"frame": {"x":165,"y":115,"w":162,"h":112},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":162,"h":112},
+	"sourceSize": {"w":162,"h":112}
+},
+"skill-flag2-o":
+{
+	"frame": {"x":329,"y":1,"w":162,"h":112},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":162,"h":112},
+	"sourceSize": {"w":162,"h":112}
+},
+"skill-flag2-p-a":
+{
+	"frame": {"x":329,"y":115,"w":162,"h":112},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":162,"h":112},
+	"sourceSize": {"w":162,"h":112}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "ui-towertown-flags.png",
+	"format": "RGBA5551",
+	"size": {"w":748,"h":252},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:ee97582b677d74e4d4c60c513ccb317c:0597fb41d1c6d7daf64d0a072b027d2b:17a4fe974b6d7f0f06c40f8351194746$"
+}
+}

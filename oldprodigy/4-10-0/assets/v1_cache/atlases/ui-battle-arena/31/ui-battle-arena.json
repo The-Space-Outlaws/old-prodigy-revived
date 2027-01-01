@@ -1,0 +1,1972 @@
+{"frames": {
+
+"badge-banner-bronze-small":
+{
+	"frame": {"x":193,"y":998,"w":123,"h":54},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":123,"h":54},
+	"sourceSize": {"w":124,"h":54}
+},
+"badge-banner-bronze":
+{
+	"frame": {"x":380,"y":94,"w":209,"h":89},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":1,"w":209,"h":89},
+	"sourceSize": {"w":211,"h":90}
+},
+"badge-banner-gold-small":
+{
+	"frame": {"x":1,"y":1206,"w":150,"h":52},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":150,"h":52},
+	"sourceSize": {"w":150,"h":53}
+},
+"badge-banner-gold":
+{
+	"frame": {"x":644,"y":1,"w":260,"h":86},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":3,"w":260,"h":86},
+	"sourceSize": {"w":260,"h":90}
+},
+"badge-banner-silver-small":
+{
+	"frame": {"x":576,"y":941,"w":150,"h":52},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":150,"h":52},
+	"sourceSize": {"w":150,"h":52}
+},
+"badge-banner-silver":
+{
+	"frame": {"x":380,"y":1,"w":260,"h":89},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":260,"h":89},
+	"sourceSize": {"w":260,"h":89}
+},
+"banner-post-battle-deco":
+{
+	"frame": {"x":869,"y":992,"w":150,"h":60},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":150,"h":60},
+	"sourceSize": {"w":150,"h":60}
+},
+"banner-post-battle-left":
+{
+	"frame": {"x":1,"y":128,"w":211,"h":183},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":211,"h":183},
+	"sourceSize": {"w":211,"h":183}
+},
+"banner-post-battle-loss-left":
+{
+	"frame": {"x":236,"y":501,"w":138,"h":183},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":138,"h":183},
+	"sourceSize": {"w":138,"h":183}
+},
+"banner-post-battle-loss-middle":
+{
+	"frame": {"x":1003,"y":307,"w":1,"h":114},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":5,"w":1,"h":114},
+	"sourceSize": {"w":1,"h":183}
+},
+"banner-post-battle-loss-right":
+{
+	"frame": {"x":378,"y":495,"w":138,"h":183},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":138,"h":183},
+	"sourceSize": {"w":138,"h":183}
+},
+"banner-post-battle-middle":
+{
+	"frame": {"x":510,"y":356,"w":1,"h":133},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":6,"w":1,"h":133},
+	"sourceSize": {"w":1,"h":183}
+},
+"banner-post-battle-right":
+{
+	"frame": {"x":1,"y":315,"w":211,"h":183},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":211,"h":183},
+	"sourceSize": {"w":211,"h":183}
+},
+"banner-post-battle-win-filigree":
+{
+	"frame": {"x":393,"y":981,"w":133,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":133,"w":133,"h":46},
+	"sourceSize": {"w":137,"h":230}
+},
+"banner-post-battle-win-left":
+{
+	"frame": {"x":216,"y":128,"w":138,"h":230},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":138,"h":230},
+	"sourceSize": {"w":138,"h":230}
+},
+"banner-post-battle-win-middle-tile-filigree":
+{
+	"frame": {"x":393,"y":981,"w":133,"h":46},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":133,"w":133,"h":46},
+	"sourceSize": {"w":137,"h":230}
+},
+"banner-post-battle-win-middle":
+{
+	"frame": {"x":1003,"y":425,"w":1,"h":112},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":53,"w":1,"h":112},
+	"sourceSize": {"w":1,"h":230}
+},
+"banner-post-battle-win-right":
+{
+	"frame": {"x":1,"y":502,"w":138,"h":230},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":138,"h":230},
+	"sourceSize": {"w":138,"h":230}
+},
+"banner-rewards-bronze-bottom-left":
+{
+	"frame": {"x":667,"y":997,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-bronze-bottom-right":
+{
+	"frame": {"x":469,"y":1031,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-bronze-bottom":
+{
+	"frame": {"x":362,"y":1209,"w":1,"h":23},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":57,"w":1,"h":23},
+	"sourceSize": {"w":1,"h":80}
+},
+"banner-rewards-bronze-left":
+{
+	"frame": {"x":679,"y":1253,"w":19,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":19,"h":1},
+	"sourceSize": {"w":47,"h":1}
+},
+"banner-rewards-bronze-middle":
+{
+	"frame": {"x":387,"y":1217,"w":3,"h":3},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":3,"h":3},
+	"sourceSize": {"w":1,"h":1}
+},
+"banner-rewards-bronze-right":
+{
+	"frame": {"x":143,"y":722,"w":19,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":28,"y":0,"w":19,"h":1},
+	"sourceSize": {"w":47,"h":1}
+},
+"banner-rewards-bronze-top-left":
+{
+	"frame": {"x":469,"y":1115,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-bronze-top-right":
+{
+	"frame": {"x":520,"y":1112,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-bronze-top":
+{
+	"frame": {"x":294,"y":688,"w":1,"h":25},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":1,"h":25},
+	"sourceSize": {"w":1,"h":80}
+},
+"banner-rewards-gold-bottom-left":
+{
+	"frame": {"x":571,"y":1112,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-gold-bottom-right":
+{
+	"frame": {"x":622,"y":1110,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-gold-bottom":
+{
+	"frame": {"x":658,"y":1042,"w":1,"h":23},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":57,"w":1,"h":23},
+	"sourceSize": {"w":1,"h":80}
+},
+"banner-rewards-gold-left":
+{
+	"frame": {"x":181,"y":717,"w":19,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":19,"h":1},
+	"sourceSize": {"w":47,"h":1}
+},
+"banner-rewards-gold-middle":
+{
+	"frame": {"x":387,"y":1217,"w":3,"h":3},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":3,"h":3},
+	"sourceSize": {"w":1,"h":1}
+},
+"banner-rewards-gold-right":
+{
+	"frame": {"x":558,"y":675,"w":19,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":28,"y":0,"w":19,"h":1},
+	"sourceSize": {"w":47,"h":1}
+},
+"banner-rewards-gold-top-left":
+{
+	"frame": {"x":673,"y":1140,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-gold-top-right":
+{
+	"frame": {"x":724,"y":1140,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-gold-top":
+{
+	"frame": {"x":299,"y":688,"w":1,"h":25},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":1,"h":25},
+	"sourceSize": {"w":1,"h":80}
+},
+"banner-rewards-silver-bottom-left":
+{
+	"frame": {"x":775,"y":1140,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-silver-bottom-right":
+{
+	"frame": {"x":826,"y":1171,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-silver-bottom":
+{
+	"frame": {"x":703,"y":1110,"w":1,"h":23},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":57,"w":1,"h":23},
+	"sourceSize": {"w":1,"h":80}
+},
+"banner-rewards-silver-left":
+{
+	"frame": {"x":737,"y":1244,"w":19,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":19,"h":1},
+	"sourceSize": {"w":47,"h":1}
+},
+"banner-rewards-silver-middle":
+{
+	"frame": {"x":387,"y":1217,"w":3,"h":3},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":3,"h":3},
+	"sourceSize": {"w":1,"h":1}
+},
+"banner-rewards-silver-right":
+{
+	"frame": {"x":301,"y":1247,"w":19,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":28,"y":0,"w":19,"h":1},
+	"sourceSize": {"w":47,"h":1}
+},
+"banner-rewards-silver-top-left":
+{
+	"frame": {"x":877,"y":1171,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-silver-top-right":
+{
+	"frame": {"x":928,"y":1171,"w":47,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":47,"h":80},
+	"sourceSize": {"w":47,"h":80}
+},
+"banner-rewards-silver-top":
+{
+	"frame": {"x":392,"y":1031,"w":1,"h":25},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":1,"h":25},
+	"sourceSize": {"w":1,"h":80}
+},
+"challenger-block-highlighted-bottom-left":
+{
+	"frame": {"x":118,"y":951,"w":34,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":34},
+	"sourceSize": {"w":34,"h":34}
+},
+"challenger-block-highlighted-bottom-right":
+{
+	"frame": {"x":156,"y":951,"w":34,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":34},
+	"sourceSize": {"w":34,"h":34}
+},
+"challenger-block-highlighted-bottom":
+{
+	"frame": {"x":193,"y":1167,"w":1,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":34},
+	"sourceSize": {"w":1,"h":34}
+},
+"challenger-block-highlighted-left":
+{
+	"frame": {"x":527,"y":1257,"w":34,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":1},
+	"sourceSize": {"w":34,"h":1}
+},
+"challenger-block-highlighted-middle":
+{
+	"frame": {"x":358,"y":356,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":1,"h":1}
+},
+"challenger-block-highlighted-right":
+{
+	"frame": {"x":565,"y":1257,"w":34,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":1},
+	"sourceSize": {"w":34,"h":1}
+},
+"challenger-block-highlighted-top-left":
+{
+	"frame": {"x":527,"y":1196,"w":34,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":34},
+	"sourceSize": {"w":34,"h":34}
+},
+"challenger-block-highlighted-top-right":
+{
+	"frame": {"x":565,"y":1196,"w":34,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":34},
+	"sourceSize": {"w":34,"h":34}
+},
+"challenger-block-highlighted-top":
+{
+	"frame": {"x":576,"y":897,"w":1,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":34},
+	"sourceSize": {"w":1,"h":34}
+},
+"chest-bronze-closed":
+{
+	"frame": {"x":875,"y":855,"w":141,"h":133},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":2,"w":141,"h":133},
+	"sourceSize": {"w":145,"h":137}
+},
+"chest-bronze-open":
+{
+	"frame": {"x":730,"y":795,"w":141,"h":150},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":2,"w":141,"h":150},
+	"sourceSize": {"w":145,"h":154}
+},
+"chest-gold-closed":
+{
+	"frame": {"x":216,"y":362,"w":143,"h":135},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":2,"w":143,"h":135},
+	"sourceSize": {"w":147,"h":139}
+},
+"chest-gold-open":
+{
+	"frame": {"x":583,"y":786,"w":143,"h":151},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":2,"w":143,"h":151},
+	"sourceSize": {"w":147,"h":155}
+},
+"chest-member-closed":
+{
+	"frame": {"x":613,"y":485,"w":156,"h":142},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":2,"w":156,"h":142},
+	"sourceSize": {"w":160,"h":146}
+},
+"chest-member-open":
+{
+	"frame": {"x":358,"y":187,"w":156,"h":165},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":2,"w":156,"h":165},
+	"sourceSize": {"w":160,"h":169}
+},
+"chest-silver-closed":
+{
+	"frame": {"x":363,"y":356,"w":143,"h":135},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":2,"w":143,"h":135},
+	"sourceSize": {"w":147,"h":139}
+},
+"chest-silver-open":
+{
+	"frame": {"x":738,"y":640,"w":143,"h":151},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":2,"w":143,"h":151},
+	"sourceSize": {"w":147,"h":155}
+},
+"component-details-block-bottom-left":
+{
+	"frame": {"x":199,"y":951,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"component-details-block-bottom-right":
+{
+	"frame": {"x":199,"y":963,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"component-details-block-bottom":
+{
+	"frame": {"x":515,"y":477,"w":1,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":8},
+	"sourceSize": {"w":1,"h":8}
+},
+"component-details-block-left":
+{
+	"frame": {"x":1015,"y":117,"w":8,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":1},
+	"sourceSize": {"w":8,"h":1}
+},
+"component-details-block-middle":
+{
+	"frame": {"x":193,"y":1056,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":1,"h":1}
+},
+"component-details-block-right":
+{
+	"frame": {"x":1015,"y":122,"w":8,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":1},
+	"sourceSize": {"w":8,"h":1}
+},
+"component-details-block-top-left":
+{
+	"frame": {"x":898,"y":133,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"component-details-block-top-right":
+{
+	"frame": {"x":910,"y":133,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"component-details-block-top":
+{
+	"frame": {"x":658,"y":1069,"w":1,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":8},
+	"sourceSize": {"w":1,"h":8}
+},
+"component-gold-frame-bottom-left":
+{
+	"frame": {"x":771,"y":165,"w":151,"h":156},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":0,"w":151,"h":156},
+	"sourceSize": {"w":156,"h":156}
+},
+"component-gold-frame-bottom-right":
+{
+	"frame": {"x":773,"y":325,"w":151,"h":156},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":151,"h":156},
+	"sourceSize": {"w":156,"h":156}
+},
+"component-gold-frame-bottom":
+{
+	"frame": {"x":1008,"y":69,"w":1,"h":19},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":135,"w":1,"h":19},
+	"sourceSize": {"w":1,"h":156}
+},
+"component-gold-frame-crest":
+{
+	"frame": {"x":644,"y":91,"w":196,"h":70},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":196,"h":70},
+	"sourceSize": {"w":196,"h":70}
+},
+"component-gold-frame-large-bottom-left":
+{
+	"frame": {"x":771,"y":165,"w":151,"h":156},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":0,"w":151,"h":156},
+	"sourceSize": {"w":156,"h":156}
+},
+"component-gold-frame-large-bottom-right":
+{
+	"frame": {"x":773,"y":325,"w":151,"h":156},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":151,"h":156},
+	"sourceSize": {"w":156,"h":156}
+},
+"component-gold-frame-large-bottom":
+{
+	"frame": {"x":1008,"y":69,"w":1,"h":19},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":135,"w":1,"h":19},
+	"sourceSize": {"w":1,"h":156}
+},
+"component-gold-frame-large-left":
+{
+	"frame": {"x":118,"y":989,"w":23,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":0,"w":23,"h":1},
+	"sourceSize": {"w":156,"h":1}
+},
+"component-gold-frame-large-middle":
+{
+	"frame": {"x":387,"y":1217,"w":3,"h":3},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":3,"h":3},
+	"sourceSize": {"w":1,"h":1}
+},
+"component-gold-frame-large-right":
+{
+	"frame": {"x":219,"y":1251,"w":23,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":126,"y":0,"w":23,"h":1},
+	"sourceSize": {"w":156,"h":1}
+},
+"component-gold-frame-large-top-left":
+{
+	"frame": {"x":611,"y":165,"w":156,"h":156},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":156,"h":156},
+	"sourceSize": {"w":156,"h":156}
+},
+"component-gold-frame-large-top-right":
+{
+	"frame": {"x":613,"y":325,"w":156,"h":156},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":156,"h":156},
+	"sourceSize": {"w":156,"h":156}
+},
+"component-gold-frame-large-top":
+{
+	"frame": {"x":394,"y":1139,"w":1,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":8,"w":1,"h":22},
+	"sourceSize": {"w":1,"h":156}
+},
+"component-gold-frame-left":
+{
+	"frame": {"x":118,"y":989,"w":23,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":7,"y":0,"w":23,"h":1},
+	"sourceSize": {"w":156,"h":1}
+},
+"component-gold-frame-middle":
+{
+	"frame": {"x":387,"y":1217,"w":3,"h":3},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":3,"h":3},
+	"sourceSize": {"w":1,"h":1}
+},
+"component-gold-frame-right":
+{
+	"frame": {"x":219,"y":1251,"w":23,"h":1},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":126,"y":0,"w":23,"h":1},
+	"sourceSize": {"w":156,"h":1}
+},
+"component-gold-frame-top-left":
+{
+	"frame": {"x":773,"y":485,"w":151,"h":151},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":5,"w":151,"h":151},
+	"sourceSize": {"w":156,"h":156}
+},
+"component-gold-frame-top-right":
+{
+	"frame": {"x":583,"y":631,"w":151,"h":151},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":5,"w":151,"h":151},
+	"sourceSize": {"w":156,"h":156}
+},
+"component-gold-frame-top":
+{
+	"frame": {"x":394,"y":1139,"w":1,"h":22},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":8,"w":1,"h":22},
+	"sourceSize": {"w":1,"h":156}
+},
+"component-section-block-aged-bone-bottom-left":
+{
+	"frame": {"x":846,"y":1122,"w":19,"h":19},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":19,"h":19},
+	"sourceSize": {"w":19,"h":19}
+},
+"component-section-block-aged-bone-bottom-right":
+{
+	"frame": {"x":339,"y":1209,"w":19,"h":19},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":19,"h":19},
+	"sourceSize": {"w":19,"h":19}
+},
+"component-section-block-aged-bone-bottom":
+{
+	"frame": {"x":1013,"y":489,"w":1,"h":19},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":19},
+	"sourceSize": {"w":1,"h":19}
+},
+"component-section-block-aged-bone-left":
+{
+	"frame": {"x":301,"y":1252,"w":19,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":19,"h":1},
+	"sourceSize": {"w":19,"h":1}
+},
+"component-section-block-aged-bone-middle":
+{
+	"frame": {"x":869,"y":987,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":1,"h":1}
+},
+"component-section-block-aged-bone-right":
+{
+	"frame": {"x":301,"y":1257,"w":19,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":19,"h":1},
+	"sourceSize": {"w":19,"h":1}
+},
+"component-section-block-aged-bone-top-left":
+{
+	"frame": {"x":527,"y":1234,"w":19,"h":19},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":19,"h":19},
+	"sourceSize": {"w":19,"h":19}
+},
+"component-section-block-aged-bone-top-right":
+{
+	"frame": {"x":550,"y":1234,"w":19,"h":19},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":19,"h":19},
+	"sourceSize": {"w":19,"h":19}
+},
+"component-section-block-aged-bone-top":
+{
+	"frame": {"x":1005,"y":660,"w":1,"h":19},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":19},
+	"sourceSize": {"w":1,"h":19}
+},
+"icon-add-large-black":
+{
+	"frame": {"x":673,"y":1110,"w":26,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":26,"h":26},
+	"sourceSize": {"w":26,"h":26}
+},
+"icon-checkmark-circle":
+{
+	"frame": {"x":844,"y":91,"w":50,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":1,"w":50,"h":50},
+	"sourceSize": {"w":52,"h":52}
+},
+"icon-chest-bronze-closed":
+{
+	"frame": {"x":461,"y":1199,"w":62,"h":59},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":62,"h":59},
+	"sourceSize": {"w":62,"h":59}
+},
+"icon-chest-bronze-open":
+{
+	"frame": {"x":520,"y":1042,"w":62,"h":66},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":62,"h":66},
+	"sourceSize": {"w":62,"h":66}
+},
+"icon-chest-gold-closed":
+{
+	"frame": {"x":402,"y":1102,"w":63,"h":59},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":63,"h":59},
+	"sourceSize": {"w":63,"h":59}
+},
+"icon-chest-gold-ope":
+{
+	"frame": {"x":300,"y":1139,"w":63,"h":66},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":63,"h":66},
+	"sourceSize": {"w":63,"h":66}
+},
+"icon-chest-member-closed":
+{
+	"frame": {"x":211,"y":932,"w":68,"h":62},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":68,"h":62},
+	"sourceSize": {"w":68,"h":63}
+},
+"icon-chest-member-open":
+{
+	"frame": {"x":320,"y":985,"w":68,"h":71},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":68,"h":71},
+	"sourceSize": {"w":68,"h":71}
+},
+"icon-chest-silver-closed":
+{
+	"frame": {"x":394,"y":1165,"w":63,"h":60},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":63,"h":60},
+	"sourceSize": {"w":63,"h":60}
+},
+"icon-chest-silver-open":
+{
+	"frame": {"x":402,"y":1031,"w":63,"h":67},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":63,"h":67},
+	"sourceSize": {"w":63,"h":67}
+},
+"icon-trophy-large":
+{
+	"frame": {"x":520,"y":617,"w":58,"h":54},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":3,"y":6,"w":58,"h":54},
+	"sourceSize": {"w":64,"h":64}
+},
+"icon-trophy-small":
+{
+	"frame": {"x":265,"y":1227,"w":32,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":1,"w":32,"h":30},
+	"sourceSize": {"w":32,"h":32}
+},
+"leaderboard-crest-left":
+{
+	"frame": {"x":104,"y":1123,"w":85,"h":78},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":85,"h":78},
+	"sourceSize": {"w":85,"h":78}
+},
+"leaderboard-crest-middle":
+{
+	"frame": {"x":515,"y":402,"w":1,"h":71},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":4,"w":1,"h":71},
+	"sourceSize": {"w":1,"h":78}
+},
+"leaderboard-crest-right":
+{
+	"frame": {"x":304,"y":903,"w":85,"h":78},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":85,"h":78},
+	"sourceSize": {"w":85,"h":78}
+},
+"leaderboard-details-block-selected-bottom-left":
+{
+	"frame": {"x":199,"y":975,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"leaderboard-details-block-selected-bottom-right":
+{
+	"frame": {"x":1005,"y":843,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"leaderboard-details-block-selected-bottom":
+{
+	"frame": {"x":194,"y":980,"w":1,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":8},
+	"sourceSize": {"w":1,"h":8}
+},
+"leaderboard-details-block-selected-left":
+{
+	"frame": {"x":1015,"y":127,"w":8,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":1},
+	"sourceSize": {"w":8,"h":1}
+},
+"leaderboard-details-block-selected-middle":
+{
+	"frame": {"x":461,"y":1194,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":1,"h":1}
+},
+"leaderboard-details-block-selected-right":
+{
+	"frame": {"x":1015,"y":132,"w":8,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":1},
+	"sourceSize": {"w":8,"h":1}
+},
+"leaderboard-details-block-selected-top-left":
+{
+	"frame": {"x":1015,"y":69,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"leaderboard-details-block-selected-top-right":
+{
+	"frame": {"x":593,"y":165,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"leaderboard-details-block-selected-top":
+{
+	"frame": {"x":1017,"y":843,"w":1,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":8},
+	"sourceSize": {"w":1,"h":8}
+},
+"leaderboard-icon-placement-crown":
+{
+	"frame": {"x":155,"y":1205,"w":60,"h":53},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":60,"h":53},
+	"sourceSize": {"w":62,"h":53}
+},
+"leaderboard-icon-placement-square":
+{
+	"frame": {"x":219,"y":1205,"w":42,"h":42},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":42,"h":42},
+	"sourceSize": {"w":42,"h":42}
+},
+"lock-supressed":
+{
+	"frame": {"x":593,"y":94,"w":46,"h":47},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":46,"h":47},
+	"sourceSize": {"w":48,"h":48}
+},
+"medium-icon-lock":
+{
+	"frame": {"x":586,"y":1042,"w":63,"h":64},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":1,"y":0,"w":63,"h":64},
+	"sourceSize": {"w":64,"h":64}
+},
+"nine-slice-four-bottom-left":
+{
+	"frame": {"x":979,"y":1200,"w":34,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":34},
+	"sourceSize": {"w":34,"h":34}
+},
+"nine-slice-four-bottom-right":
+{
+	"frame": {"x":301,"y":1209,"w":34,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":34},
+	"sourceSize": {"w":34,"h":34}
+},
+"nine-slice-four-bottom":
+{
+	"frame": {"x":869,"y":949,"w":1,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":34},
+	"sourceSize": {"w":1,"h":34}
+},
+"nine-slice-four-left":
+{
+	"frame": {"x":143,"y":717,"w":34,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":1},
+	"sourceSize": {"w":34,"h":1}
+},
+"nine-slice-four-middle":
+{
+	"frame": {"x":515,"y":489,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":1,"h":1}
+},
+"nine-slice-four-right":
+{
+	"frame": {"x":520,"y":675,"w":34,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":1},
+	"sourceSize": {"w":34,"h":1}
+},
+"nine-slice-four-top-left":
+{
+	"frame": {"x":603,"y":1196,"w":34,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":34},
+	"sourceSize": {"w":34,"h":34}
+},
+"nine-slice-four-top-right":
+{
+	"frame": {"x":641,"y":1224,"w":34,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":34},
+	"sourceSize": {"w":34,"h":34}
+},
+"nine-slice-four-top":
+{
+	"frame": {"x":1008,"y":489,"w":1,"h":34},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":34},
+	"sourceSize": {"w":1,"h":34}
+},
+"nine-slice-one-bottom-left":
+{
+	"frame": {"x":844,"y":145,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"nine-slice-one-bottom-right":
+{
+	"frame": {"x":864,"y":145,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"nine-slice-one-bottom":
+{
+	"frame": {"x":884,"y":145,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"nine-slice-one-left":
+{
+	"frame": {"x":826,"y":1140,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"nine-slice-one-middle":
+{
+	"frame": {"x":593,"y":145,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"nine-slice-one-right":
+{
+	"frame": {"x":613,"y":145,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"nine-slice-one-top-left":
+{
+	"frame": {"x":283,"y":932,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"nine-slice-one-top-right":
+{
+	"frame": {"x":737,"y":1224,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"nine-slice-one-top":
+{
+	"frame": {"x":573,"y":1234,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"nine-slice-three-bottom-left":
+{
+	"frame": {"x":236,"y":688,"w":25,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":25},
+	"sourceSize": {"w":25,"h":25}
+},
+"nine-slice-three-bottom-right":
+{
+	"frame": {"x":265,"y":688,"w":25,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":25},
+	"sourceSize": {"w":25,"h":25}
+},
+"nine-slice-three-bottom":
+{
+	"frame": {"x":397,"y":1031,"w":1,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":25},
+	"sourceSize": {"w":1,"h":25}
+},
+"nine-slice-three-left":
+{
+	"frame": {"x":738,"y":631,"w":25,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":1},
+	"sourceSize": {"w":25,"h":1}
+},
+"nine-slice-three-middle":
+{
+	"frame": {"x":515,"y":489,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":1,"h":1}
+},
+"nine-slice-three-right":
+{
+	"frame": {"x":582,"y":617,"w":25,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":1},
+	"sourceSize": {"w":25,"h":1}
+},
+"nine-slice-three-top-left":
+{
+	"frame": {"x":658,"y":1081,"w":25,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":25},
+	"sourceSize": {"w":25,"h":25}
+},
+"nine-slice-three-top-right":
+{
+	"frame": {"x":687,"y":1081,"w":25,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":25},
+	"sourceSize": {"w":25,"h":25}
+},
+"nine-slice-three-top":
+{
+	"frame": {"x":1005,"y":631,"w":1,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":25},
+	"sourceSize": {"w":1,"h":25}
+},
+"nine-slice-two-bottom-left":
+{
+	"frame": {"x":324,"y":1247,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"nine-slice-two-bottom-right":
+{
+	"frame": {"x":1015,"y":81,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"nine-slice-two-bottom":
+{
+	"frame": {"x":1022,"y":843,"w":1,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":8},
+	"sourceSize": {"w":1,"h":8}
+},
+"nine-slice-two-left":
+{
+	"frame": {"x":1015,"y":137,"w":8,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":1},
+	"sourceSize": {"w":8,"h":1}
+},
+"nine-slice-two-middle":
+{
+	"frame": {"x":515,"y":489,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":1,"h":1}
+},
+"nine-slice-two-right":
+{
+	"frame": {"x":1015,"y":142,"w":8,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":1},
+	"sourceSize": {"w":8,"h":1}
+},
+"nine-slice-two-top-left":
+{
+	"frame": {"x":1015,"y":93,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"nine-slice-two-top-right":
+{
+	"frame": {"x":1015,"y":105,"w":8,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":8,"h":8},
+	"sourceSize": {"w":8,"h":8}
+},
+"nine-slice-two-top":
+{
+	"frame": {"x":1008,"y":527,"w":1,"h":8},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":8},
+	"sourceSize": {"w":1,"h":8}
+},
+"rewards-dialog-content-box-bottom-left":
+{
+	"frame": {"x":979,"y":1171,"w":25,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":25},
+	"sourceSize": {"w":25,"h":25}
+},
+"rewards-dialog-content-box-bottom-right":
+{
+	"frame": {"x":641,"y":1194,"w":25,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":25},
+	"sourceSize": {"w":25,"h":25}
+},
+"rewards-dialog-content-box-bottom":
+{
+	"frame": {"x":461,"y":1165,"w":1,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":25},
+	"sourceSize": {"w":1,"h":25}
+},
+"rewards-dialog-content-box-left":
+{
+	"frame": {"x":530,"y":981,"w":25,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":1},
+	"sourceSize": {"w":25,"h":1}
+},
+"rewards-dialog-content-box-middle":
+{
+	"frame": {"x":363,"y":495,"w":1,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":1},
+	"sourceSize": {"w":1,"h":1}
+},
+"rewards-dialog-content-box-right":
+{
+	"frame": {"x":928,"y":631,"w":25,"h":1},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":1},
+	"sourceSize": {"w":25,"h":1}
+},
+"rewards-dialog-content-box-top-left":
+{
+	"frame": {"x":679,"y":1224,"w":25,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":25},
+	"sourceSize": {"w":25,"h":25}
+},
+"rewards-dialog-content-box-top-right":
+{
+	"frame": {"x":708,"y":1224,"w":25,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":25,"h":25},
+	"sourceSize": {"w":25,"h":25}
+},
+"rewards-dialog-content-box-top":
+{
+	"frame": {"x":194,"y":951,"w":1,"h":25},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":25},
+	"sourceSize": {"w":1,"h":25}
+},
+"season-progress-banner-backing-blue-bottom-left":
+{
+	"frame": {"x":283,"y":952,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-blue-bottom-right":
+{
+	"frame": {"x":757,"y":1224,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-blue-bottom":
+{
+	"frame": {"x":593,"y":1234,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-blue-left":
+{
+	"frame": {"x":283,"y":972,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-blue-middle":
+{
+	"frame": {"x":777,"y":1224,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-blue-right":
+{
+	"frame": {"x":613,"y":1234,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-blue-rop-left":
+{
+	"frame": {"x":797,"y":1224,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-blue-top-right":
+{
+	"frame": {"x":367,"y":1217,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-blue-top":
+{
+	"frame": {"x":846,"y":1145,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-green-bottom-left":
+{
+	"frame": {"x":339,"y":1232,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-green-bottom-right":
+{
+	"frame": {"x":898,"y":93,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-green-bottom":
+{
+	"frame": {"x":898,"y":113,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-green-left":
+{
+	"frame": {"x":904,"y":145,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-green-middle":
+{
+	"frame": {"x":1004,"y":1238,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-green-right":
+{
+	"frame": {"x":359,"y":1237,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-green-top-left":
+{
+	"frame": {"x":379,"y":1237,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-green-top-right":
+{
+	"frame": {"x":399,"y":1229,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-green-top":
+{
+	"frame": {"x":419,"y":1229,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-red-bottom-left":
+{
+	"frame": {"x":439,"y":1229,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-red-bottom-right":
+{
+	"frame": {"x":1005,"y":683,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-red-bottom":
+{
+	"frame": {"x":1005,"y":703,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-red-left":
+{
+	"frame": {"x":1005,"y":723,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-red-middle":
+{
+	"frame": {"x":1005,"y":743,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-red-right":
+{
+	"frame": {"x":1005,"y":763,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-red-top-left":
+{
+	"frame": {"x":1005,"y":783,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-red-top-right":
+{
+	"frame": {"x":1005,"y":803,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-backing-red-top":
+{
+	"frame": {"x":1005,"y":823,"w":16,"h":16},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":16,"h":16},
+	"sourceSize": {"w":16,"h":16}
+},
+"season-progress-banner-blue-left":
+{
+	"frame": {"x":143,"y":502,"w":89,"h":211},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":211},
+	"sourceSize": {"w":89,"h":211}
+},
+"season-progress-banner-blue-middle":
+{
+	"frame": {"x":518,"y":187,"w":89,"h":211},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":211},
+	"sourceSize": {"w":89,"h":211}
+},
+"season-progress-banner-blue-right":
+{
+	"frame": {"x":118,"y":736,"w":89,"h":211},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":211},
+	"sourceSize": {"w":89,"h":211}
+},
+"season-progress-banner-green-left":
+{
+	"frame": {"x":211,"y":717,"w":89,"h":211},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":211},
+	"sourceSize": {"w":89,"h":211}
+},
+"season-progress-banner-green-middle":
+{
+	"frame": {"x":304,"y":688,"w":89,"h":211},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":211},
+	"sourceSize": {"w":89,"h":211}
+},
+"season-progress-banner-green-right":
+{
+	"frame": {"x":397,"y":682,"w":89,"h":211},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":211},
+	"sourceSize": {"w":89,"h":211}
+},
+"season-progress-banner-green-vine":
+{
+	"frame": {"x":1,"y":736,"w":113,"h":255},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":113,"h":255},
+	"sourceSize": {"w":114,"h":255}
+},
+"season-progress-banner-red-left":
+{
+	"frame": {"x":490,"y":682,"w":89,"h":211},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":211},
+	"sourceSize": {"w":89,"h":211}
+},
+"season-progress-banner-red-middle":
+{
+	"frame": {"x":520,"y":402,"w":89,"h":211},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":211},
+	"sourceSize": {"w":89,"h":211}
+},
+"season-progress-banner-red-right":
+{
+	"frame": {"x":885,"y":640,"w":89,"h":211},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":89,"h":211},
+	"sourceSize": {"w":89,"h":211}
+},
+"season-progress-brick":
+{
+	"frame": {"x":1,"y":995,"w":99,"h":207},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":4,"w":99,"h":207},
+	"sourceSize": {"w":99,"h":211}
+},
+"season-progress-leaderboard-frame-left":
+{
+	"frame": {"x":928,"y":307,"w":71,"h":115},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":14,"y":9,"w":71,"h":115},
+	"sourceSize": {"w":85,"h":124}
+},
+"season-progress-leaderboard-frame-middle":
+{
+	"frame": {"x":926,"y":221,"w":85,"h":82},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":42,"w":85,"h":82},
+	"sourceSize": {"w":85,"h":124}
+},
+"season-progress-leaderboard-frame-right":
+{
+	"frame": {"x":928,"y":426,"w":71,"h":115},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":9,"w":71,"h":115},
+	"sourceSize": {"w":85,"h":124}
+},
+"season-progress-leaderboard-frame-toppiece":
+{
+	"frame": {"x":718,"y":1064,"w":124,"h":72},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":124,"h":72},
+	"sourceSize": {"w":124,"h":72}
+},
+"season-progress-progressbar-fill-left":
+{
+	"frame": {"x":1008,"y":1124,"w":15,"h":62},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":6,"w":15,"h":62},
+	"sourceSize": {"w":23,"h":74}
+},
+"season-progress-progressbar-fill-middle":
+{
+	"frame": {"x":978,"y":787,"w":23,"h":62},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":6,"w":23,"h":62},
+	"sourceSize": {"w":23,"h":74}
+},
+"season-progress-progressbar-fill-right":
+{
+	"frame": {"x":1008,"y":307,"w":15,"h":62},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":6,"w":15,"h":62},
+	"sourceSize": {"w":23,"h":74}
+},
+"season-progress-progressbar-line-two":
+{
+	"frame": {"x":718,"y":997,"w":4,"h":60},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":4,"h":60},
+	"sourceSize": {"w":4,"h":60}
+},
+"season-progress-progressbar-notch-large":
+{
+	"frame": {"x":265,"y":1205,"w":31,"h":18},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":31,"h":18},
+	"sourceSize": {"w":31,"h":19}
+},
+"season-progress-progressbar-notch-small":
+{
+	"frame": {"x":979,"y":1238,"w":21,"h":13},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":21,"h":13},
+	"sourceSize": {"w":21,"h":13}
+},
+"season-progress-progressbar-track-left":
+{
+	"frame": {"x":978,"y":631,"w":23,"h":74},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":23,"h":74},
+	"sourceSize": {"w":23,"h":74}
+},
+"season-progress-progressbar-track-middle":
+{
+	"frame": {"x":978,"y":709,"w":23,"h":74},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":23,"h":74},
+	"sourceSize": {"w":23,"h":74}
+},
+"season-progress-progressbar-track-right":
+{
+	"frame": {"x":367,"y":1139,"w":23,"h":74},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":23,"h":74},
+	"sourceSize": {"w":23,"h":74}
+},
+"season-progress-seasonreward-frame-left":
+{
+	"frame": {"x":104,"y":995,"w":85,"h":124},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":85,"h":124},
+	"sourceSize": {"w":85,"h":124}
+},
+"season-progress-seasonreward-frame-middle":
+{
+	"frame": {"x":928,"y":545,"w":85,"h":82},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":42,"w":85,"h":82},
+	"sourceSize": {"w":85,"h":124}
+},
+"season-progress-seasonreward-frame-right":
+{
+	"frame": {"x":926,"y":93,"w":85,"h":124},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":85,"h":124},
+	"sourceSize": {"w":85,"h":124}
+},
+"season-progress-seasonreward-frame-toppiece":
+{
+	"frame": {"x":397,"y":897,"w":175,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":175,"h":80},
+	"sourceSize": {"w":175,"h":80}
+},
+"season-progress-titlebar-left":
+{
+	"frame": {"x":198,"y":1056,"w":98,"h":75},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":98,"h":75},
+	"sourceSize": {"w":98,"h":75}
+},
+"season-progress-titlebar-middle":
+{
+	"frame": {"x":198,"y":1135,"w":98,"h":66},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":0,"w":98,"h":66},
+	"sourceSize": {"w":98,"h":75}
+},
+"season-progress-titlebar-right":
+{
+	"frame": {"x":300,"y":1060,"w":98,"h":75},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":98,"h":75},
+	"sourceSize": {"w":98,"h":75}
+},
+"season-rewards-title-deco":
+{
+	"frame": {"x":530,"y":997,"w":133,"h":41},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":133,"h":41},
+	"sourceSize": {"w":133,"h":41}
+},
+"season-rewards-title-left":
+{
+	"frame": {"x":730,"y":949,"w":135,"h":111},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":135,"h":111},
+	"sourceSize": {"w":135,"h":111}
+},
+"season-rewards-title-middle":
+{
+	"frame": {"x":193,"y":1064,"w":1,"h":99},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":7,"w":1,"h":99},
+	"sourceSize": {"w":1,"h":111}
+},
+"season-rewards-title-right":
+{
+	"frame": {"x":869,"y":1056,"w":135,"h":111},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":135,"h":111},
+	"sourceSize": {"w":135,"h":111}
+},
+"tab-aged-bone-active-left":
+{
+	"frame": {"x":1008,"y":1,"w":15,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":15,"h":64},
+	"sourceSize": {"w":15,"h":64}
+},
+"tab-aged-bone-active-middle":
+{
+	"frame": {"x":653,"y":1042,"w":1,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":64},
+	"sourceSize": {"w":1,"h":64}
+},
+"tab-aged-bone-active-right":
+{
+	"frame": {"x":1008,"y":1056,"w":15,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":15,"h":64},
+	"sourceSize": {"w":15,"h":64}
+},
+"tab-aged-bone-hover-left":
+{
+	"frame": {"x":1008,"y":373,"w":15,"h":54},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":15,"h":54},
+	"sourceSize": {"w":15,"h":54}
+},
+"tab-aged-bone-hover-middle":
+{
+	"frame": {"x":875,"y":795,"w":1,"h":54},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":54},
+	"sourceSize": {"w":1,"h":54}
+},
+"tab-aged-bone-hover-right":
+{
+	"frame": {"x":1008,"y":431,"w":15,"h":54},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":15,"h":54},
+	"sourceSize": {"w":15,"h":54}
+},
+"tab-aged-bone-inactive-left":
+{
+	"frame": {"x":358,"y":128,"w":15,"h":54},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":15,"h":54},
+	"sourceSize": {"w":15,"h":54}
+},
+"tab-aged-bone-inactive-middle":
+{
+	"frame": {"x":880,"y":795,"w":1,"h":54},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1,"h":54},
+	"sourceSize": {"w":1,"h":54}
+},
+"tab-aged-bone-inactive-right":
+{
+	"frame": {"x":846,"y":1064,"w":15,"h":54},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":15,"h":54},
+	"sourceSize": {"w":15,"h":54}
+},
+"trophy":
+{
+	"frame": {"x":908,"y":1,"w":96,"h":88},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":6,"w":96,"h":88},
+	"sourceSize": {"w":100,"h":100}
+},
+"win-loss-backing-cover":
+{
+	"frame": {"x":1,"y":1,"w":375,"h":123},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":375,"h":123},
+	"sourceSize": {"w":375,"h":123}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "ui-battle-arena.png",
+	"format": "RGBA8888",
+	"size": {"w":1024,"h":1259},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:2f38ea4609fb7aa2cf82bd7316ad5d7c:e8a3fcfe3fb4ed72f890aaba83cd9472:ee73e57bfafc4eab3a27a4c817a1c336$"
+}
+}

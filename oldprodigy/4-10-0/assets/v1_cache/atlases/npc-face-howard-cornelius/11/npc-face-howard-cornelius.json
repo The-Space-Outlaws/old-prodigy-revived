@@ -1,0 +1,20 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":2,"y":2,"w":200,"h":200},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":200,"h":200},
+	"sourceSize": {"w":200,"h":200}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-howard-cornelius.png",
+	"format": "RGBA5555",
+	"size": {"w":204,"h":204},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:8f3754f1dcd842a79b0e042f33ea3d4a:420e2fcb6636a014ba327396e48d6611:56db809a7e1aa31e3b8b36d61c91a214$"
+}
+}

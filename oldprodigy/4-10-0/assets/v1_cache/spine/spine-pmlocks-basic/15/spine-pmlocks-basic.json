@@ -1,0 +1,191 @@
+{
+    "skeleton": {
+        "hash": "it4BthW9Wm7zkWE0z2JZXGu7pI4",
+        "spine": "3.8.82",
+        "images": "./images/",
+        "audio": ""
+    },
+    "bones": [
+        {
+            "name": "root"
+        },
+        {
+            "name": "orb1",
+            "parent": "root",
+            "length": 38.71,
+            "rotation": 90,
+            "scaleX": 1.9,
+            "scaleY": 1.9
+        },
+        {
+            "name": "locks",
+            "parent": "root",
+            "length": 209.61
+        },
+        {
+            "name": "lock-glow",
+            "parent": "root",
+            "length": 97.19
+        }
+    ],
+    "slots": [
+        {
+            "name": "orb1",
+            "bone": "orb1"
+        },
+        {
+            "name": "lock-glow",
+            "bone": "lock-glow"
+        },
+        {
+            "name": "locks",
+            "bone": "locks"
+        }
+    ],
+    "skins": [
+        {
+            "name": "default",
+            "attachments": {
+                "lock-glow": {
+                    "pmlock-fullturn-glow": {
+                        "width": 300,
+                        "height": 300
+                    },
+                    "pmlock-glow": {
+                        "width": 300,
+                        "height": 300
+                    },
+                    "pmlock-halfturn-glow": {
+                        "width": 300,
+                        "height": 300
+                    }
+                },
+                "locks": {
+                    "pmlock": {
+                        "width": 78,
+                        "height": 99
+                    },
+                    "pmlock-fullturn": {
+                        "width": 72,
+                        "height": 108
+                    },
+                    "pmlock-halfturn": {
+                        "width": 80,
+                        "height": 102
+                    }
+                },
+                "orb1": {
+                    "orb1": {
+                        "rotation": -90,
+                        "width": 18,
+                        "height": 18
+                    }
+                }
+            }
+        }
+    ],
+    "animations": {
+        "lock-fullturn": {
+            "slots": {
+                "lock-glow": {
+                    "color": [
+                        {
+                            "time": 0,
+                            "color": "ffffff64"
+                        },
+                        {
+                            "time": 0.6333,
+                            "color": "ffffffff"
+                        },
+                        {
+                            "time": 1.2667,
+                            "color": "ffffff64"
+                        }
+                    ],
+                    "attachment": [
+                        {
+                            "time": 0,
+                            "name": "pmlock-fullturn-glow"
+                        }
+                    ]
+                },
+                "locks": {
+                    "attachment": [
+                        {
+                            "time": 0,
+                            "name": "pmlock-fullturn"
+                        }
+                    ]
+                }
+            }
+        },
+        "lock-halfturn": {
+            "slots": {
+                "lock-glow": {
+                    "color": [
+                        {
+                            "time": 0,
+                            "color": "ffffff64"
+                        },
+                        {
+                            "time": 0.6333,
+                            "color": "ffffffff"
+                        },
+                        {
+                            "time": 1.2667,
+                            "color": "ffffff64"
+                        }
+                    ],
+                    "attachment": [
+                        {
+                            "time": 0,
+                            "name": "pmlock-halfturn-glow"
+                        }
+                    ]
+                },
+                "locks": {
+                    "attachment": [
+                        {
+                            "time": 0,
+                            "name": "pmlock-halfturn"
+                        }
+                    ]
+                }
+            }
+        },
+        "lock-straight": {
+            "slots": {
+                "lock-glow": {
+                    "color": [
+                        {
+                            "time": 0,
+                            "color": "ffffff63"
+                        },
+                        {
+                            "time": 0.6333,
+                            "color": "ffffffff"
+                        },
+                        {
+                            "time": 1.2667,
+                            "color": "ffffff64"
+                        }
+                    ],
+                    "attachment": [
+                        {
+                            "time": 0,
+                            "name": "pmlock-glow"
+                        }
+                    ]
+                },
+                "locks": {
+                    "attachment": [
+                        {
+                            "time": 0,
+                            "name": "pmlock"
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,52 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":2,"y":2,"w":216,"h":182},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":216,"h":182},
+	"sourceSize": {"w":216,"h":182}
+},
+"face_1":
+{
+	"frame": {"x":2,"y":186,"w":216,"h":182},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":216,"h":182},
+	"sourceSize": {"w":216,"h":182}
+},
+"face_2":
+{
+	"frame": {"x":2,"y":370,"w":216,"h":182},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":216,"h":182},
+	"sourceSize": {"w":216,"h":182}
+},
+"face_3":
+{
+	"frame": {"x":2,"y":554,"w":216,"h":182},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":216,"h":182},
+	"sourceSize": {"w":216,"h":182}
+},
+"face_4":
+{
+	"frame": {"x":2,"y":738,"w":216,"h":182},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":216,"h":182},
+	"sourceSize": {"w":216,"h":182}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-slime-guard.png",
+	"format": "RGBA5555",
+	"size": {"w":220,"h":922},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:2766eedf9ddf11d7875cf44b8bcb66e8:d3b2bf1ee2fe113b4eb18fd778255500:ac6448f9bc1cd0a38df577a47be42a02$"
+}
+}

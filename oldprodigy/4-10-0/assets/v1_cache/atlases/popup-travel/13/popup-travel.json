@@ -1,0 +1,36 @@
+{"frames": {
+
+"popup-travel-dinodig":
+{
+	"frame": {"x":1,"y":1,"w":464,"h":258},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":464,"h":258},
+	"sourceSize": {"w":464,"h":258}
+},
+"popup-travel-home":
+{
+	"frame": {"x":1,"y":261,"w":464,"h":258},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":464,"h":258},
+	"sourceSize": {"w":464,"h":258}
+},
+"popup-travel-lamplight":
+{
+	"frame": {"x":1,"y":521,"w":464,"h":258},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":464,"h":258},
+	"sourceSize": {"w":464,"h":258}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "popup-travel.png",
+	"format": "RGBA5551",
+	"size": {"w":466,"h":780},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:a384d121b3653c11dfae555168d62d79:dd65f000525417773f39d60c797f4cae:0b99715ac63f8a4d72faf983d41f9b37$"
+}
+}

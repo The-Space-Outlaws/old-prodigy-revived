@@ -1,0 +1,60 @@
+{"frames": {
+
+"body_0":
+{
+	"frame": {"x":100,"y":2,"w":86,"h":59},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":86,"h":59},
+	"sourceSize": {"w":86,"h":59}
+},
+"body_1":
+{
+	"frame": {"x":100,"y":63,"w":86,"h":59},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":86,"h":59},
+	"sourceSize": {"w":86,"h":59}
+},
+"body_2":
+{
+	"frame": {"x":100,"y":124,"w":86,"h":59},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":86,"h":59},
+	"sourceSize": {"w":86,"h":59}
+},
+"head_0":
+{
+	"frame": {"x":2,"y":2,"w":96,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":96,"h":64},
+	"sourceSize": {"w":96,"h":64}
+},
+"head_1":
+{
+	"frame": {"x":2,"y":68,"w":96,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":96,"h":64},
+	"sourceSize": {"w":96,"h":64}
+},
+"head_2":
+{
+	"frame": {"x":2,"y":134,"w":96,"h":64},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":96,"h":64},
+	"sourceSize": {"w":96,"h":64}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-sprite-broccolina.png",
+	"format": "RGBA5555",
+	"size": {"w":188,"h":200},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:87075e798b856598aae6d004b3cd5e19:fed1e6ec64a2480440fdf79196865644:1afaccb41c851b7c1fb40c66edb7f313$"
+}
+}

@@ -1,0 +1,28 @@
+{"frames": {
+
+"face_0":
+{
+	"frame": {"x":189,"y":1,"w":196,"h":173},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":2,"y":27,"w":196,"h":173},
+	"sourceSize": {"w":200,"h":200}
+},
+"face_1":
+{
+	"frame": {"x":1,"y":1,"w":186,"h":181},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":19,"w":186,"h":181},
+	"sourceSize": {"w":200,"h":200}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-face-koi.png",
+	"format": "RGBA5551",
+	"size": {"w":386,"h":183},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:4376a3c8d74df21a4a3031760a382f2e:c65c1213aabf436d5382e2ca5bc9c8da:6021ca9ba87cadf2324e0733a956cce0$"
+}
+}

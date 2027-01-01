@@ -1,0 +1,124 @@
+{"frames": {
+
+"face-0":
+{
+	"frame": {"x":50,"y":24,"w":34,"h":29},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":29},
+	"sourceSize": {"w":34,"h":29}
+},
+"face-1":
+{
+	"frame": {"x":2,"y":55,"w":34,"h":29},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":29},
+	"sourceSize": {"w":34,"h":29}
+},
+"face-2":
+{
+	"frame": {"x":38,"y":55,"w":34,"h":29},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":34,"h":29},
+	"sourceSize": {"w":34,"h":29}
+},
+"feet":
+{
+	"frame": {"x":2,"y":93,"w":71,"h":19},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":71,"h":19},
+	"sourceSize": {"w":71,"h":19}
+},
+"hand-l-0":
+{
+	"frame": {"x":2,"y":2,"w":21,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":21,"h":20},
+	"sourceSize": {"w":21,"h":20}
+},
+"hand-l-1":
+{
+	"frame": {"x":48,"y":2,"w":21,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":21,"h":20},
+	"sourceSize": {"w":21,"h":20}
+},
+"hand-l-2":
+{
+	"frame": {"x":25,"y":2,"w":21,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":21,"h":20},
+	"sourceSize": {"w":21,"h":20}
+},
+"hand-r-0":
+{
+	"frame": {"x":26,"y":24,"w":22,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":22,"h":20},
+	"sourceSize": {"w":22,"h":20}
+},
+"hand-r-1":
+{
+	"frame": {"x":2,"y":24,"w":22,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":22,"h":20},
+	"sourceSize": {"w":22,"h":20}
+},
+"hand-r-2":
+{
+	"frame": {"x":71,"y":2,"w":22,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":22,"h":20},
+	"sourceSize": {"w":22,"h":20}
+},
+"head-0":
+{
+	"frame": {"x":2,"y":252,"w":101,"h":67},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":101,"h":67},
+	"sourceSize": {"w":101,"h":67}
+},
+"head-1":
+{
+	"frame": {"x":2,"y":114,"w":101,"h":67},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":101,"h":67},
+	"sourceSize": {"w":101,"h":67}
+},
+"head-2":
+{
+	"frame": {"x":2,"y":183,"w":101,"h":67},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":101,"h":67},
+	"sourceSize": {"w":101,"h":67}
+},
+"torso":
+{
+	"frame": {"x":74,"y":55,"w":41,"h":36},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":41,"h":36},
+	"sourceSize": {"w":41,"h":36}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "npc-sprite-pippet.png",
+	"format": "RGBA5555",
+	"size": {"w":117,"h":321},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:6288c03005ea2f2f0f116b11eaabdb01:3e6949b5dfbdca9bf514c7058f6f07ea:85f7b8ce57d2bd0618663a3d78fc0a9f$"
+}
+}

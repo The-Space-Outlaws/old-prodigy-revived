@@ -1,0 +1,36 @@
+{"frames": {
+
+"bracer-pile-l":
+{
+	"frame": {"x":1,"y":135,"w":72,"h":40},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":154,"y":109,"w":72,"h":40},
+	"sourceSize": {"w":226,"h":163}
+},
+"bracer-pile-r":
+{
+	"frame": {"x":1,"y":83,"w":77,"h":50},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":0,"y":113,"w":77,"h":50},
+	"sourceSize": {"w":226,"h":163}
+},
+"purple-cloud":
+{
+	"frame": {"x":1,"y":1,"w":80,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":80,"h":80},
+	"sourceSize": {"w":80,"h":80}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "boss-aspen-extras.png",
+	"format": "RGBA5551",
+	"size": {"w":82,"h":176},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:080e30826b50cd1d699c26d2ead4293d:f52813350fdaaff4d9ef528821188c48:2cff635d59967f9ff919fb6ef349c798$"
+}
+}

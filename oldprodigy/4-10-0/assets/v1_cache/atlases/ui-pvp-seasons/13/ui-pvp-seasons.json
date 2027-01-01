@@ -1,0 +1,44 @@
+{"frames": {
+
+"find-challenger-button":
+{
+	"frame": {"x":517,"y":1,"w":270,"h":148},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":270,"h":148},
+	"sourceSize": {"w":270,"h":148}
+},
+"pvp-shield":
+{
+	"frame": {"x":791,"y":1,"w":199,"h":148},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":199,"h":148},
+	"sourceSize": {"w":199,"h":148}
+},
+"season-details-banner":
+{
+	"frame": {"x":1,"y":1,"w":512,"h":196},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":512,"h":196},
+	"sourceSize": {"w":512,"h":196}
+},
+"view-season-prizes":
+{
+	"frame": {"x":517,"y":153,"w":258,"h":44},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":258,"h":44},
+	"sourceSize": {"w":258,"h":44}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "ui-pvp-seasons.png",
+	"format": "RGBA5555",
+	"size": {"w":991,"h":198},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:0090257bb5de3d11c0f94d0b2a1a27ed:878981af49f309d969ca8c1311f7788f:7abf473ed8907ccbdea30cd9e0071341$"
+}
+}
