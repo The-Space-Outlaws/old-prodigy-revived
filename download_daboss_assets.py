@@ -258,10 +258,29 @@ def _game_data_config(js_path: Path, src: str) -> tuple[str | None, str | None]:
     return data_path, str(data_version) if data_version is not None else None
 
 
+def _local_game_data_url(js_path: Path) -> str | None:
+    version_dir = js_path.parent.parent
+    candidates = sorted(
+        (version_dir / "assets" / "data" / "production").glob("*/data.json"),
+        key=lambda p: int(p.parent.name) if p.parent.name.isdigit() else -1,
+        reverse=True,
+    )
+    if candidates:
+        return str(candidates[0].resolve())
+    return None
+
+
 def _asset_folder(src: str, entries: dict[str, dict]) -> str:
     match = re.search(r"\bASSET_FOLDER\s*(?:=|:)\s*[\"']([^\"']+)[\"']", src)
     if match:
         return match.group(1).strip("/")
+
+    runtime_root = re.search(
+        r'["\'](v1(?:_cache)?)/(?:atlases|audio|bitmap-fonts|single-images|spine)/',
+        src,
+    )
+    if runtime_root:
+        return runtime_root.group(1)
 
     roots = [
         fields["base"].strip("/").split("/", 1)[0]
@@ -284,6 +303,9 @@ def _game_data_values(config: object) -> dict[str, str]:
 
 
 def _get_json(url: str) -> object:
+    path = Path(url)
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
     with _session().get(url, timeout=(15, 90)) as response:
         if response.status_code != 200:
             raise RuntimeError(f"HTTP {response.status_code} for {url}")
@@ -299,6 +321,17 @@ def _runtime_game_data_url(
 ) -> str | None:
     if data_url:
         return data_url
+    local_url = _local_game_data_url(js_path)
+    if local_url:
+        return local_url
+
+    for asset_id, fields in entries.items():
+        if asset_id not in {"game-data", "gameData"}:
+            continue
+        full_url = fields.get("fullURL", "")
+        if "/game/items/" in full_url:
+            return full_url.rstrip("/") + f"/{environment}/items.json"
+
     for asset_id, fields in entries.items():
         if asset_id in {"game-data", "gameData"} and fields.get("fullURL"):
             full_url = fields["fullURL"]
@@ -309,6 +342,10 @@ def _runtime_game_data_url(
                 return full_url
 
     data_path, data_version = _game_data_config(js_path, src)
+    if not data_path and not re.search(
+        r"\bgetDataURI\s*(?:=|:)", src
+    ):
+        return None
     fallback_data_config = bool(
         data_path
         and environment == "production"
@@ -326,26 +363,44 @@ def _runtime_game_data_url(
         return None
 
     method = re.search(
-        r"getDataURI\s*=\s*function[^{}]*\{(?P<body>[^{}]{0,800})\}",
-        src,
-    ) or re.search(
-        r"getDataURI\s*:\s*function[^{}]*\{(?P<body>[^{}]{0,800})\}",
+        r"(?:getDataURI\s*=\s*function|getDataURI\s*:\s*function|"
+        r"prototype\.getDataURI\s*=\s*function)"
+        r"[^{}]*\{(?P<body>[^{}]{0,800})\}",
         src,
     )
     method_text = method.group("body") if method else ""
-    versioned = bool(
-        data_version
-        and "gameDataVersion" in method_text
-        and ("data.json" in method_text or "getURI" in method_text)
+    uri_helper = re.search(
+        r"(?:getURI\s*=\s*function|getURI\s*:\s*function|"
+        r"[\w$]+\.getURI\s*=\s*function)"
+        r"[^{}]*\{(?P<body>[^{}]{0,800})\}",
+        src,
     )
+    helper_text = uri_helper.group("body") if uri_helper else ""
     path = data_path.rstrip("/") + "/"
-    if versioned and not path.rstrip("/").endswith("/" + data_version):
+    if not data_version:
+        return path + "data.json"
+
+    if ".json?v=" in helper_text or re.search(
+        r'\.json["\']?\s*\+\s*["\']\?v=', helper_text
+    ):
+        return f"{path}data.json?v={data_version}"
+
+    versioned_path = bool(
+        re.search(r"gameDataVersion|GameDataVersion", method_text)
+        and "data.json" in method_text
+    )
+    if versioned_path and not path.rstrip("/").endswith("/" + data_version):
         path += data_version.strip("/") + "/"
     return path + "data.json"
 
 
 def _data_asset_entries(data: object) -> dict[str, dict]:
     """Translate item records in game-data.json into loader asset descriptors."""
+    if isinstance(data, list) and len(data) == 1 and isinstance(data[0], str):
+        try:
+            data = json.loads(data[0])
+        except json.JSONDecodeError as exc:
+            raise ValueError("nested game data JSON string is invalid") from exc
     if not isinstance(data, dict):
         raise ValueError("game data JSON must be an object")
 
@@ -383,6 +438,8 @@ def _data_asset_entries(data: object) -> dict[str, dict]:
             version = (
                 default_asset.get("v", 1)
                 if isinstance(default_asset, dict)
+                else metadata.get("vIcon", 1)
+                if isinstance(metadata, dict)
                 else 1
             )
 
@@ -398,19 +455,40 @@ def _data_asset_entries(data: object) -> dict[str, dict]:
                     "v": str(version),
                 }
 
-            if isinstance(assets, dict) and filename and item_id is not None:
+            if isinstance(assets, dict) and item_id is not None:
                 for style, descriptor in assets.items():
                     if not isinstance(descriptor, dict):
                         continue
                     kind = descriptor.get("type")
                     if not kind:
                         continue
+                    if kind.lower() not in normalized_asset_types:
+                        continue
                     asset_id = f"{style}-{category}-{item_id}"
                     fields = dict(descriptor)
                     fields.setdefault("type", kind)
-                    fields.setdefault("filename", str(filename))
-                    fields.setdefault("v", str(version))
+                    descriptor_version = descriptor.get("v")
+                    if descriptor_version is not None:
+                        fields.setdefault("v", str(descriptor_version))
+                    else:
+                        fields.setdefault("v", str(metadata.get("vIcon", version)))
+                    if kind.lower() in {"spine", "atlas", "singleimage", "spritesheet"}:
+                        if descriptor.get("filename"):
+                            fields["filename"] = descriptor["filename"]
+                        elif kind.lower() == "atlas" and descriptor.get("key"):
+                            fields["key"] = descriptor["key"]
+                        elif filename:
+                            fields["filename"] = str(filename)
+                        else:
+                            fields["filename"] = asset_id
                     entries[asset_id] = fields
+
+                    runtime_prefix = style
+                    if normalized_category in {"boss", "pet", "mount", "outfit"}:
+                        entries[f"{runtime_prefix}-{normalized_category}-{item_id}"] = dict(fields)
+
+                    if normalized_category == "boss" and style == "default":
+                        entries[f"boss-{item_id}"] = dict(fields)
 
             if (
                 normalized_category in {"outfit", "pet", "mount"}
@@ -826,6 +904,18 @@ def _literal_asset_entries(src: str) -> dict[str, dict]:
 _thread_local = threading.local()
 
 
+def _alternate_asset_urls(url: str) -> list[str]:
+    alternates: list[str] = []
+    for from_root, to_root in (
+        ("v1_cache/", "v1/"),
+        ("v1/", "v1_cache/"),
+    ):
+        alternate = url.replace(from_root, to_root, 1)
+        if alternate != url:
+            alternates.append(alternate)
+    return alternates
+
+
 def _session() -> requests.Session:
     s = getattr(_thread_local, "session", None)
     if s is None:
@@ -909,27 +999,52 @@ def download_one(
     target.parent.mkdir(parents=True, exist_ok=True)
     part = target.with_name(target.name + ".part")
 
-    try:
-        with _session().get(job["url"], stream=True, timeout=(15, 90)) as resp:
-            if resp.status_code != 200:
-                raise RuntimeError(f"HTTP {resp.status_code}")
-            expected = resp.headers.get("Content-Length")
-            encoded = resp.headers.get("Content-Encoding")
-            written = 0
-            with part.open("wb") as fh:
-                for chunk in resp.iter_content(chunk_size=1 << 16):
-                    if chunk:
-                        fh.write(chunk)
-                        written += len(chunk)
-            # Content-Length describes the wire body; requests transparently
-            # decompresses gzip/br, so only compare when nothing was encoded.
-            if expected is not None and expected.isdigit() and not encoded and written != int(expected):
-                raise RuntimeError(f"short read: {written}/{expected} bytes")
-        os.replace(part, target)
-    except Exception as exc:  # noqa: BLE001 - report and continue with the rest
+    urls = [job["url"]] + _alternate_asset_urls(job["url"])
+    last_error: Exception | None = None
+    downloaded_url = job["url"]
+    for download_url in urls:
         part.unlink(missing_ok=True)
-        result["error"] = str(exc)
+        try:
+            with _session().get(download_url, stream=True, timeout=(15, 90)) as resp:
+                if resp.status_code != 200:
+                    raise RuntimeError(
+                        f"HTTP {resp.status_code}" + (
+                            f" ({download_url})"
+                            if download_url != job["url"]
+                            else ""
+                        )
+                    )
+                expected = resp.headers.get("Content-Length")
+                encoded = resp.headers.get("Content-Encoding")
+                written = 0
+                with part.open("wb") as fh:
+                    for chunk in resp.iter_content(chunk_size=1 << 16):
+                        if chunk:
+                            fh.write(chunk)
+                            written += len(chunk)
+                # Content-Length describes the wire body; requests
+                # transparently decompresses gzip/br.
+                if (
+                    expected is not None
+                    and expected.isdigit()
+                    and not encoded
+                    and written != int(expected)
+                ):
+                    raise RuntimeError(
+                        f"short read: {written}/{expected} bytes"
+                    )
+            os.replace(part, target)
+            downloaded_url = download_url
+            last_error = None
+            break
+        except Exception as exc:  # noqa: BLE001 - try alternate roots, then report
+            last_error = exc
+    if last_error is not None:
+        part.unlink(missing_ok=True)
+        result["error"] = str(last_error)
         return result
+    if downloaded_url != job["url"]:
+        result["url"] = downloaded_url
 
     if verify:
         ok, why = _verify_file(target)
@@ -1060,9 +1175,30 @@ def main() -> int:
             js_path, js_source, entries, args.environment, args.data_url
         )
         if data_url:
+            if data_url.startswith(("http://", "https://")):
+                game_data_entry = dict(entries.get("game-data", {}))
+                game_data_entry.update(
+                    {"type": "json", "base": "", "fullURL": data_url}
+                )
+                entries["game-data"] = game_data_entry
+            else:
+                entries.pop("game-data", None)
             data_catalog = _get_json(data_url)
             data_entries = _data_asset_entries(data_catalog)
             dynamic_asset_count = len(data_entries)
+            entries.update(data_entries)
+            if not args.types:
+                want_types = {
+                    fields["type"]
+                    for fields in entries.values()
+                    if fields.get("type")
+                }
+            jobs, problems = build_jobs(
+                assets_location,
+                entries,
+                want_types,
+                asset_folder=asset_folder,
+            )
             data_jobs, data_problems = build_jobs(
                 assets_location,
                 data_entries,
@@ -1075,11 +1211,11 @@ def main() -> int:
                 {"json"},
                 asset_folder=asset_folder,
             )
-            jobs.extend(data_jobs)
-            jobs.extend(catalog_job)
             problems.extend(data_problems)
-            problems.extend(catalog_problems)
-        elif "getDataURI" in js_source:
+            if data_url.startswith(("http://", "https://")):
+                jobs.extend(catalog_job)
+                problems.extend(catalog_problems)
+        elif re.search(r"\bgetDataURI\s*(?:=|:)", js_source):
             problems.append(
                 "game data catalog URL could not be resolved; use --data-url to provide it"
             )
@@ -1121,6 +1257,8 @@ def main() -> int:
         "version": args.version,
         "source": str(js_path),
         "assets_location": assets_location,
+        "environment": args.environment,
+        "game_data_url": data_url,
         "files": jobs,
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -1160,7 +1298,15 @@ def main() -> int:
     if failures:
         failed_path = out_dir / "failed.txt"
         failed_path.write_text(
-            "\n".join(f"{f['url']}\t{f['error']}" for f in failures) + "\n",
+            "asset\ttype\tpath\turl\terror\n"
+            + "\n".join(
+                "\t".join(
+                    str(f.get(field, "")).replace("\t", " ").replace("\n", " ")
+                    for field in ("asset", "type", "path", "url", "error")
+                )
+                for f in failures
+            )
+            + "\n",
             encoding="utf-8",
         )
 
