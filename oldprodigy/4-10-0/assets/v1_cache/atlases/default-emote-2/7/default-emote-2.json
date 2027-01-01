@@ -1,0 +1,20 @@
+{"frames": {
+
+"smarmy2":
+{
+	"frame": {"x":0,"y":0,"w":41,"h":21},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":41,"h":21},
+	"sourceSize": {"w":41,"h":21}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "default-emote-2.png",
+	"format": "RGBA8888",
+	"size": {"w":41,"h":21},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:d9c6679e6111ff61e72b4350f0bc0c14:c71bbe3e912b567a76a15e5be3d974b2:aeaae94df1b68e4e7e62762c3079d1d4$"
+}
+}

@@ -1,0 +1,28 @@
+{"frames": {
+
+"crying5":
+{
+	"frame": {"x":0,"y":0,"w":37,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":37,"h":20},
+	"sourceSize": {"w":37,"h":20}
+},
+"crying5b":
+{
+	"frame": {"x":37,"y":0,"w":37,"h":20},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":37,"h":20},
+	"sourceSize": {"w":37,"h":20}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "default-emote-5.png",
+	"format": "RGBA8888",
+	"size": {"w":74,"h":20},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:19f47c496f7699ac1789dbaa8f982e8d:e68630dd7d45308b3305965b6910b87a:c4b77b64dc488cec6b0b9338a984f0d4$"
+}
+}

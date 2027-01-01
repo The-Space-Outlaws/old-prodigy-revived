@@ -1,0 +1,76 @@
+{"frames": {
+
+"leftArm_0":
+{
+	"frame": {"x":47,"y":78,"w":23,"h":28},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":7,"w":23,"h":28},
+	"sourceSize": {"w":32,"h":40}
+},
+"legs_0":
+{
+	"frame": {"x":2,"y":78,"w":41,"h":32},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":8,"y":3,"w":41,"h":32},
+	"sourceSize": {"w":56,"h":38}
+},
+"legs_1":
+{
+	"frame": {"x":2,"y":2,"w":48,"h":32},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":3,"w":48,"h":32},
+	"sourceSize": {"w":56,"h":38}
+},
+"legs_2":
+{
+	"frame": {"x":54,"y":2,"w":36,"h":30},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":9,"y":5,"w":36,"h":30},
+	"sourceSize": {"w":56,"h":38}
+},
+"legs_3":
+{
+	"frame": {"x":48,"y":38,"w":26,"h":34},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":15,"y":1,"w":26,"h":34},
+	"sourceSize": {"w":56,"h":38}
+},
+"legs_4":
+{
+	"frame": {"x":74,"y":76,"w":28,"h":33},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":14,"y":2,"w":28,"h":33},
+	"sourceSize": {"w":56,"h":38}
+},
+"outfit":
+{
+	"frame": {"x":2,"y":38,"w":42,"h":36},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":38,"y":14,"w":42,"h":36},
+	"sourceSize": {"w":96,"h":64}
+},
+"rightArm_0":
+{
+	"frame": {"x":78,"y":36,"w":24,"h":33},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":4,"y":4,"w":24,"h":33},
+	"sourceSize": {"w":32,"h":40}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "male-outfit-83.png",
+	"format": "RGBA5551",
+	"size": {"w":104,"h":112},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:4b03032333ca9c42e4313edb60ddb159:18f179243d01110ea66c3032a49086eb:044fcf7355dea9d1a3bf6eb09641bc2c$"
+}
+}

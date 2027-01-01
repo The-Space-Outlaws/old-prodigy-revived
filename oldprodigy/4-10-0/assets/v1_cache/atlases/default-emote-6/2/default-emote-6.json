@@ -1,0 +1,30 @@
+{"frames": {
+
+"heart6eyes":
+{
+	"frame": {"x":0,"y":0,"w":40,"h":28},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":40,"h":28},
+	"sourceSize": {"w":40,"h":28},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"heart6eyesb":
+{
+	"frame": {"x":40,"y":0,"w":40,"h":28},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":40,"h":28},
+	"sourceSize": {"w":40,"h":28},
+	"pivot": {"x":0.5,"y":0.5}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "default-emote-6.png",
+	"format": "RGBA8888",
+	"size": {"w":80,"h":28},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:b07e0338594a51a4b091e99ad009fcfd:705926613076e13a0cba74bc3771f215:e378b6c7b1b97294aaf8b662cb8b513c$"
+}
+}

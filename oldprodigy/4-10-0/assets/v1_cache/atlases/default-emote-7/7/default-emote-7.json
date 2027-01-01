@@ -1,0 +1,28 @@
+{"frames": {
+
+"starryeye7":
+{
+	"frame": {"x":0,"y":0,"w":61,"h":28},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":61,"h":28},
+	"sourceSize": {"w":61,"h":28}
+},
+"starryeye7b":
+{
+	"frame": {"x":61,"y":0,"w":61,"h":28},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":61,"h":28},
+	"sourceSize": {"w":61,"h":28}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "default-emote-7.png",
+	"format": "RGBA8888",
+	"size": {"w":122,"h":28},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:1ca050e1071c732696e54c88e57a5330:d90744470ce167342efa53fd965dd174:97ad6ddc16118614560501057bde6de6$"
+}
+}

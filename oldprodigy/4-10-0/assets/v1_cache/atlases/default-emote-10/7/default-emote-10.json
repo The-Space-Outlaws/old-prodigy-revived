@@ -1,0 +1,20 @@
+{"frames": {
+
+"bashful10":
+{
+	"frame": {"x":0,"y":0,"w":40,"h":24},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":40,"h":24},
+	"sourceSize": {"w":40,"h":24}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "default-emote-10.png",
+	"format": "RGBA8888",
+	"size": {"w":40,"h":24},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:26c096861728d2167d4183774d3869be:e8c5ea1d1bdee9a90c07d7f66944f139:64c0266f756cf735c9700fa5048347fb$"
+}
+}

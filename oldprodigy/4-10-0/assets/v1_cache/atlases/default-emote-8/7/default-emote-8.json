@@ -1,0 +1,20 @@
+{"frames": {
+
+"shock8":
+{
+	"frame": {"x":0,"y":0,"w":37,"h":26},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":37,"h":26},
+	"sourceSize": {"w":37,"h":26}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "default-emote-8.png",
+	"format": "RGBA8888",
+	"size": {"w":37,"h":26},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:f3691b7db3ca2c804fb8372f4fc24928:69f66279a4c70ac053df1457d1599925:3f43ca4c2f3ef6b1c644a4d4eeeed8c9$"
+}
+}

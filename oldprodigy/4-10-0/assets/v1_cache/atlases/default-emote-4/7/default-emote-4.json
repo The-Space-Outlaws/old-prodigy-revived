@@ -1,0 +1,21 @@
+{"frames": {
+
+"angry4":
+{
+	"frame": {"x":0,"y":0,"w":35,"h":23},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":35,"h":23},
+	"sourceSize": {"w":35,"h":23},
+	"pivot": {"x":0.5,"y":0.5}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "default-emote-4.png",
+	"format": "RGBA8888",
+	"size": {"w":35,"h":23},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:a4d4051a7bdbbe4b02c523590777a83d:d3a2a5a74958ae1ec907047a59a433b9:ebeafee54a2d83de93dac9cc93fda346$"
+}
+}

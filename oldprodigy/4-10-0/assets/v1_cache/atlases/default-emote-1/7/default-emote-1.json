@@ -1,0 +1,20 @@
+{"frames": {
+
+"happy1":
+{
+	"frame": {"x":0,"y":0,"w":36,"h":21},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":36,"h":21},
+	"sourceSize": {"w":36,"h":21}
+}},
+"meta": {
+	"app": "http://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "default-emote-1.png",
+	"format": "RGBA8888",
+	"size": {"w":36,"h":21},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:ef141872fb70711083fe9d2aebd17557:6bb36cb171a0cfe3e08392bf48f6aad2:e89f908d5e7b1ff768e1bea089cb4ed0$"
+}
+}
